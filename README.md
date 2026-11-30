@@ -86,8 +86,8 @@ Everything below works in the program today. What is still being built is listed
 ## Countries supported
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/countries-supported-dark.png">
-  <img alt="Countries supported: strong in the United States, Canada, the UK, Germany and 13 more countries" src="docs/screenshots/countries-supported-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/countries-dark.png">
+  <img alt="Countries supported: strong in the United States, Canada, the UK, Germany and 13 more countries" src="docs/images/countries-light.png">
 </picture>
 
 <picture>
