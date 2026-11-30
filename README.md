@@ -2,10 +2,12 @@
 
 **A private job search that runs on your own Windows PC. It finds the jobs, tells you why each one fits, helps you build the CV and letter, and keeps track after you apply. You decide, and you do the sending.**
 
+<p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/hero-dark.png">
   <img alt="Job Finder: works worldwide, strong in the United States, Canada, the UK, Germany and more" src="docs/images/hero-light.png" width="880">
 </picture>
+</p>
 
 Job Finder reads your CV, searches free job sources (and paid ones if you choose), and judges every vacancy against what you
 are looking for. One dashboard in your browser, on this PC only, takes you from the first search to the follow-up.
@@ -34,35 +36,47 @@ Everything below works in the program today. What is still being built is listed
 
 ### Highlights
 
+<p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/feature-01-scores-dark.png">
   <img alt="Every job gets a score and a plain reason" src="docs/images/feature-01-scores-light.png" width="880">
 </picture>
+</p>
 
+<p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/feature-02-cv-dark.png">
   <img alt="A CV for each job, every line with its source" src="docs/images/feature-02-cv-light.png" width="880">
 </picture>
+</p>
 
+<p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/feature-03-followup-dark.png">
   <img alt="Follow up after you apply" src="docs/images/feature-03-followup-light.png" width="880">
 </picture>
+</p>
 
+<p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/feature-04-sources-dark.png">
   <img alt="Works worldwide: LinkedIn, Indeed and Glassdoor, plus national services" src="docs/images/feature-04-sources-light.png" width="880">
 </picture>
+</p>
 
+<p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/feature-05-ai-dark.png">
   <img alt="Your choice of AI: on your PC, Claude or OpenAI" src="docs/images/feature-05-ai-light.png" width="880">
 </picture>
+</p>
 
+<p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/feature-06-private-dark.png">
   <img alt="Private: local first, nothing sent without your yes" src="docs/images/feature-06-private-light.png" width="880">
 </picture>
+</p>
 
 
 ## Install (coming soon)
@@ -85,15 +99,19 @@ Everything below works in the program today. What is still being built is listed
 
 ## Countries supported
 
+<p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/countries-dark.png">
-  <img alt="Countries supported: strong in the United States, Canada, the UK, Germany and 13 more countries" src="docs/images/countries-light.png">
+  <img width="880" alt="Countries supported: strong in the United States, Canada, the UK, Germany and 13 more countries" src="docs/images/countries-light.png">
 </picture>
+</p>
 
+<p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/countries-next-dark.png">
   <img alt="Countries coming next" src="docs/images/countries-next-light.png" width="880">
 </picture>
+</p>
 
 **Strong in the United States, Canada, the UK, Germany and 13 more countries**: 17 countries rated Strong, 19 Good and 10 Thin.
 
@@ -196,10 +214,12 @@ Every other country: the sources that work in every country (above), and the emp
 
 ## Free and paid searches
 
+<p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/09-where-it-looks-dark.png">
-  <img alt="Settings: where Job Finder looks, per country, with EURES and the free-key sources" src="docs/screenshots/09-where-it-looks-light.png">
+  <img width="880" alt="Settings: where Job Finder looks, per country, with EURES and the free-key sources" src="docs/screenshots/09-where-it-looks-light.png">
 </picture>
+</p>
 
 Job Finder has two tiers. Free searches are on from the start. Paid searches stay off until you switch them on.
 
@@ -218,10 +238,12 @@ Job Finder has two tiers. Free searches are on from the start. Paid searches sta
 
 **Paid searches show the cost before anything is spent.** You set the most one run may cost (from 5 cents to 5 dollars; the default is 50 cents). Nothing is spent until you press Spend on a cost screen. Apify's list prices per 1,000 jobs, checked on 26 November 2026: LinkedIn 0.70 or 2.00 dollars, Indeed 0.10, Glassdoor 0.40. Prices are Apify's and can change.
 
+<p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/10-paid-search-dark.png">
-  <img alt="Settings > Connections: choose your paid searches and the most one click may cost" src="docs/screenshots/10-paid-search-light.png">
+  <img width="880" alt="Settings > Connections: choose your paid searches and the most one click may cost" src="docs/screenshots/10-paid-search-light.png">
 </picture>
+</p>
 
 ### Connect paid search (optional)
 
@@ -234,37 +256,45 @@ Paid search needs your own Apify account. Apify has a free plan, and you pay Api
 
 ## Your CV
 
+<p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/03-tailor-cv-dark.png">
-  <img alt="Tailor CV: questions that need no AI, and your own words go into the CV" src="docs/screenshots/03-tailor-cv-light.png">
+  <img width="880" alt="Tailor CV: questions that need no AI, and your own words go into the CV" src="docs/screenshots/03-tailor-cv-light.png">
 </picture>
+</p>
 
 - **Build a CV for the job.** Answer the questions the advert raises, in your own words, and get a Word CV for that job. Every line shows where it came from, and a line with no source is refused.
 - **Check your CV against an advert.** Job Finder lists what the advert asks for that your CV does not clearly say, such as a licence or a language, so you can fix it before you send.
 - **Made for jobs.** One place that lists every CV and letter you made, by job.
 
+<p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/04-check-before-sending-dark.png">
-  <img alt="Check the files: the Word CV and the PDF, both checked" src="docs/screenshots/04-check-before-sending-light.png">
+  <img width="880" alt="Check the files: the Word CV and the PDF, both checked" src="docs/screenshots/04-check-before-sending-light.png">
 </picture>
+</p>
 
 - **Check before sending.** CV facts, numbers and job title are checked against your own sources. The PDF is read back the way an applicant system would read it.
 
 ## Letters from your own sentences
 
+<p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/05-letter-dark.png">
   <img alt="Cover letter: where each sentence came from" src="docs/screenshots/05-letter-light.png" width="480">
 </picture>
+</p>
 
 Each sentence says whether it came from your CV or is a fixed line such as the greeting. Nothing is made up.
 
 ## Inbox and Follow up
 
+<p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/06-follow-up-dark.png">
-  <img alt="Follow up: your applications and their stages" src="docs/screenshots/06-follow-up-light.png">
+  <img width="880" alt="Follow up: your applications and their stages" src="docs/screenshots/06-follow-up-light.png">
 </picture>
+</p>
 
 - **Connect your Gmail, read-only.** Job Finder reads your job mail with an app password. It cannot send, move or delete anything. Replies such as rejections and interview invitations show up as suggestions with a quote, and you confirm them.
 - **Follow up.** Each application has a stage, interview dates and reminders. Most changes can be undone.
@@ -317,14 +347,21 @@ Job Finder is not launched yet. These are on the build plan. **In progress** mea
 
 Job Finder takes job sources from other developers. You can connect your own Apify Actor or write a plugin, and Job Finder checks what it returns before showing it. An Actor you connect goes through the same paid-search route: Job Finder shows its price and your cap first.
 
+<p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/flow-actor-to-job-finder-dark.png">
   <img alt="How an Actor reaches a Job Finder user" src="docs/images/flow-actor-to-job-finder-light.png" width="880">
 </picture>
+</p>
 
 ### Connect your Actor
 
 Any Apify Actor can be added with no code of your own: an entry in Job Finder's Actor settings file gives Job Finder two things, an input template (what to send the Actor) and a field map (which of the Actor's output names are the title, company, place, date and link). Job Finder checks five adverts from a test run before it uses the Actor, and a paid search through it shows its price and your cap first. A settings screen for this is Coming; today it is a settings entry. Actors follow a written contract and a 28-test kit.
+
+**Why connect your Actor:**
+
+- Your Actor's users get a full desktop interface instead of raw data: search, scores with reasons, CV and letters, and follow-up.
+- Job Finder users run your Actor from inside the app, so it gets more searches.
 
 **Have a job Actor? Apply to connect it to Job Finder:** **[open the "Connect your Actor" form](https://github.com/fArGo1911/job-finder/issues/new?template=connect-actor.yml)**.
 
