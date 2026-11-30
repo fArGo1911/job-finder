@@ -326,7 +326,7 @@ Job Finder takes job sources from other developers. You can connect your own Api
 
 Any Apify Actor can be added with no code of your own: an entry in Job Finder's Actor settings file gives Job Finder two things, an input template (what to send the Actor) and a field map (which of the Actor's output names are the title, company, place, date and link). Job Finder checks five adverts from a test run before it uses the Actor, and a paid search through it shows its price and your cap first. A settings screen for this is Coming; today it is a settings entry. Actors follow a written contract and a 28-test kit.
 
-Developers can contact us to be included: **[open the "Connect your Actor" form](https://github.com/fArGo1911/job-finder/issues/new?template=connect-actor.yml)**. The revenue from runs Job Finder users start on your Actor is split 50/50 between you and Job Finder; details on request.
+**Have a job Actor? Apply to connect it to Job Finder:** **[open the "Connect your Actor" form](https://github.com/fArGo1911/job-finder/issues/new?template=connect-actor.yml)**.
 
 ## Licence
 

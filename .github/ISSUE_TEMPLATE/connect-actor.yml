@@ -45,7 +45,3 @@ body:
       options:
         - label: I agree to run the 28-test partner kit on my Actor before it is included.
           required: true
-  - type: markdown
-    attributes:
-      value: |
-        The revenue from runs Job Finder users start on your Actor is split 50/50 between you and Job Finder. Details on request.
