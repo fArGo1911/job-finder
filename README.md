@@ -3,8 +3,8 @@
 **A private job search that runs on your own Windows PC. It finds the jobs, tells you why each one fits, helps you build the CV and letter, and keeps track after you apply. You decide, and you do the sending.**
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/02-score-reasons-dark.png">
-  <img alt="A job card in Job Finder: a score, why it fits, and what to check before applying" src="docs/screenshots/02-score-reasons-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/hero-dark.png">
+  <img alt="Job Finder: works worldwide, strong in the United States, Canada, the UK, Germany and more" src="docs/images/hero-light.png" width="880">
 </picture>
 
 Job Finder reads your CV, searches free job sources (and paid ones if you choose), and judges every vacancy against what you
@@ -32,19 +32,67 @@ Everything below works in the program today. What is still being built is listed
 | **Privacy** | A list of what left your PC. A switch to never send your CV. Keys in Windows. Backups. Delete all my data. |
 | **For developers** | Connect an Apify Actor or write a plugin, and Job Finder shows its adverts next to the built-in ones. |
 
+### Highlights
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/feature-01-scores-dark.png">
+  <img alt="Every job gets a score and a plain reason" src="docs/images/feature-01-scores-light.png" width="880">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/feature-02-cv-dark.png">
+  <img alt="A CV for each job, every line with its source" src="docs/images/feature-02-cv-light.png" width="880">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/feature-03-followup-dark.png">
+  <img alt="Follow up after you apply" src="docs/images/feature-03-followup-light.png" width="880">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/feature-04-sources-dark.png">
+  <img alt="Works worldwide: LinkedIn, Indeed and Glassdoor, plus national services" src="docs/images/feature-04-sources-light.png" width="880">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/feature-05-ai-dark.png">
+  <img alt="Your choice of AI: on your PC, Claude or OpenAI" src="docs/images/feature-05-ai-light.png" width="880">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/feature-06-private-dark.png">
+  <img alt="Private: local first, nothing sent without your yes" src="docs/images/feature-06-private-light.png" width="880">
+</picture>
+
+
 ## Install (coming soon)
 
-Job Finder is a real program on your own PC, not a website.
+> **Coming: the Windows installer is being tested on a clean PC.** There is nothing to download yet. This page will link to it as soon as it is ready.
 
-> **Releases: coming soon.** The Windows installer is being finished and tested on a clean PC, so there is nothing to download yet. This page will link to it as soon as it is ready.
+**What you need:** Windows 10 or 11, 64-bit, and an internet connection. There is no Mac or Linux version yet.
 
-What to expect when it is ready: Windows 10 or 11, 64-bit; a guided install with a welcome screen that says what will be downloaded; a Job Finder shortcut on your desktop and in the Start menu; and a setup wizard in your browser that takes you from your CV to a first free search. You can skip any wizard step and redo it later in Settings. There is no Mac or Linux version yet.
+**How it will work** (the steps below are planned; the installer is in progress):
+
+1. Download the installer from **Releases** on this page.
+2. Run it. A welcome screen says what will be downloaded and where it goes (just for you, for everyone on the PC, or another folder). Nothing is downloaded until you agree.
+3. It sets up what Job Finder needs, adds a **Job Finder** shortcut to your desktop and Start menu, and opens Job Finder in your browser.
+
+**First run:** a setup wizard opens in your browser. Add your CV, say where you want to work and which roles, then press the search button for your first free search. You can skip any step and redo it later in Settings.
+
+**Update:** download the new installer and run it over the old one. Your data stays where it is.
+
+**Uninstall:** in Job Finder open Settings > Your data and press Delete all my data if you want your files and keys removed, then remove the program with the uninstall file in the program folder. Python stays on your PC.
 
 ## Countries supported
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/countries-supported-dark.png">
   <img alt="Countries supported: strong in the United States, Canada, the UK, Germany and 13 more countries" src="docs/screenshots/countries-supported-light.png">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/countries-next-dark.png">
+  <img alt="Countries coming next" src="docs/images/countries-next-light.png" width="880">
 </picture>
 
 **Strong in the United States, Canada, the UK, Germany and 13 more countries**: 17 countries rated Strong, 19 Good and 10 Thin.
@@ -243,29 +291,42 @@ Job Finder works fully without AI. You choose how much AI to add, and you always
 - **Backups and delete.** Make a dated backup and restore it later. Delete all my data moves your files to a dated folder you can bring back for a while.
 - **Adverts are never translated.** An advert is shown in its own language, and judged against the languages you read.
 
-## Coming
+## Coming and in progress
 
-These are not in the program today.
+Job Finder is not launched yet. These are on the build plan. **In progress** means some of the code has landed; **Coming** means queued, not built.
 
-- **One-click install, set up for you.** The installer is partly done. It still asks you to go through steps, and a clean-machine test is still to repeat.
-- **Learns from your reasons.** Quick buttons for why you reject a job, so the next search improves. Today a rejected word is remembered and left out.
-- **Search with your CV in one step.** Job Finder would read your CV and search with the kinds of job it finds there. Today your CV suggests roles and level in the setup.
-- **An editor for your CV** with a live preview and approval of each change.
-- **A screen for connecting your own Apify Actor.** Today it is done with an entry in the settings file (see below).
-- **Landing now** (finished, in the last checks): Adzuna in 19 countries, the German Federal Employment Agency, France Travail, Norway's NAV, and reading Indeed and LinkedIn from your own PC as an opt-in.
-- **More national services**, such as Job Bank Canada and services in the Netherlands, Belgium, Austria, Denmark, Finland and Spain.
-- **The author's own Apify Actor** as the preferred paid source.
-- **New pictures** of Decide, Statistics and Health after their rebuilds.
+| What | Status | What it will do for you |
+| --- | --- | --- |
+| One-click Windows installer | In progress | Install with a welcome screen and no separate Python step. The steps are built; a clean-PC test is still to repeat. |
+| More countries and national services | In progress | Adzuna in 19 countries, France Travail, Norway's NAV, Germany's Bundesagentur für Arbeit, and reading Indeed and LinkedIn from your own PC as an opt-in. |
+| Search by job name across languages | In progress | Type a role in your language and search the standard job names of each country. |
+| One local store for every advert | In progress | All adverts in one place in one shape, so every feature reads the same data. |
+| What the job is actually about | In progress | Adverts cleaned of buzzwords, so the score reads the real job. |
+| Only the right sources per country | Coming | Each source tied to the market it serves. |
+| Learns from your reasons | Coming | Quick buttons for why you reject a job; the next search improves, per named search. |
+| Search with your CV | Coming | Build your search profile from your CV, then a few smart questions. |
+| CV editor | Coming | Live preview, and approve or reject each suggested change. |
+| Executive search firms | Coming | Executive roles from private search firms, chosen in one picker per market. |
+| Find a recruiter | Coming | Find and follow up with a recruiter even if you start with no contacts. |
+| More mail understanding | Coming | More kinds of employer messages, each with the line that decided it; suggested application links, interview events and replies, with the local AI. |
+| Record the CV you sent | Coming | The exact CV version you sent is saved. |
+| Add a source from Settings | Coming | A screen for plugins and Actors, with safety limits. |
+| What the local AI can do | Coming | A plain statement of what the AI on your PC can and cannot do, with a fallback. |
 
 ## For developers
 
-Job Finder takes job sources from other developers. You can connect your own Apify Actor or write a plugin, and Job Finder checks what it returns before showing it. An Actor you connect goes through the same paid-search route: Job Finder shows its price and your cap first. The developer guide and the connector standard will be published with the first release.
+Job Finder takes job sources from other developers. You can connect your own Apify Actor or write a plugin, and Job Finder checks what it returns before showing it. An Actor you connect goes through the same paid-search route: Job Finder shows its price and your cap first.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/flow-actor-to-job-finder-dark.png">
+  <img alt="How an Actor reaches a Job Finder user" src="docs/images/flow-actor-to-job-finder-light.png" width="880">
+</picture>
 
 ### Connect your Actor
 
-Any Apify Actor can be added with no code of your own: an entry in Job Finder's Actor settings file gives Job Finder two things, an input template (what to send the Actor) and a field map (which of the Actor's output names are the title, company, place, date and link). Job Finder then checks five adverts from a test run before it uses the Actor, and a paid search through it shows its price and your cap first, like the built-in ones. A settings screen for this is Coming; today it is a settings entry.
+Any Apify Actor can be added with no code of your own: an entry in Job Finder's Actor settings file gives Job Finder two things, an input template (what to send the Actor) and a field map (which of the Actor's output names are the title, company, place, date and link). Job Finder checks five adverts from a test run before it uses the Actor, and a paid search through it shows its price and your cap first. A settings screen for this is Coming; today it is a settings entry. Actors follow a written contract and a 28-test kit.
 
-Details on how Actors and developers work with Job Finder, including a possible partnership, are available on request.
+Developers can contact us to be included: **[open the "Connect your Actor" form](https://github.com/fArGo1911/job-finder/issues/new?template=connect-actor.yml)**. The revenue from runs Job Finder users start on your Actor is split 50/50 between you and Job Finder; details on request.
 
 ## Licence
 

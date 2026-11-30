@@ -1,0 +1,51 @@
+name: Connect your Actor
+description: Ask to have your Apify Actor included in Job Finder.
+title: "Connect my Actor: "
+labels: ["connect-actor"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for wanting to connect an Actor to Job Finder. Fill in what you can. Please do not put an e-mail address or other private details in this form: it is public. Leave a handle we can reply to.
+  - type: input
+    id: actor-url
+    attributes:
+      label: Actor URL
+      description: The Apify Store address of your Actor.
+      placeholder: https://apify.com/your-name/your-actor
+    validations:
+      required: true
+  - type: textarea
+    id: searches
+    attributes:
+      label: What it searches
+      description: Which job boards and which countries.
+      placeholder: "Boards: ...  Countries: ..."
+    validations:
+      required: true
+  - type: input
+    id: price
+    attributes:
+      label: Price per 1,000 jobs
+      description: What Apify charges for 1,000 jobs, in US dollars.
+      placeholder: "0.50"
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: Contact handle
+      description: A public handle where we can reach you (for example your GitHub or Apify user name). No e-mail address.
+    validations:
+      required: true
+  - type: checkboxes
+    id: kit
+    attributes:
+      label: Test kit
+      options:
+        - label: I agree to run the 28-test partner kit on my Actor before it is included.
+          required: true
+  - type: markdown
+    attributes:
+      value: |
+        The revenue from runs Job Finder users start on your Actor is split 50/50 between you and Job Finder. Details on request.
