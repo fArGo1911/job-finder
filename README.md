@@ -18,9 +18,17 @@ are looking for. One dashboard in your browser, on this PC only, takes you from 
 
 > The pictures show an invented person, invented employers and invented jobs.
 
+## Quick start
+
+> **Coming:** the Windows installer is being tested on a clean PC, so there is nothing to download yet. These are the three steps once it is out. Details are under [Install](#install-coming-soon).
+
+1. **Download** the installer from **Releases** on this page.
+2. **Run it.** It sets up everything Job Finder needs and opens it in your browser.
+3. **Add your CV** and say where and what you want to work with, then press search for your first free search.
+
 ## Features
 
-Everything below works in the program today. What is still being built is listed under [Coming](#coming), and nothing there is promised until it is finished.
+Everything below works in the program today. What is still being built is listed under [Coming](#coming-and-in-progress), and nothing there is promised until it is finished.
 
 | Group | What you can do |
 | --- | --- |
@@ -99,59 +107,57 @@ Everything below works in the program today. What is still being built is listed
 
 ## Countries supported
 
-<p align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/countries-dark.png">
-  <img width="880" alt="Countries supported: strong in the United States, Canada, the UK, Germany and 13 more countries" src="docs/images/countries-light.png">
-</picture>
-</p>
+**Strong in the United States, Canada, the UK, Germany and 13 more countries**: 17 countries rated Strong, 13 Good and 43 Thin.
 
-<p align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/countries-next-dark.png">
-  <img alt="Countries coming next" src="docs/images/countries-next-light.png" width="880">
-</picture>
-</p>
+**Works worldwide.** LinkedIn, Indeed and Glassdoor are international boards that work in most countries; national job boards add depth where we have them. One set of numbers per board:
 
-**Strong in the United States, Canada, the UK, Germany and 13 more countries**: 17 countries rated Strong, 19 Good and 10 Thin.
+| Board | Job Finder: paid searches you switch on |
+|---|---|
+| LinkedIn | Every country |
+| Indeed | 30 countries (beta) |
+| Glassdoor | 16 countries (beta) |
 
-**Works worldwide.** LinkedIn, Indeed and Glassdoor are international boards that work in most countries; national job boards add depth where we have them.
+- **Job Finder** runs its paid searches through your own Apify account (paid, your choice), and adds its free national sources below.
 
-- LinkedIn in every country, Indeed in 30 countries and Glassdoor in 16, through your own Apify account (paid, your choice), plus its free national sources below.
-
-How the rating works (only what runs today counts):
+How the rating works (only what runs in Job Finder today counts):
 - **Strong:** LinkedIn, Indeed and Glassdoor all run there, through Job Finder's paid searches you switch on; or it is one of Job Finder's home markets (Sweden, the UK, Germany), where its own national sources are built and tested.
 - **Good:** LinkedIn and Indeed run there, through Job Finder's paid searches you switch on.
 - **Thin:** LinkedIn only, plus the country's national sources where it has them.
 - National services add depth on top of any tier. Indeed and Glassdoor through Job Finder carry a small **beta** tag: they work, and are still being tested.
 - **Landing now:** finished and in the last checks before it reaches Job Finder.
-- **Coming:** on Job Finder's build plan, not built or not switched on yet. Tiers count only what runs today or is landing now.
+- **Coming:** on Job Finder's build plan, not built or not switched on yet. Tiers count only what runs today; landing items are shown with their tag and raise a tier only once they have landed.
 
 No service has every job in a country, and Job Finder does not claim to.
 
-**In every country**, Job Finder also reads: employer career sites in **98 hiring systems** (Workday, SmartRecruiters, Teamtailor, Workable, Ashby, Eightfold, SuccessFactors, Jobylon, Greenhouse, Lever and more) for the employers you add; Workable and SmartRecruiters job search; Jooble (free key); job-board RSS feeds; recruiters and executive search firms; LinkedIn alert e-mails and saved pages. Paid, through your own Apify account and only when you choose: LinkedIn in every country, Indeed in 30 countries, Glassdoor in 16, and any Apify Actor you add in Settings. Coming, paid: readers for more hiring systems, and the full text of promising LinkedIn alerts.
+**Job Finder also reads these sources, which are not bound to one country** (from its source list; the per-country tables below add national sources):
 
-**JobSpy** (opt-in, landing now) adds Indeed in the countries it knows and LinkedIn lightly, one page per run.
-
-### Worldwide
-
-| Country | Coverage | <sub>Worldwide boards (paid, opt-in)</sub> | <sub>Job Finder: national and official</sub> | <sub>Job Finder: job boards</sub> |
-|---|---|---|---|---|
-| 🌍 Most countries | **International boards** | <sub>LinkedIn in every country, Indeed in 30, Glassdoor in 16</sub> | <sub>–</sub> | <sub>Jooble (free key), Workable and SmartRecruiters search</sub> |
+| Job Finder, not bound to one country | Sources |
+|---|---|
+| **Worldwide job boards** | <sub>LinkedIn search through Apify (every country; paid, your Apify account); Workable job search (every country); SmartRecruiters job search (every country); Arbeitnow (aggregator) (2 countries); EURES, the EU job portal (European Labour Authority) (31 countries); Official job feeds of a country's authorities (Germany's Bundesagentur, landing now; more countries coming); Adzuna (2 countries, 19 countries in all landing now; free key); Jooble (every country; free key); JobSpy: Indeed and LinkedIn (every country, landing now); Indeed search through Apify (30 countries; paid, your Apify account; beta); Glassdoor search through Apify (16 countries; paid, your Apify account; beta)</sub> |
+| **Employer career sites** | <sub>any employer you add, read through 98 hiring systems and job sites: ADP, Amazon Jobs, Apple Jobs, ApplicantPro, AppliTrack, Ashby, Avature, BambooHR, Beisen, Beisen (older sites), Breezy, BrighterMonday, Built In, ByteDance, CareerPlug, CATS, ClearCompany, Cornerstone, Darwinbox, Dayforce, Eightfold, Emploitic, EU job portal (EURES), Feishu Hire, Gem, Get on Board, Google Careers, Greenhouse, Greeting, Gupy, Hireology, HiringThing, HRMOS, iCIMS, InfoJobs Spain, isolved Hire, JazzHR, JD.com, Jibe, Job Bank Canada, Jobberman, jobs.ch, jobs.cz, Jobsuche (Germany), JobTech (Sweden), Jobvite, Jobylon, JOIN, Keka, Lever, Manatal, Manfred, Mercor, Moka, MyCareersFuture, Ninehire, onlyfy, Oracle Recruiting, PageUp, Pandapé, Paycom, Paylocity, PeopleAdmin, Personio, Phenom, Pinpoint, Programathor, Recruitee, Recruiterbox, Remote OK, Rippling, SAP SuccessFactors, SEEK, JobsDB and JobStreet, SmartRecruiters, Softgarden, TalentBrew, Talentio, Talentsoft, Taleo, Taleo Enterprise, Teamtailor, Tesla Careers, The Hub, TikTok, Uber Careers, UKG, Varbi, Wanted, Wantedly, We Work Remotely, Welcome to the Jungle, Wellfound, WinTalent, Workable, Workable marketplace, Workday, Y Combinator, Zoho Recruit</sub> |
+| **Your own lists** | <sub>LinkedIn alerts and imports (every country); Job-board RSS feeds (every country); Recruiters and executive search firms (every country); any Apify Actor you add in Settings (paid, your Apify account)</sub> |
 
 ### Americas
 
-| Country | Coverage | <sub>Worldwide boards (paid, opt-in)</sub> | <sub>Job Finder: national and official</sub> | <sub>Job Finder: job boards</sub> |
+| Country | Coverage | <sub>Worldwide boards: Job Finder's paid searches you switch on</sub> | <sub>Job Finder: national and official</sub> | <sub>Job Finder: job boards</sub> |
 |---|---|---|---|---|
 | 🇧🇷 Brazil | **Strong** | <sub>LinkedIn, Indeed (beta), Glassdoor (beta)</sub> | <sub>–</sub> | <sub>Adzuna (free key) · landing now</sub> |
 | 🇨🇦 Canada | **Strong** | <sub>LinkedIn, Indeed (beta), Glassdoor (beta)</sub> | <sub>Job Bank Canada · coming</sub> | <sub>Adzuna (free key) · landing now</sub> |
 | 🇲🇽 Mexico | **Strong** | <sub>LinkedIn, Indeed (beta), Glassdoor (beta)</sub> | <sub>–</sub> | <sub>Adzuna (free key) · landing now</sub> |
 | 🇺🇸 United States | **Strong** | <sub>LinkedIn, Indeed (beta), Glassdoor (beta)</sub> | <sub>–</sub> | <sub>Adzuna (free key) · landing now</sub> |
 | 🇦🇷 Argentina | **Thin** | <sub>LinkedIn</sub> | <sub>–</sub> | <sub>–</sub> |
+| 🇨🇱 Chile | **Thin** | <sub>LinkedIn</sub> | <sub>–</sub> | <sub>–</sub> |
+| 🇨🇴 Colombia | **Thin** | <sub>LinkedIn</sub> | <sub>–</sub> | <sub>–</sub> |
+| 🇨🇷 Costa Rica | **Thin** | <sub>LinkedIn</sub> | <sub>–</sub> | <sub>–</sub> |
+| 🇪🇨 Ecuador | **Thin** | <sub>LinkedIn</sub> | <sub>–</sub> | <sub>–</sub> |
+| 🇵🇦 Panama | **Thin** | <sub>LinkedIn</sub> | <sub>–</sub> | <sub>–</sub> |
+| 🇵🇪 Peru | **Thin** | <sub>LinkedIn</sub> | <sub>–</sub> | <sub>–</sub> |
+| 🇺🇾 Uruguay | **Thin** | <sub>LinkedIn</sub> | <sub>–</sub> | <sub>–</sub> |
+| 🇻🇪 Venezuela | **Thin** | <sub>LinkedIn</sub> | <sub>–</sub> | <sub>–</sub> |
 
 ### Europe: the most national depth
 
-| Country | Coverage | <sub>Worldwide boards (paid, opt-in)</sub> | <sub>Job Finder: national and official</sub> | <sub>Job Finder: job boards</sub> |
+| Country | Coverage | <sub>Worldwide boards: Job Finder's paid searches you switch on</sub> | <sub>Job Finder: national and official</sub> | <sub>Job Finder: job boards</sub> |
 |---|---|---|---|---|
 | 🇦🇹 Austria | **Strong** | <sub>LinkedIn, Indeed (beta), Glassdoor (beta)</sub> | <sub>EURES, AMS (jobs.ams.at) · coming</sub> | <sub>Adzuna (free key) · landing now, StepStone · paid, coming, karriere.at · paid, coming</sub> |
 | 🇧🇪 Belgium | **Strong** | <sub>LinkedIn, Indeed (beta), Glassdoor (beta)</sub> | <sub>EURES, Le Forem · coming, VDAB · coming, Actiris · coming</sub> | <sub>Adzuna (free key) · landing now, StepStone · paid, coming</sub> |
@@ -163,54 +169,80 @@ No service has every job in a country, and Job Finder does not claim to.
 | 🇸🇪 Sweden | **Strong** | <sub>LinkedIn, Indeed (beta)</sub> | <sub>Arbetsförmedlingen (JobTech), EURES</sub> | <sub>JobTech Links</sub> |
 | 🇨🇭 Switzerland | **Strong** | <sub>LinkedIn, Indeed (beta), Glassdoor (beta)</sub> | <sub>EURES</sub> | <sub>Adzuna (free key) · landing now, jobs.ch · paid, coming, jobup.ch · paid, coming</sub> |
 | 🇬🇧 United Kingdom | **Strong** | <sub>LinkedIn, Indeed (beta), Glassdoor (beta)</sub> | <sub>–</sub> | <sub>Arbeitnow, Adzuna (free key), Reed (free key), Totaljobs · paid, coming, CV-Library · paid, coming</sub> |
-| 🇨🇿 Czechia | **Good** | <sub>LinkedIn</sub> | <sub>EURES</sub> | <sub>–</sub> |
 | 🇩🇰 Denmark | **Good** | <sub>LinkedIn, Indeed (beta)</sub> | <sub>EURES, Jobnet (STAR) · coming</sub> | <sub>Jobindex · paid, coming</sub> |
 | 🇪🇪 Estonia | **Good** | <sub>LinkedIn, Indeed (beta)</sub> | <sub>EURES</sub> | <sub>–</sub> |
 | 🇫🇮 Finland | **Good** | <sub>LinkedIn, Indeed (beta)</sub> | <sub>EURES, Työmarkkinatori · coming</sub> | <sub>Duunitori · paid, coming</sub> |
-| 🇬🇷 Greece | **Good** | <sub>LinkedIn</sub> | <sub>EURES</sub> | <sub>–</sub> |
-| 🇭🇺 Hungary | **Good** | <sub>LinkedIn</sub> | <sub>EURES</sub> | <sub>–</sub> |
 | 🇮🇸 Iceland | **Good** | <sub>LinkedIn, Indeed (beta)</sub> | <sub>EURES</sub> | <sub>–</sub> |
-| 🇮🇪 Ireland | **Good** | <sub>LinkedIn</sub> | <sub>EURES, JobsIreland (Intreo) · coming</sub> | <sub>IrishJobs · paid, coming, Jobs.ie · paid, coming</sub> |
 | 🇱🇻 Latvia | **Good** | <sub>LinkedIn, Indeed (beta)</sub> | <sub>EURES</sub> | <sub>–</sub> |
 | 🇱🇹 Lithuania | **Good** | <sub>LinkedIn, Indeed (beta)</sub> | <sub>EURES</sub> | <sub>–</sub> |
-| 🇱🇺 Luxembourg | **Good** | <sub>LinkedIn</sub> | <sub>EURES</sub> | <sub>–</sub> |
 | 🇳🇴 Norway | **Good** | <sub>LinkedIn, Indeed (beta)</sub> | <sub>EURES, NAV Arbeidsplassen (free token) · coming</sub> | <sub>FINN.no · paid, coming</sub> |
 | 🇵🇱 Poland | **Good** | <sub>LinkedIn, Indeed (beta)</sub> | <sub>EURES</sub> | <sub>Adzuna (free key) · landing now, Pracuj.pl · paid, coming, JustJoin.it · paid, coming, No Fluff Jobs · coming, Bulldogjob · coming</sub> |
 | 🇵🇹 Portugal | **Good** | <sub>LinkedIn, Indeed (beta)</sub> | <sub>EURES</sub> | <sub>Net-Empregos · paid, coming, Emprego SAPO · paid, coming</sub> |
-| 🇷🇴 Romania | **Good** | <sub>LinkedIn</sub> | <sub>EURES</sub> | <sub>–</sub> |
 | 🇧🇬 Bulgaria | **Thin** | <sub>LinkedIn</sub> | <sub>EURES</sub> | <sub>–</sub> |
 | 🇭🇷 Croatia | **Thin** | <sub>LinkedIn</sub> | <sub>EURES</sub> | <sub>–</sub> |
 | 🇨🇾 Cyprus | **Thin** | <sub>LinkedIn</sub> | <sub>EURES</sub> | <sub>–</sub> |
+| 🇨🇿 Czechia | **Thin** | <sub>LinkedIn</sub> | <sub>EURES</sub> | <sub>–</sub> |
+| 🇬🇷 Greece | **Thin** | <sub>LinkedIn</sub> | <sub>EURES</sub> | <sub>–</sub> |
+| 🇭🇺 Hungary | **Thin** | <sub>LinkedIn</sub> | <sub>EURES</sub> | <sub>–</sub> |
+| 🇮🇪 Ireland | **Thin** | <sub>LinkedIn</sub> | <sub>EURES, JobsIreland (Intreo) · coming</sub> | <sub>IrishJobs · paid, coming, Jobs.ie · paid, coming</sub> |
 | 🇱🇮 Liechtenstein | **Thin** | <sub>LinkedIn</sub> | <sub>EURES</sub> | <sub>–</sub> |
+| 🇱🇺 Luxembourg | **Thin** | <sub>LinkedIn</sub> | <sub>EURES</sub> | <sub>–</sub> |
 | 🇲🇹 Malta | **Thin** | <sub>LinkedIn</sub> | <sub>EURES</sub> | <sub>–</sub> |
+| 🇷🇴 Romania | **Thin** | <sub>LinkedIn</sub> | <sub>EURES</sub> | <sub>–</sub> |
 | 🇸🇰 Slovakia | **Thin** | <sub>LinkedIn</sub> | <sub>EURES</sub> | <sub>–</sub> |
 | 🇸🇮 Slovenia | **Thin** | <sub>LinkedIn</sub> | <sub>EURES</sub> | <sub>–</sub> |
+| 🇹🇷 Türkiye | **Thin** | <sub>LinkedIn</sub> | <sub>–</sub> | <sub>–</sub> |
+| 🇺🇦 Ukraine | **Thin** | <sub>LinkedIn</sub> | <sub>–</sub> | <sub>–</sub> |
 
 ### Asia-Pacific
 
-| Country | Coverage | <sub>Worldwide boards (paid, opt-in)</sub> | <sub>Job Finder: national and official</sub> | <sub>Job Finder: job boards</sub> |
+| Country | Coverage | <sub>Worldwide boards: Job Finder's paid searches you switch on</sub> | <sub>Job Finder: national and official</sub> | <sub>Job Finder: job boards</sub> |
 |---|---|---|---|---|
 | 🇦🇺 Australia | **Strong** | <sub>LinkedIn, Indeed (beta), Glassdoor (beta)</sub> | <sub>–</sub> | <sub>Adzuna (free key) · landing now, SEEK · coming</sub> |
 | 🇮🇳 India | **Strong** | <sub>LinkedIn, Indeed (beta), Glassdoor (beta)</sub> | <sub>–</sub> | <sub>Adzuna (free key) · landing now, Naukri · coming</sub> |
 | 🇸🇬 Singapore | **Strong** | <sub>LinkedIn, Indeed (beta), Glassdoor (beta)</sub> | <sub>MyCareersFuture · coming</sub> | <sub>Adzuna (free key) · landing now</sub> |
 | 🇯🇵 Japan | **Good** | <sub>LinkedIn, Indeed (beta)</sub> | <sub>–</sub> | <sub>–</sub> |
+| 🇨🇳 China | **Thin** | <sub>LinkedIn</sub> | <sub>–</sub> | <sub>–</sub> |
 | 🇭🇰 Hong Kong | **Thin** | <sub>LinkedIn</sub> | <sub>–</sub> | <sub>–</sub> |
+| 🇮🇩 Indonesia | **Thin** | <sub>LinkedIn</sub> | <sub>–</sub> | <sub>–</sub> |
+| 🇲🇾 Malaysia | **Thin** | <sub>LinkedIn</sub> | <sub>–</sub> | <sub>–</sub> |
 | 🇳🇿 New Zealand | **Thin** | <sub>LinkedIn; Indeed and Glassdoor landing now</sub> | <sub>–</sub> | <sub>Adzuna (free key) · landing now, SEEK · coming</sub> |
+| 🇵🇰 Pakistan | **Thin** | <sub>LinkedIn</sub> | <sub>–</sub> | <sub>–</sub> |
+| 🇵🇭 Philippines | **Thin** | <sub>LinkedIn</sub> | <sub>–</sub> | <sub>–</sub> |
+| 🇰🇷 South Korea | **Thin** | <sub>LinkedIn</sub> | <sub>–</sub> | <sub>–</sub> |
+| 🇹🇼 Taiwan | **Thin** | <sub>LinkedIn</sub> | <sub>–</sub> | <sub>–</sub> |
+| 🇹🇭 Thailand | **Thin** | <sub>LinkedIn</sub> | <sub>–</sub> | <sub>–</sub> |
+| 🇻🇳 Vietnam | **Thin** | <sub>LinkedIn</sub> | <sub>–</sub> | <sub>–</sub> |
 
 ### Middle East
 
-| Country | Coverage | <sub>Worldwide boards (paid, opt-in)</sub> | <sub>Job Finder: national and official</sub> | <sub>Job Finder: job boards</sub> |
+| Country | Coverage | <sub>Worldwide boards: Job Finder's paid searches you switch on</sub> | <sub>Job Finder: national and official</sub> | <sub>Job Finder: job boards</sub> |
 |---|---|---|---|---|
 | 🇸🇦 Saudi Arabia | **Good** | <sub>LinkedIn, Indeed (beta)</sub> | <sub>–</sub> | <sub>–</sub> |
 | 🇦🇪 United Arab Emirates | **Good** | <sub>LinkedIn, Indeed (beta)</sub> | <sub>–</sub> | <sub>–</sub> |
+| 🇧🇭 Bahrain | **Thin** | <sub>LinkedIn</sub> | <sub>–</sub> | <sub>–</sub> |
+| 🇮🇱 Israel | **Thin** | <sub>LinkedIn</sub> | <sub>–</sub> | <sub>–</sub> |
+| 🇰🇼 Kuwait | **Thin** | <sub>LinkedIn</sub> | <sub>–</sub> | <sub>–</sub> |
+| 🇴🇲 Oman | **Thin** | <sub>LinkedIn</sub> | <sub>–</sub> | <sub>–</sub> |
+| 🇶🇦 Qatar | **Thin** | <sub>LinkedIn</sub> | <sub>–</sub> | <sub>–</sub> |
 
 ### Africa
 
-| Country | Coverage | <sub>Worldwide boards (paid, opt-in)</sub> | <sub>Job Finder: national and official</sub> | <sub>Job Finder: job boards</sub> |
+| Country | Coverage | <sub>Worldwide boards: Job Finder's paid searches you switch on</sub> | <sub>Job Finder: national and official</sub> | <sub>Job Finder: job boards</sub> |
 |---|---|---|---|---|
 | 🇿🇦 South Africa | **Good** | <sub>LinkedIn, Indeed (beta)</sub> | <sub>–</sub> | <sub>Adzuna (free key) · landing now</sub> |
+| 🇪🇬 Egypt | **Thin** | <sub>LinkedIn</sub> | <sub>–</sub> | <sub>–</sub> |
+| 🇲🇦 Morocco | **Thin** | <sub>LinkedIn</sub> | <sub>–</sub> | <sub>–</sub> |
+| 🇳🇬 Nigeria | **Thin** | <sub>LinkedIn</sub> | <sub>–</sub> | <sub>–</sub> |
 
-Every other country: the sources that work in every country (above), and the employers and recruiters you add yourself.
+Every other country: LinkedIn, the sources that work in every country (above), and the employers and recruiters you add yourself.
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/countries-next-dark.png">
+  <img alt="Countries coming next" src="docs/images/countries-next-light.png" width="880">
+</picture>
+</p>
 
 ## Free and paid searches
 
