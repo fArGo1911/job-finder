@@ -42,25 +42,26 @@ Everything below works in the program today. What is still being built is listed
 
 ## Countries supported
 
-Job sources are national. No source covers every job in the world, and Job Finder does not pretend to. Each country is in one of three tiers, and a country moves up a tier only when its sources are built, tested and walked.
+Job Finder works for people in the Americas and in Europe, and it is strongest in Europe. Job sources are national, so no source covers every job in the world, and Job Finder says plainly which route covers which country.
 
-| Tier | Countries | What you get |
+| Region | How you search | Tier |
 | --- | --- | --- |
-| **Full** | Sweden, the United Kingdom | The country's own free sources, built in and tested, plus employer career pages. |
-| **Broad** | Germany, the other EU and EEA countries, Switzerland (31 countries with EURES). Germany, the Nordics, the Netherlands and Belgium are moving up to Full. | EURES, employer career pages, and the sources that work in any country. Germany also has Arbeitnow, Adzuna (free key) and an official feed. |
-| **Do it yourself** | Everywhere else, including the US, Canada and Australia | Jooble (free key), paid searches where you choose them, and the employers, links and pages you add yourself. |
+| **The Americas**: the United States, Canada and other countries | **LinkedIn and Indeed** (and Glassdoor) through paid, opt-in searches with your own Apify token. Jooble with a free key. Employer career pages and the links, pages and employers you add yourself. There is no free national job service for the Americas in Job Finder yet. | Broad |
+| **Europe**: national services plus Europe-wide ones | Sweden and the United Kingdom have their own free sources built in and tested. Germany, the Nordic countries and other European countries are covered by the Europe-wide job portal EURES (31 countries) and employer career pages, with Germany also on Arbeitnow, Adzuna (free key) and an official feed. LinkedIn and Indeed can be added in the same opt-in way. | Full for Sweden and the UK; Broad elsewhere, and moving up |
+| **Everywhere else** | LinkedIn and Indeed where they run, Jooble with a free key, and what you add yourself. | Do it yourself |
 
-The services behind each country, smaller print:
+A country moves up a tier only when its sources are built, tested and walked. The services behind each place, smaller print:
 
-| Country | Free services | Paid, if you opt in |
+| Place | Free services | Paid, if you opt in |
 | --- | --- | --- |
+| United States, Canada, other Americas | Jooble (free key), employer career pages | LinkedIn, Indeed, Glassdoor |
 | Sweden | JobTech, JobTech Links, EURES | LinkedIn, Indeed, Glassdoor |
 | United Kingdom | Adzuna (free key), Reed (free key), Arbeitnow | LinkedIn, Indeed, Glassdoor |
 | Germany | Arbeitnow, Adzuna (free key), EURES, an official feed | LinkedIn, Indeed, Glassdoor |
-| Other EU and EEA countries, Switzerland | EURES | LinkedIn, Indeed, Glassdoor |
+| Other European countries (EURES covers 31) | EURES | LinkedIn, Indeed, Glassdoor |
 | Everywhere else | Jooble (free key), sources that work in any country | LinkedIn, Indeed, Glassdoor |
 
-The Settings page lists exactly what is searched for each of your places. Check it before you rely on a search.
+LinkedIn, Indeed and Glassdoor searches are paid and off until you switch them on. The Settings page lists exactly what is searched for each of your places. Check it before you rely on a search.
 
 ## Free and paid searches
 
@@ -73,7 +74,7 @@ Job Finder has two tiers. Free searches are on from the start. Paid searches sta
 
 | Source | Tier | Covers | What you need |
 | --- | --- | --- | --- |
-| EURES, the EU job portal | Free | 31 countries: the EU, Iceland, Liechtenstein, Norway, Switzerland | Nothing |
+| EURES, the European job portal | Free | 31 European countries | Nothing |
 | JobTech and JobTech Links | Free | Sweden | Nothing |
 | Arbeitnow | Free | Germany and the UK | Nothing |
 | Adzuna | Free, with a key | The UK and Germany | A free key from Adzuna |
