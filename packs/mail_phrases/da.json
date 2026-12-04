@@ -1,0 +1,287 @@
+{
+ "lang": "da",
+ "name": "Danish",
+ "about": "Extra Danish rows found by the MAIL-LANG-01 bench (the base pack already reads Danish). Short phrases in the style of the published templates below, not copied text. No published Danish interview-invitation text was found; the interview rows are written from common usage and are covered only by the bench.",
+ "status": "check_only",
+ "sources": [
+  {
+   "url": "https://www.lederne.dk/-/media/files/ny-cvi-guides/a4_det_gode_afslag_skabelon.pdf",
+   "note": "Danish good-rejection template"
+  },
+  {
+   "url": "https://www.danskerhverv.dk/radgivning/ansattelse-rekruttering/rekruttering/afslag-til-ansogere",
+   "note": "Danish example rejection to applicants"
+  },
+  {
+   "url": "https://www.jobindex.dk/cms/guide-6-tips-til-det-gode-afslag",
+   "note": "Danish guide to rejections"
+  }
+ ],
+ "signals": {
+  "applied": [
+   [
+    "din ansøgning (på|til|om)[^.]{0,60}(stilling|job)[^.]{0,40}er (nu )?(sendt|registreret|modtaget|afsendt)|din ansøgning er (nu )?(sendt|afsendt)",
+    3.5
+   ]
+  ],
+  "rejected": [
+   [
+    "valget er faldet på (en )?anden (kandidat|ansøger)|besluttet at ansætte (en )?anden|valgt (en )?anden (kandidat|ansøger)",
+    3.5
+   ],
+   [
+    "stillingen (er )?(gået til en anden|nu besat|besat)[^.]{0,80}(ansøgning|kandidat)|derfor ikke komme videre med din ansøgning",
+    3.5
+   ],
+   [
+    "må desværre meddele[^.]{0,80}(ikke|ingen)[^.]{0,30}(videre|valgt|kommet|indkaldt)",
+    3.5
+   ],
+   [
+    "besluttet at gå videre med (en|andre) (anden )?(kandidat|ansøger)",
+    3.5
+   ],
+   [
+    "(svært|vanskeligt) valg[^.]{0,120}(kandidat|erfaring)|endte med en kandidat",
+    3.5
+   ]
+  ],
+  "interview": [
+   [
+    "(vil|ønsker at) gerne (invitere|indkalde) dig til (en |et )?([a-zæøå]+ ?)?(jobsamtale|interview)",
+    3.5
+   ],
+   [
+    "(flytte|rykke|udsætte) (din|jeres) jobsamtale|nyt tidspunkt for (din )?jobsamtale",
+    3.5
+   ],
+   [
+    "vi vil gerne (tale med dig|møde dig|have (en|et) (første )?([a-zæøå]+ ?)?(samtale|snak|møde))[^.]{0,80}(stilling|job|ansøgning)",
+    3.5
+   ],
+   [
+    "du er velkommen til (en )?jobsamtale",
+    3.5
+   ],
+   [
+    "næste skridt[^.]{0,80}(test|opgave|case)",
+    3.5
+   ]
+  ],
+  "none": [
+   [
+    "(^|[ ,.])jeg [^.]{0,40}(har|skal have) [^.]{0,20}(jobsamtale|interview)",
+    4.5
+   ],
+   [
+    "gratis prøveperiode|annoncer på [0-9]+ jobsider",
+    4.5
+   ],
+   [
+    "(^|[^a-z])demo([^a-z]|$)|ét klik|venteliste|kolonihave|bestyrelsen",
+    4.5
+   ],
+   [
+    "ønsk mig held|jeg er så nervøs|fået tid til jobsamtale",
+    4.5
+   ],
+   [
+    "jobagent|nye job",
+    6
+   ],
+   [
+    "lejlighed|andelsbolig|udlejer|leverandør|udbud",
+    8
+   ]
+  ]
+ },
+ "extra": {},
+ "bench": {
+  "own": {
+   "n": 40,
+   "confident_wrong": 0,
+   "wrong": [],
+   "kinds": {
+    "applied": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "said": 6,
+     "real": 7,
+     "hits": [
+      "da01",
+      "dab01",
+      "dab02",
+      "dab03",
+      "dab04",
+      "dab05"
+     ],
+     "missed": []
+    },
+    "rejected": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "said": 7,
+     "real": 9,
+     "hits": [
+      "da02",
+      "da03",
+      "da08",
+      "dab06",
+      "dab07",
+      "dab09",
+      "dab10"
+     ],
+     "missed": []
+    },
+    "interview": {
+     "precision": 1.0,
+     "recall": 0.571,
+     "said": 3,
+     "real": 7,
+     "hits": [
+      "da04",
+      "dab12",
+      "dab16"
+     ],
+     "missed": [
+      "advda07",
+      "dab13",
+      "dab14"
+     ]
+    }
+   }
+  },
+  "tuned": {
+   "n": 101,
+   "confident_wrong": 0,
+   "wrong": [],
+   "kinds": {
+    "applied": {
+     "precision": 1.0,
+     "recall": 0.9,
+     "said": 17,
+     "real": 20,
+     "hits": [
+      "bl09",
+      "blind217",
+      "blind314",
+      "blind4_07",
+      "blda01",
+      "blda02",
+      "blda03",
+      "blda04",
+      "hoda01",
+      "hoda02",
+      "hxda01",
+      "hxda02",
+      "hxda03",
+      "hyda01",
+      "hyda02",
+      "hyda03",
+      "hyda04"
+     ],
+     "missed": [
+      "hoda03",
+      "hxda04"
+     ]
+    },
+    "rejected": {
+     "precision": 1.0,
+     "recall": 0.8,
+     "said": 19,
+     "real": 25,
+     "hits": [
+      "bl19",
+      "blind207",
+      "blind306",
+      "blind307",
+      "blind4_15",
+      "blind5_36",
+      "blda05",
+      "blda07",
+      "blda08",
+      "hoda05",
+      "hoda08",
+      "hoda09",
+      "hxda05",
+      "hxda06",
+      "hxda08",
+      "hyda05",
+      "hyda06",
+      "hyda08",
+      "hyda09"
+     ],
+     "missed": [
+      "blda06",
+      "hoda07",
+      "hxda07",
+      "hxda09",
+      "hyda07"
+     ]
+    },
+    "interview": {
+     "precision": 1.0,
+     "recall": 0.739,
+     "said": 15,
+     "real": 23,
+     "hits": [
+      "bl29",
+      "blind226",
+      "blind320",
+      "blind4_23",
+      "blind5_40",
+      "h227",
+      "s315",
+      "blda09",
+      "hoda10",
+      "hoda13",
+      "hxda10",
+      "hxda12",
+      "hxda13",
+      "hyda13",
+      "hyda14"
+     ],
+     "missed": [
+      "blda10",
+      "hoda11",
+      "hoda12",
+      "hxda11",
+      "hyda11",
+      "hyda12"
+     ]
+    }
+   }
+  },
+  "heldout": {
+   "n": 0,
+   "confident_wrong": 0,
+   "wrong": [],
+   "kinds": {
+    "applied": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "said": 0,
+     "real": 0,
+     "hits": [],
+     "missed": []
+    },
+    "rejected": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "said": 0,
+     "real": 0,
+     "hits": [],
+     "missed": []
+    },
+    "interview": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "said": 0,
+     "real": 0,
+     "hits": [],
+     "missed": []
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,36 @@
+{
+  "source": "Apify store pages and run records for each actor, read in the 26 Nov 2026 benchmark (notes apify-benchmark-linkedin.md, apify-benchmark-indeed-glassdoor.md)",
+  "licence": "Prices and field names are facts about a paid service; no actor code or text is copied. Each actor runs under Apify's own terms.",
+  "checked_note": "Prices are Apify's, free plan, on the date checked.",
+  "country_codes": {"gb": "uk"},
+  "linkedin": [
+    {"id": "2rJKkhh7vjpX7pvjg", "slug": "cheap_scraper/linkedin-job-scraper", "label": "Cheap LinkedIn jobs", "price_model": "pay per event",
+     "per_1000_usd": 0.70, "start_fee_usd": null, "plan": "free", "input_builder": "linkedin_cheap_scraper", "result_reader": "linkedin_cheap_scraper",
+     "last_checked": "2026-11-26"},
+    {"id": "hKByXkMQaC5Qt9UMN", "slug": "curious_coder/linkedin-jobs-scraper", "label": "LinkedIn jobs, closer to your words", "price_model": "pay per event",
+     "per_1000_usd": 2.00, "start_fee_usd": null, "plan": "free", "input_builder": "linkedin_curious_coder", "result_reader": "linkedin_curious_coder",
+     "memory_mbytes": 1024, "last_checked": "2026-11-26"}
+  ],
+  "indeed": [
+    {"id": "valig~indeed-jobs-scraper", "slug": "valig/indeed-jobs-scraper", "label": "Indeed jobs", "price_model": "pay per event",
+     "per_1000_usd": 0.10, "start_fee_usd": 0.001, "plan": "free", "input_builder": "indeed_valig", "result_reader": "indeed_valig",
+     "input_schema": "https://apify.com/valig/indeed-jobs-scraper/input-schema", "max_items_per_run": 1000,
+     "countries": ["ar", "au", "at", "bh", "be", "br", "ca", "cl", "cn", "co", "cr", "cz", "dk", "ec", "eg", "fi", "fr", "de", "gr", "hk", "hu", "in", "id", "ie", "il", "it", "jp", "kw", "lu", "my", "mx", "ma", "nl", "nz", "ng", "no", "om", "pk", "pa", "pe", "ph", "pl", "pt", "qa", "ro", "sa", "sg", "za", "kr", "es", "se", "ch", "tw", "th", "tr", "ua", "ae", "uk", "us", "uy", "ve", "vn"],
+     "memory_mbytes": 256, "one_search_per_run": true, "last_checked": "2026-11-26"}
+  ],
+  "glassdoor": [
+    {"id": "valig~glassdoor-jobs-scraper", "slug": "valig/glassdoor-jobs-scraper", "label": "Glassdoor jobs", "price_model": "pay per event",
+     "per_1000_usd": 0.40, "start_fee_usd": 0.001, "plan": "free", "input_builder": "glassdoor_valig", "result_reader": "glassdoor_valig",
+     "input_schema": "https://apify.com/valig/glassdoor-jobs-scraper/input-schema", "max_items_per_run": 1000,
+     "memory_mbytes": 1024, "one_search_per_run": true, "countries": ["uk", "ie", "de", "fr", "nl", "es", "it", "be", "at", "ch", "ca", "au", "nz", "in", "sg", "hk", "br", "mx", "ar", "us"],
+     "last_checked": "2026-11-26"}
+  ],
+  "examples_note": "The shape of an Actor added by settings (docs/CONNECTOR-STANDARD.md, 'Adding an Actor by settings'). The example is invented, is not under any site, and is switched off: it is never offered and cannot run.",
+  "examples": [
+    {"id": "example-maker~example-job-list", "label": "Example job list", "generic": true, "enabled": false, "price_model": "pay per event",
+     "per_1000_usd": null, "start_fee_usd": null, "plan": "free", "memory_mbytes": 512, "last_checked": null,
+     "input_template": {"searchTerms": "{query}", "location": "{location}", "countryCode": "{country}", "maxItems": "{max_items}", "postedWithinDays": "{posted_within_days}"},
+     "field_map": {"identifier": ["jobKey", "link"], "title": "position", "company": "company.name", "location": "place", "date": "postedOn",
+                   "description": ["fullText", "summary"], "apply_link": "applyHere", "url": "link"}}
+  ]
+}

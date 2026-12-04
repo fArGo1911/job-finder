@@ -1,0 +1,284 @@
+{
+ "lang": "no",
+ "name": "Norwegian",
+ "about": "Extra Norwegian rows found by the MAIL-LANG-01 bench (the base pack already reads Norwegian). Short phrases in the style of the published templates below, not copied text. No published Norwegian interview-invitation text was found; the interview rows are written from common usage and are covered only by the bench.",
+ "status": "check_only",
+ "sources": [
+  {
+   "url": "https://peoplemanagingpeople.com/nb/rekruttering/hr-guide-til-rekrutterings-e-poster-gratis-maler/",
+   "note": "Norwegian recruiting e-mail templates: receipt, rejection"
+  },
+  {
+   "url": "https://www.jobseeker.com/no/jobbsoknad/artikler/avslag-jobbsoknad",
+   "note": "Norwegian rejection wording"
+  },
+  {
+   "url": "https://no.indeed.com/help/employers/articles/115005660163",
+   "note": "Norwegian automated rejection message"
+  }
+ ],
+ "signals": {
+  "applied": [
+   [
+    "søknaden din (på|til|om)[^.]{0,60}(stilling|jobb)[^.]{0,40}er (sendt|registrert|mottatt)|søknaden din er sendt inn",
+    3.5
+   ],
+   [
+    "søknaden(e)? (og vedleggene )?(din|dine|deres)[^.]{0,60}ligger nå hos oss",
+    3.5
+   ]
+  ],
+  "rejected": [
+   [
+    "(har|vi) valgt (en )?(annen|andre) (kandidat|søker)[^.]{0,40}(stilling|jobb)",
+    3.5
+   ],
+   [
+    "valget har falt på (en )?annen (kandidat|søker)[^.]{0,60}(stilling|jobb|erfaring|kvalifikasjon|profil)|falt valget på en annen[^.]{0,60}(søke hos oss|søke igjen)|stillingen er nå besatt|(du|dere) blir dessverre ikke tilbudt stillingen",
+    3.5
+   ],
+   [
+    "vi går (derfor )?ikke videre med (din|deres) søknad(?! om (støtte|midler|sponsor|lån|plass|tilskudd))",
+    3.5
+   ],
+   [
+    "vanskelig valg[^.]{0,120}(kandidat|erfaring)|endte opp med en kandidat",
+    3.5
+   ]
+  ],
+  "interview": [
+   [
+    "(flytte|endre tid for|utsette) intervjuet|endring av tid for intervjuet",
+    3.5
+   ],
+   [
+    "(vil|ønsker å) (gjerne )?(invitere|innkalle) deg til (et |en )?([a-zæøå]+ ?)?(intervju|jobbsamtale)",
+    3.5
+   ],
+   [
+    "du går videre til neste runde[^.]{0,80}(intervju|rekruttering|stilling)|vil gjerne ringe deg for en (kort )?(prat|samtale)",
+    3.5
+   ],
+   [
+    "vi vil gjerne (snakke med deg|møte deg|ha (en|et) (første )?([a-zæøå]+ ?)?(samtale|prat|møte))[^.]{0,80}(stilling|jobb|søknad)",
+    3.5
+   ],
+   [
+    "neste steg[^.]{0,80}(test|oppgave|case)",
+    3.5
+   ]
+  ],
+  "none": [
+   [
+    "(^|[ ,.])jeg [^.]{0,40}(har|skal ha) [^.]{0,20}(jobbintervju|intervju)",
+    4.5
+   ],
+   [
+    "gratis prøveperiode|annonser på [0-9]+ jobbsider",
+    4.5
+   ],
+   [
+    "(^|[^a-z])demo([^a-z]|$)|ett klikk|venteliste|borettslag|styret",
+    4.5
+   ],
+   [
+    "jobbvarsel|nye stillinger",
+    6
+   ],
+   [
+    "leilighet|boligsameie|sameie|leverandør|anbud",
+    8
+   ]
+  ]
+ },
+ "extra": {},
+ "bench": {
+  "own": {
+   "n": 41,
+   "confident_wrong": 0,
+   "wrong": [],
+   "kinds": {
+    "applied": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "said": 6,
+     "real": 7,
+     "hits": [
+      "no01",
+      "nob01",
+      "nob02",
+      "nob03",
+      "nob04",
+      "nob05"
+     ],
+     "missed": []
+    },
+    "rejected": {
+     "precision": 1.0,
+     "recall": 0.889,
+     "said": 8,
+     "real": 9,
+     "hits": [
+      "no02",
+      "no03",
+      "no08",
+      "nob06",
+      "nob07",
+      "nob09",
+      "nob10",
+      "nob11"
+     ],
+     "missed": [
+      "nob08"
+     ]
+    },
+    "interview": {
+     "precision": 1.0,
+     "recall": 0.857,
+     "said": 6,
+     "real": 7,
+     "hits": [
+      "no04",
+      "advno09",
+      "nob12",
+      "nob14",
+      "nob15",
+      "nob16"
+     ],
+     "missed": [
+      "nob13"
+     ]
+    }
+   }
+  },
+  "tuned": {
+   "n": 92,
+   "confident_wrong": 0,
+   "wrong": [],
+   "kinds": {
+    "applied": {
+     "precision": 1.0,
+     "recall": 0.842,
+     "said": 16,
+     "real": 19,
+     "hits": [
+      "bl08",
+      "blind216",
+      "blind4_06",
+      "blno01",
+      "blno02",
+      "blno03",
+      "blno04",
+      "hono01",
+      "hono02",
+      "hono04",
+      "hxno01",
+      "hxno02",
+      "hxno03",
+      "hxno04",
+      "hyno01",
+      "hyno02"
+     ],
+     "missed": [
+      "hono03",
+      "hyno03",
+      "hyno04"
+     ]
+    },
+    "rejected": {
+     "precision": 1.0,
+     "recall": 0.75,
+     "said": 18,
+     "real": 24,
+     "hits": [
+      "bl18",
+      "blind206",
+      "blind4_14",
+      "blind5_37",
+      "h226",
+      "blno05",
+      "blno06",
+      "blno07",
+      "blno08",
+      "hono05",
+      "hono08",
+      "hono09",
+      "hxno05",
+      "hxno06",
+      "hxno08",
+      "hxno09",
+      "hyno05",
+      "hyno06"
+     ],
+     "missed": [
+      "hono06",
+      "hono07",
+      "hxno07",
+      "hyno07",
+      "hyno08",
+      "hyno09"
+     ]
+    },
+    "interview": {
+     "precision": 1.0,
+     "recall": 0.833,
+     "said": 15,
+     "real": 18,
+     "hits": [
+      "bl28",
+      "blind225",
+      "blind4_22",
+      "blno09",
+      "blno10",
+      "blno11",
+      "hono10",
+      "hono12",
+      "hono13",
+      "hxno11",
+      "hxno12",
+      "hxno13",
+      "hyno11",
+      "hyno13",
+      "hyno14"
+     ],
+     "missed": [
+      "hono11",
+      "hxno10",
+      "hyno12"
+     ]
+    }
+   }
+  },
+  "heldout": {
+   "n": 0,
+   "confident_wrong": 0,
+   "wrong": [],
+   "kinds": {
+    "applied": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "said": 0,
+     "real": 0,
+     "hits": [],
+     "missed": []
+    },
+    "rejected": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "said": 0,
+     "real": 0,
+     "hits": [],
+     "missed": []
+    },
+    "interview": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "said": 0,
+     "real": 0,
+     "hits": [],
+     "missed": []
+    }
+   }
+  }
+ }
+}

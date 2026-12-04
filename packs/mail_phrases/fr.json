@@ -1,0 +1,279 @@
+{
+ "lang": "fr",
+ "name": "French",
+ "about": "Extra French rows found by the MAIL-LANG-01 bench (the base pack already reads French). Short phrases in the style of the published templates below, not copied text.",
+ "status": "check_only",
+ "sources": [
+  {
+   "url": "https://payfit.com/fr/fiches-pratiques/mail-refus-candidature/",
+   "note": "French rejection e-mail templates by moment"
+  },
+  {
+   "url": "https://peoplemanagingpeople.com/fr/recrutement/modeles-email-de-recrutement/",
+   "note": "French recruiting e-mail templates: receipt, interview invitation"
+  },
+  {
+   "url": "https://fr.indeed.com/recrutement/c/info/reponse-negative-candidature",
+   "note": "French negative reply to a candidate"
+  }
+ ],
+ "signals": {
+  "applied": [
+   [
+    "(candidature|dossier)[^.]{0,80}(bien été pris(e)? en compte|est bien parvenu|nous est bien parvenu)",
+    3.5
+   ],
+   [
+    "votre candidature[^.]{0,80}a (bien )?été (enregistrée|envoyée|transmise|reçue)",
+    3.5
+   ],
+   [
+    "nous accusons réception de votre (candidature|dossier)",
+    3.5
+   ]
+  ],
+  "rejected": [
+   [
+    "(avons décidé de|avons choisi de) poursuivre avec (un|une) autre (candidat|candidate|profil)|poste est (désormais|maintenant|déjà) pourvu",
+    3.5
+   ],
+   [
+    "poste[^\n]{0,70}est (désormais|maintenant|déjà) pourvu",
+    3.5
+   ]
+  ],
+  "interview": [
+   [
+    "nous (vous )?(invitons|convions) (à|pour) (un|une|votre) entretien (d'embauche|de recrutement|de sélection|téléphonique|en visio|vidéo|pour)",
+    3.5
+   ],
+   [
+    "(ravis|heureux) de vous (accueillir|rencontrer)[^.]{0,60}entretien (pour|avec|d'embauche)",
+    3.5
+   ],
+   [
+    "souhaiter(ions|ais) vous rencontrer[^.]{0,60}(poste|candidature|entretien)",
+    3.5
+   ],
+   [
+    "(décaler|reporter|déplacer|repousser) (notre|votre) entretien(?! de (votre|la|du|vos))|modification de l'horaire de votre entretien",
+    3.5
+   ],
+   [
+    "(prochaine étape|étape suivante)[^.]{0,80}(test|évaluation|assessment)",
+    3.5
+   ],
+   [
+    "pour la suite du processus[^.]{0,80}(test|évaluation|entretien)",
+    3.5
+   ]
+  ],
+  "none": [
+   [
+    "(^|[ ,.])j'ai [^.]{0,30}entretien d'embauche|(^|[ ,.])je (passe|passerai) [^.]{0,20}entretien",
+    4.5
+   ],
+   [
+    "essai gratuit|offres sur [0-9]+ sites",
+    4.5
+   ],
+   [
+    "(^|[^a-z])demo([^a-z]|$)|démonstration|en un clic|liste d.attente",
+    4.5
+   ],
+   [
+    "alerte emploi|offres similaires",
+    6
+   ],
+   [
+    "fournisseur|prestataire|appel d.offres|dossier de location|propriétaire|bailleur|loyer",
+    8
+   ]
+  ]
+ },
+ "extra": {},
+ "bench": {
+  "own": {
+   "n": 41,
+   "confident_wrong": 0,
+   "wrong": [],
+   "kinds": {
+    "applied": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "said": 5,
+     "real": 7,
+     "hits": [
+      "fr01",
+      "frb01",
+      "frb02",
+      "frb03",
+      "frb05"
+     ],
+     "missed": []
+    },
+    "rejected": {
+     "precision": 1.0,
+     "recall": 0.889,
+     "said": 6,
+     "real": 9,
+     "hits": [
+      "fr02",
+      "fr03",
+      "fr08",
+      "frb06",
+      "frb08",
+      "frb10"
+     ],
+     "missed": [
+      "frb09"
+     ]
+    },
+    "interview": {
+     "precision": 1.0,
+     "recall": 0.778,
+     "said": 6,
+     "real": 9,
+     "hits": [
+      "fr04",
+      "fr09",
+      "advfr07",
+      "frb12",
+      "frb15",
+      "frb16"
+     ],
+     "missed": [
+      "advfr10",
+      "frb14"
+     ]
+    }
+   }
+  },
+  "tuned": {
+   "n": 98,
+   "confident_wrong": 0,
+   "wrong": [],
+   "kinds": {
+    "applied": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "said": 18,
+     "real": 20,
+     "hits": [
+      "bl06",
+      "blind214",
+      "blind4_04",
+      "blind5_29",
+      "blfr01",
+      "blfr02",
+      "blfr03",
+      "blfr04",
+      "hofr01",
+      "hofr02",
+      "hofr03",
+      "hxfr01",
+      "hxfr07",
+      "hxfr20",
+      "hyfr01",
+      "hyfr02",
+      "hyfr03",
+      "hyfr04"
+     ],
+     "missed": []
+    },
+    "rejected": {
+     "precision": 1.0,
+     "recall": 0.8,
+     "said": 17,
+     "real": 25,
+     "hits": [
+      "bl16",
+      "blind204",
+      "blind4_12",
+      "blind5_34",
+      "h221",
+      "s319",
+      "blfr05",
+      "blfr07",
+      "blfr08",
+      "hofr05",
+      "hofr07",
+      "hofr08",
+      "hxfr03",
+      "hxfr10",
+      "hyfr05",
+      "hyfr06",
+      "hyfr09"
+     ],
+     "missed": [
+      "hofr06",
+      "hxfr06",
+      "hxfr13",
+      "hyfr07",
+      "hyfr08"
+     ]
+    },
+    "interview": {
+     "precision": 1.0,
+     "recall": 0.85,
+     "said": 16,
+     "real": 20,
+     "hits": [
+      "bl26",
+      "blind223",
+      "blind4_20",
+      "blind5_39",
+      "h222",
+      "blfr09",
+      "blfr10",
+      "blfr11",
+      "hofr10",
+      "hofr12",
+      "hofr13",
+      "hxfr09",
+      "hxfr12",
+      "hxfr17",
+      "hyfr11",
+      "hyfr13"
+     ],
+     "missed": [
+      "hxfr04",
+      "hyfr12",
+      "hyfr14"
+     ]
+    }
+   }
+  },
+  "heldout": {
+   "n": 0,
+   "confident_wrong": 0,
+   "wrong": [],
+   "kinds": {
+    "applied": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "said": 0,
+     "real": 0,
+     "hits": [],
+     "missed": []
+    },
+    "rejected": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "said": 0,
+     "real": 0,
+     "hits": [],
+     "missed": []
+    },
+    "interview": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "said": 0,
+     "real": 0,
+     "hits": [],
+     "missed": []
+    }
+   }
+  }
+ }
+}

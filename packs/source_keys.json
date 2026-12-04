@@ -1,0 +1,35 @@
+{
+  "_about": "How to test a job-source key for free, one entry per source in packs/sources.json that needs a key (S36). Data only: add a source here and the wizard offers it, no code change. 'name' is the Credential Manager label ('JobFinder <name>'). 'fields' are what the person pastes (id, label, how long it must be at least). 'test' is ONE request for ONE result of a fixed neutral word: no place, role, name or CV text is ever sent. 'hosts' are the only hosts the test may call. The request shapes are from memory of each provider's public documentation and are NOT verified: check them on the provider's own page before relying on them (verified=false).",
+  "verified": false,
+  "sources": {
+    "reed": {"name": "Reed", "hosts": ["www.reed.co.uk"], "get_key_url": "https://www.reed.co.uk/developers",
+      "fields": [{"id": "api_key", "label": "key", "min_len": 20}],
+      "test": {"method": "GET", "url": "https://www.reed.co.uk/api/1.0/search?keywords=test&resultsToTake=1", "basic_auth_user": "{api_key}", "ok": [200], "refused": [401, 403]}},
+    "adzuna": {"name": "Adzuna", "hosts": ["api.adzuna.com"], "get_key_url": "https://developer.adzuna.com", "joined": ":",
+      "fields": [{"id": "app_id", "label": "app id", "min_len": 6}, {"id": "app_key", "label": "app key", "min_len": 20}],
+      "test": {"method": "GET", "url": "https://api.adzuna.com/v1/api/jobs/gb/search/1?app_id={app_id}&app_key={app_key}&results_per_page=1&what=test", "ok": [200], "refused": [401, 403]}},
+    "jooble": {"name": "Jooble", "hosts": ["jooble.org"], "get_key_url": "https://jooble.org/api/about",
+      "fields": [{"id": "api_key", "label": "key", "min_len": 20}],
+      "test": {"method": "POST", "url": "https://jooble.org/api/{api_key}", "json": {"keywords": "test", "page": 1}, "ok": [200], "refused": [401, 403, 404]}}
+  },
+  "messages": {
+    "paste_first": "Paste the key first.",
+    "too_short": "That is shorter than {source} usually gives: {what}. Copy it again.",
+    "unknown_source": "Job Finder does not know that source.",
+    "refused": "{source} refused the key. Copy it again from {source}'s own page.",
+    "busy": "{source} is busy or did not answer properly (code {status}). Try again in a minute.",
+    "no_credit": "{source} says this account has no credit left (code {status}). Add credit on {source}'s own page, then test again.",
+    "offline": "There is no internet connection.",
+    "vault": "The key works but Windows did not store it. Nothing was saved.",
+    "tested_ok": "The key works. Nothing is saved yet. Press Save to keep it in Windows Credential Manager on this PC, not in a file.",
+    "connected": "Connected {source}. It is searched from your next search.",
+    "disconnected": "Disconnected {source}.",
+    "mail_disconnected": "Disconnected your mailbox. Job Finder no longer reads your mail.",
+    "undone": "Undone. Connected again.",
+    "undo_expired": "It is too late to undo that. Connect again to use it.",
+    "moved": "Moved the key for {source} from your settings file into Windows Credential Manager.",
+    "move_failed": "Could not move the key for {source} safely, so it stays where it was.",
+    "kept_stored": "A key for {source} is already stored, so the old one in your settings file was dropped.",
+    "backup_note": "Older dated copies of your settings may still hold the old key. They can be removed from the backups screen."
+  }
+}

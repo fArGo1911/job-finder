@@ -1,0 +1,11 @@
+{
+  "_about": "Words in a LinkedIn position that say the person is a recruiter or a headhunter (RECRUITER-01). A position is written in whatever language the connection uses, so every language here is tried on every connection, whatever the interface language is. A word ending in * matches any ending (recruit* = recruiter, recruiting, recruitment); several words are a phrase; matching ignores capital letters and starts at the beginning of a word. 'verified' is true only where a native reader has checked the list; 'to check' languages are a first list from general knowledge of the job titles and are shown to the person as such. The person adds or removes words in Job Finder; this file is only the starting list. No person, company or city is named here.",
+  "languages": {
+    "en": {"name": "English", "verified": true, "words": ["recruit*", "headhunt*", "talent acquisition", "talent partner", "talent sourc*", "talent scout", "executive search", "search partner", "search consultant", "resourc*", "staffing", "sourcer"]},
+    "sv": {"name": "Swedish", "verified": true, "words": ["rekryt*", "bemanning*", "headhunt*", "talent acquisition", "executive search", "sökkonsult*", "personalförmedl*"]},
+    "es": {"name": "Spanish", "verified": false, "words": ["reclut*", "selección de personal", "captación de talento", "headhunt*", "búsqueda de ejecutivos", "búsqueda ejecutiva", "talent acquisition", "consultor de selección", "consultora de selección"]},
+    "de": {"name": "German", "verified": false, "words": ["personalberat*", "personalvermittl*", "personalgewinnung", "personalbeschaff*", "rekrutier*", "headhunt*", "talent acquisition", "executive search", "personaldienstleist*"]},
+    "fr": {"name": "French", "verified": false, "words": ["recruteu*", "recrutement", "chasseu* de têtes", "chargé de recrutement", "chargée de recrutement", "cabinet de recrutement", "headhunt*", "talent acquisition", "chasse de têtes"]},
+    "ms": {"name": "Malay", "verified": false, "words": ["perekrut*", "pengambilan pekerja", "pengambilan tenaga kerja", "pencari bakat", "pemburu bakat", "headhunt*", "talent acquisition", "pencarian eksekutif", "pengambilan bakat"]}
+  }
+}

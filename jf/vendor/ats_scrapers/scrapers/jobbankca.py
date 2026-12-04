@@ -1,0 +1,673 @@
+# Source: https://github.com/kalil0321/ats-scrapers/blob/66ef4ce8f34031d1e9b495b3311f0e17afd4dd1b/src/ats_scrapers/scrapers/jobbankca.py @ 66ef4ce8f3 (25 Nov 2026)
+# Licence: MIT
+# Copyright: Copyright (c) 2026 Kalil Bouzigues
+# Changed: import paths (ats_scrapers -> jf.vendor.ats_scrapers); runs on our own Fetcher/Job in this folder: httpx is replaced by the Fetcher (every request goes through jf.polite, so the full catalogue is read at the polite request rate; the retry loop and Retry-After handling are the Fetcher's, and a 429 raises RateLimited instead of being retried), URLs are plain strings, no RequirementLevel literal; removed the browser-style User-Agent (standard 4); the proxy option is dropped; the job link is joined as text so the outbound scan sees a fixed host. Everything else, including the page passes and the coverage check, is as upstream.
+"""Job Bank Canada (jobbank.gc.ca) scraper.
+
+Canada's federal-government job board, run by Employment and Social
+Development Canada. ~62k live postings across private and public
+sector employers. Free, unauthenticated, server-rendered HTML — there's
+no public JSON API surfaced by the site.
+
+The search endpoint paginates 25 results per page:
+
+    GET https://www.jobbank.gc.ca/jobsearch/jobsearch?searchstring=&sort=D&page=N
+
+Every page the announced count implies can be requested directly. The
+search is served by several index replicas that order postings sharing a
+sort key differently, and each request can land on any of them, so one pass
+over the pages repeats some postings and skips others. The scraper reads
+every page, then reads them all again while the collected set is short of
+the announced count.
+
+Each result is a ``<article id="article-{id}">`` block containing the
+title (``.noctitle``), employer (``.business``), location
+(``.location``), posting date (``.date``), and salary (``.salary``) —
+plus a handful of optional flag tags (``.telework``, ``.appmethod``,
+``.postedonJB``, ``.new``). Salary is free text (``$25.00 hourly``,
+``$110,000.00 to $150,000.00 annually``) and currency is implicitly CAD.
+
+Listing requests omit the body. Use get_description to read the public
+posting in the requested language.
+
+Single-source scraper: ``company_slug`` is informational and ignored —
+every fetch returns the entire active dataset.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import html
+import logging
+import math
+import re
+from datetime import UTC, datetime
+from typing import TYPE_CHECKING, ClassVar
+from urllib.parse import urljoin, urlsplit
+
+from jf.vendor.ats_scrapers.exceptions import ScraperError
+from jf.vendor.ats_scrapers.models import ATSType, EducationRequirement, Job, SalaryPeriod
+from jf.vendor.ats_scrapers.scrapers._htmltree import parse_html
+from jf.vendor.ats_scrapers.scrapers._job_classification import classification_label
+from jf.vendor.ats_scrapers.scrapers.base import BaseScraper, ScraperRegistry
+
+if TYPE_CHECKING:
+    from typing import Any
+
+    from jf.vendor.ats_scrapers.fetch import Fetcher
+    from jf.vendor.ats_scrapers.models import EngagementType
+    from jf.vendor.ats_scrapers.scrapers._htmltree import Node
+
+logger = logging.getLogger(__name__)
+
+SEARCH_URL = "https://www.jobbank.gc.ca/jobsearch/jobsearch"
+POSTING_URL_TEMPLATE = "https://www.jobbank.gc.ca/jobsearch/jobposting/{id}"
+PAGE_SIZE = 25  # Server renders 25 results per page; not configurable.
+MAX_PAGES = 5000
+# More simultaneous connections from one address time out while connecting.
+MAX_CONCURRENCY = 2
+# A pass reads every result page once. Later passes run only while the
+# collected set is short of the announced count.
+MAX_PASSES = 4
+# Postings open and close while the pages are read, so a complete scrape can
+# end slightly short of the count the site announces.
+MIN_COVERAGE = 0.995
+MAX_RETRIES = 4
+RETRY_BASE_DELAY = 1.5
+# Statuses the description read takes as an answer instead of an error.
+_ANY_STATUS = frozenset(range(300, 600))
+DEFAULT_TIMEOUT = 60.0
+
+# --- Parsing primitives -----------------------------------------------------
+#
+# Job Bank's listing HTML is server-rendered JSF — verbose but stable.
+# Anchor on the unambiguous ``<article id="article-{N}">`` opener, then
+# pull each ``<li class="...">`` payload with a targeted regex. We use
+# ``html.unescape`` on every captured fragment so entities like ``&amp;``
+# round-trip cleanly into the canonical Job schema.
+
+_ARTICLE_OPEN_RE = re.compile(r'<article\s+id="article-(\d+)"', re.IGNORECASE)
+# ``<span class="found" id="results-count">68,763</span>``; the French site
+# groups the digits with spaces.
+_RESULTS_COUNT_RE = re.compile(
+    r'id="results-count"[^>]*>\s*(\d[\d,.\s\u00a0\u202f]*)<', re.IGNORECASE
+)
+_RESULT_HREF_RE = re.compile(
+    r'<a\b(?=[^>]*\bclass=["\'][^"\']*\bresultJobItem\b[^"\']*["\'])'
+    r'[^>]*\bhref=["\']([^"\']+)["\']',
+    re.IGNORECASE,
+)
+_TITLE_RE = re.compile(
+    r'<span\s+class="noctitle"[^>]*>(.*?)</span>', re.IGNORECASE | re.DOTALL
+)
+_BUSINESS_RE = re.compile(
+    r'<li\s+class="business"[^>]*>(.*?)</li>', re.IGNORECASE | re.DOTALL
+)
+_LOCATION_RE = re.compile(
+    r'<li\s+class="location"[^>]*>(.*?)</li>', re.IGNORECASE | re.DOTALL
+)
+_DATE_RE = re.compile(
+    r'<li\s+class="date"[^>]*>(.*?)</li>', re.IGNORECASE | re.DOTALL
+)
+_SALARY_RE = re.compile(
+    r'<li\s+class="salary"[^>]*>(.*?)</li>', re.IGNORECASE | re.DOTALL
+)
+_TELEWORK_RE = re.compile(
+    r'<span\s+class="telework"[^>]*>(.*?)</span>', re.IGNORECASE | re.DOTALL
+)
+_APPMETHOD_RE = re.compile(
+    r'<span\s+class="appmethod"[^>]*>(.*?)</span>', re.IGNORECASE | re.DOTALL
+)
+_POSTED_ON_JB_RE = re.compile(r'class="postedonJB"', re.IGNORECASE)
+_NEW_FLAG_RE = re.compile(r'<span\s+class="new"', re.IGNORECASE)
+_JOB_NUMBER_RE = re.compile(
+    r'<li\s+class="source"[^>]*>.*?Job\s*number:.*?(\d{3,})',
+    re.IGNORECASE | re.DOTALL,
+)
+_TAG_RE = re.compile(r"<[^>]+>")
+_WS_RE = re.compile(r"\s+")
+
+# Canadian province / territory abbreviations seen in location strings
+# like ``Calgary, AB`` or ``Burlington (ON)``. Used to set ``country_iso``
+# defensively even when the location string lacks ", Canada".
+_CA_PROVINCES = frozenset({
+    "AB", "BC", "MB", "NB", "NL", "NS", "NT", "NU",
+    "ON", "PE", "QC", "SK", "YT",
+})
+
+# English listings render dates as ``May 08, 2026``; French listings use
+# ``08 mai 2026``. ``_parse_date`` supports both locale-specific forms.
+_MONTHS_EN = {
+    "january": 1, "february": 2, "march": 3, "april": 4, "may": 5,
+    "june": 6, "july": 7, "august": 8, "september": 9, "october": 10,
+    "november": 11, "december": 12,
+    # Abbreviations that occasionally appear.
+    "jan": 1, "feb": 2, "mar": 3, "apr": 4, "jun": 6, "jul": 7,
+    "aug": 8, "sep": 9, "sept": 9, "oct": 10, "nov": 11, "dec": 12,
+}
+_MONTHS_FR = {
+    "janvier": 1, "février": 2, "fevrier": 2, "mars": 3,
+    "avril": 4, "mai": 5, "juin": 6, "juillet": 7, "août": 8,
+    "aout": 8, "septembre": 9, "octobre": 10, "novembre": 11,
+    "décembre": 12, "decembre": 12,
+}
+
+
+@ScraperRegistry.register(ATSType.JOBBANKCA)
+class JobBankCAScraper(BaseScraper):
+    """Job Bank Canada scraper. Single-source: ``company_slug`` is unused."""
+
+    ats = ATSType.JOBBANKCA
+    default_headers: ClassVar[dict[str, str]] = {
+        "Accept": "text/html,application/xhtml+xml",
+        "Accept-Language": "en-CA,en;q=0.9",
+    }
+
+    def __init__(
+        self,
+        company_slug: str,
+        *,
+        timeout: float = DEFAULT_TIMEOUT,
+        include_descriptions: bool = True,
+        proxy: str | None = None,
+        max_pages: int | None = None,
+        language: str = "en",
+    ) -> None:
+        super().__init__(
+            company_slug,
+            timeout=timeout,
+            include_descriptions=include_descriptions,
+            proxy=proxy,
+        )
+        if max_pages is not None and max_pages < 1:
+            raise ScraperError(
+                f"Job Bank max_pages must be positive, got {max_pages}"
+            )
+        self._full_catalogue = max_pages is None
+        self.max_pages = min(max_pages or MAX_PAGES, MAX_PAGES)
+        # ``en`` (default) → english site. ``fr`` → ``?lang=fra`` variant.
+        self.language = language
+
+    async def afetch(self) -> list[Job]:
+        return await self._fetch_async()
+
+    def fetch(self) -> list[Job]:
+        return self._run_sync(self.afetch())
+
+    def get_description(self, job: Job) -> str | None:
+        if job.description:
+            return job.description
+        posting_id = job.ats_id or ""
+        if not re.fullmatch(r"[0-9]+", posting_id):
+            return None
+        # Preserve Job Bank's TFW route and use its official French counterpart
+        # for French scrapes. Both domains serve the detail markup over HTTP.
+        tfw = urlsplit(job.url).path == f"/jobsearch/jobpostingtfw/{posting_id}"
+        if self.language == "fr":
+            route = "jobsearch/offredemploietet" if tfw else "rechercheemplois/offredemploi"
+            url = f"https://www.guichetemplois.gc.ca/{route}/{posting_id}"
+        else:
+            route = "jobpostingtfw" if tfw else "jobposting"
+            url = f"https://www.jobbank.gc.ca/jobsearch/{route}/{posting_id}"
+        async def read() -> str | None:
+            async with self.make_fetcher() as fetch:
+                try:
+                    response = await fetch.request("GET", url, handled=_ANY_STATUS)
+                except ScraperError:
+                    return None
+            # Gone, moved or refused: the job keeps no description and the batch goes on.
+            return response.text if response.status_code == 200 else None
+
+        page = self._run_sync(read())
+        if page is None:
+            return None
+        posting = next((node for node in parse_html(page).walk()
+                        if "job-posting-details-body" in node.classes), None)
+        if posting is None:
+            return None
+        _apply_classification(job, posting)
+        job.description = _detail_description(posting)
+        return job.description
+
+    async def _fetch_async(self) -> list[Job]:
+        jobs: dict[str, Job] = {}
+        sem = asyncio.Semaphore(MAX_CONCURRENCY)
+        async with self.make_fetcher(
+            retries=MAX_RETRIES, retry_base_delay=RETRY_BASE_DELAY,
+        ) as client:
+            announced, first_jobs = await self._read_page(client, sem, 1)
+            if not first_jobs:
+                if self._full_catalogue:
+                    raise ScraperError(
+                        "Job Bank full-catalogue scrape returned no jobs"
+                    )
+                return []
+            if announced is None:
+                raise ScraperError("Job Bank page=1 announced no result count")
+            for job in first_jobs:
+                jobs.setdefault(job.ats_id, job)
+
+            pages = range(2, min(_page_count(announced), self.max_pages) + 1)
+            # Pages can announce different counts. The highest one seen in a
+            # pass sets the pages it reads and the coverage it must reach.
+            counts = [announced]
+            for pass_number in range(1, MAX_PASSES + 1):
+                self._check_page_limit(announced)
+                # The count can grow while a pass runs; the pages it adds
+                # belong to the same pass.
+                while pages:
+                    for page_announced, page_jobs in await self._read_pages(
+                        client, sem, pages
+                    ):
+                        if page_announced is not None:
+                            counts.append(page_announced)
+                        for job in page_jobs:
+                            jobs.setdefault(job.ats_id, job)
+                    announced = max(counts, default=announced)
+                    self._check_page_limit(announced)
+                    last_page = min(_page_count(announced), self.max_pages)
+                    pages = range(pages.stop, last_page + 1)
+                logger.info(
+                    "Job Bank pass %d: %d of %d announced results collected",
+                    pass_number, len(jobs), announced,
+                )
+                if not self._full_catalogue or (
+                    len(jobs) >= math.ceil(announced * MIN_COVERAGE)
+                ):
+                    return list(jobs.values())
+                pages = range(1, _page_count(announced) + 1)
+                counts = []
+        raise ScraperError(
+            f"Job Bank collected {len(jobs)} of the {announced} announced "
+            f"results after {MAX_PASSES} passes"
+        )
+
+    def _check_page_limit(self, announced: int) -> None:
+        if self._full_catalogue and _page_count(announced) > MAX_PAGES:
+            raise ScraperError(
+                f"Job Bank announced {announced} results, beyond its "
+                f"{MAX_PAGES}-page safety limit"
+            )
+
+    async def _read_pages(
+        self,
+        client: Fetcher,
+        sem: asyncio.Semaphore,
+        pages: range,
+    ) -> list[tuple[int | None, list[Job]]]:
+        tasks = [
+            asyncio.create_task(self._read_page(client, sem, page))
+            for page in pages
+        ]
+        try:
+            return await asyncio.gather(*tasks)
+        except BaseException:
+            for task in tasks:
+                task.cancel()
+            await asyncio.gather(*tasks, return_exceptions=True)
+            raise
+
+    async def _read_page(
+        self,
+        client: Fetcher,
+        sem: asyncio.Semaphore,
+        page: int,
+    ) -> tuple[int | None, list[Job]]:
+        """Fetch one result page and return its announced count and jobs."""
+        html_text = await self._fetch_page(client, sem, page)
+        page_jobs = self._parse_page(html_text, fetched_at=datetime.now(tz=UTC))
+        article_count = sum(1 for _ in _ARTICLE_OPEN_RE.finditer(html_text))
+        if len(page_jobs) != article_count:
+            raise ScraperError(
+                f"Job Bank page={page} contained {article_count} "
+                f"articles but parsed {len(page_jobs)}"
+            )
+        if 'id="results-count"' not in html_text:
+            raise ScraperError(f"Job Bank page={page} lacked result markup")
+        return _announced_total(html_text), page_jobs
+
+    async def _fetch_page(
+        self,
+        client: Fetcher,
+        sem: asyncio.Semaphore,
+        page: int,
+    ) -> str:
+        params: dict[str, Any] = {
+            "searchstring": "",
+            "sort": "D",  # Date posted; ``M`` is best match.
+            "page": page,
+        }
+        if self.language == "fr":
+            params["lang"] = "fra"
+        # The Fetcher retries 5xx and network errors with backoff; a 429 raises
+        # RateLimited (jf.polite saves the cooldown), any other status is an error.
+        async with sem:
+            response = await client.request("GET", SEARCH_URL, params=params)
+        return response.text
+
+    # --- parsing ------------------------------------------------------------
+
+    def _parse_page(
+        self, html_text: str, *, fetched_at: datetime | None = None,
+    ) -> list[Job]:
+        """Split the page into ``<article>`` blocks and parse each.
+
+        Blocks that fail to parse are skipped with a debug log entry —
+        we never want a single malformed listing to bring down the run.
+        """
+        jobs: list[Job] = []
+        positions = [m.start() for m in _ARTICLE_OPEN_RE.finditer(html_text)]
+        if not positions:
+            return jobs
+        positions.append(len(html_text))
+        for i in range(len(positions) - 1):
+            chunk = html_text[positions[i]:positions[i + 1]]
+            job = self._parse_job(chunk, fetched_at=fetched_at)
+            if job is not None:
+                jobs.append(job)
+        return jobs
+
+    def _parse_job(
+        self, chunk: str, *, fetched_at: datetime | None = None,
+    ) -> Job | None:
+        m = _ARTICLE_OPEN_RE.search(chunk)
+        if not m:
+            return None
+        ats_id = m.group(1).strip()
+        title = _capture_text(_TITLE_RE, chunk)
+        if not ats_id or not title:
+            return None
+
+        company = _capture_text(_BUSINESS_RE, chunk) or "Job Bank Canada"
+        location = _capture_text(_LOCATION_RE, chunk)
+        if location:
+            # Strip the leading "Location" wb-inv label that survives
+            # tag-stripping ("LocationCalgary, AB" → "Calgary, AB").
+            location = re.sub(r"^Location\s*", "", location).strip() or None
+
+        # Date renders as ``May 08, 2026`` on the English site. The
+        # ``.date`` <li> sometimes carries an ``"Expires May 22, 2026"``
+        # second line; we strip everything past the first comma+year.
+        date_raw = _capture_text(_DATE_RE, chunk)
+        posted_at = _parse_date(date_raw)
+
+        # Salary: ``Salary $42.00 to $50.00 hourly (to be negotiated)``.
+        # Drop the leading "Salary" wb-inv label before storing.
+        salary_raw = _capture_text(_SALARY_RE, chunk)
+        salary_summary = None
+        salary_currency = None
+        salary_period = None
+        if salary_raw:
+            salary_summary = re.sub(r"^Salary\s*", "", salary_raw).strip() or None
+            salary_period = _salary_period(salary_summary)
+            if salary_summary and "$" in salary_summary and salary_period:
+                salary_currency = "CAD"
+
+        telework = _capture_text(_TELEWORK_RE, chunk)
+        appmethod = _capture_text(_APPMETHOD_RE, chunk)
+        is_remote = _infer_is_remote(telework, title)
+
+        job_number = None
+        jn = _JOB_NUMBER_RE.search(chunk)
+        if jn:
+            job_number = jn.group(1).strip()
+
+        raw: dict[str, Any] = {"posted_text": date_raw} if date_raw else {}
+        if telework:
+            raw["telework"] = telework
+        if appmethod:
+            raw["application_method"] = appmethod
+        if _POSTED_ON_JB_RE.search(chunk):
+            raw["posted_on_job_bank"] = True
+        if _NEW_FLAG_RE.search(chunk):
+            raw["new_flag"] = True
+        if job_number and job_number != ats_id:
+            raw["jobbank_number"] = job_number
+
+        country_iso = _infer_country_iso(location)
+        language = self.language if self.language in {"en", "fr"} else "en"
+
+        return Job(
+            url=_posting_url(chunk, ats_id),
+            title=title,
+            company=company,
+            ats_type=ATSType.JOBBANKCA,
+            ats_id=ats_id,
+            location=location,
+            country_iso=country_iso,
+            region="North America" if country_iso == "CA" else None,
+            is_remote=is_remote,
+            salary_summary=salary_summary,
+            salary_currency=salary_currency,
+            salary_period=salary_period,
+            commitment=telework or None,
+            requisition_id=job_number,
+            posted_at=posted_at,
+            fetched_at=fetched_at or datetime.now(tz=UTC),
+            language=language,
+            raw=raw or None,
+        )
+
+
+_NO_EDUCATION = {
+    "no degree, certificate or diploma", "aucun certificat, diplôme ou grade",
+    "no degree required", "not required", "no requirement", "equivalent experience",
+    "or equivalent experience", "expérience équivalente", "ou expérience équivalente",
+}
+
+_ENGAGEMENT_TERMS: dict[str, EngagementType] = {
+    "permanent employment": "permanent",
+    "permanent": "permanent",
+    "fixed term": "fixed_term",
+    "durée déterminée": "fixed_term",
+    "temporary": "temporary",
+    "temporaire": "temporary",
+    "apprenticeship": "apprenticeship",
+    "internship": "internship",
+    "stage": "internship",
+}
+
+
+def _rdfa_label(node: Node) -> str:
+    if content := node.attrs.get("content"):
+        return content.strip()
+    # Inline spans can contain a separately displayed qualification or work schedule.
+    parts = (child if isinstance(child, str) else child.text() for child in node.children)
+    return " ".join(" ".join(parts).split())
+
+
+def _apply_classification(job: Job, posting: Node) -> None:
+    raw = dict(job.raw or {})
+    labels: list[str] = []
+    requirements: list[EducationRequirement] = []
+    for node in posting.walk():
+        properties = node.attrs.get("property", "").split()
+        if "employmentType" in properties and (terms := _rdfa_label(node)):
+            raw["employment_terms"] = terms
+            job.commitment = terms
+            duration = re.sub(r"\b(?:full[ -]time|part[ -]time|temps plein|temps partiel)\b",
+                              "", terms.casefold()).strip()
+            job.engagement_type = _ENGAGEMENT_TERMS.get(duration)
+        if "educationRequirements" not in properties:
+            continue
+        label = _rdfa_label(node)
+        if not label or label in labels:
+            continue
+        labels.append(label)
+        if not classification_label(label) or label.casefold().rstrip(".") in _NO_EDUCATION:
+            continue
+        level = "required"
+        if re.search(r"\b(?:optional|facultati(?:f|ve)|optionnel(?:le)?)\b", label, re.I):
+            level = "optional"
+        elif re.search(r"\b(?:preferred|an asset|un atout|souhaitée?)\b", label, re.I):
+            level = "preferred"
+        requirements.append(EducationRequirement(label=label, requirement=level))
+    if labels:
+        raw["education_requirements"] = labels
+        job.education_requirements = requirements or None
+    job.raw = raw or None
+
+
+def _detail_description(posting: Node) -> str | None:
+    sections = []
+    has_main_body = False
+    fallback = ""
+    for node in posting.walk():
+        if ("main-job-posting-detail" in node.classes or "job-audience" in node.classes
+                or node.attrs.get("id") == "employmentGroup"):
+            if text := node.lines():
+                sections.append(text)
+                has_main_body |= "main-job-posting-detail" in node.classes
+        elif "description" in node.attrs.get("property", "").split() and not fallback:
+            fallback = node.lines()
+    text = "\n\n".join(sections) if has_main_body else fallback
+    return text[:25_000] or None
+
+
+def _announced_total(html_text: str) -> int | None:
+    """The number of results the page announces."""
+    match = _RESULTS_COUNT_RE.search(html_text)
+    if match is None:
+        return None
+    digits = re.sub(r"\D", "", match.group(1))
+    return int(digits) if digits else None
+
+
+def _page_count(announced: int) -> int:
+    return max(1, math.ceil(announced / PAGE_SIZE))
+
+
+def _posting_url(chunk: str, ats_id: str) -> str:
+    fallback = POSTING_URL_TEMPLATE.format(id=ats_id)
+    match = _RESULT_HREF_RE.search(chunk)
+    if not match:
+        return fallback
+
+    href = html.unescape(match.group(1)).strip()
+    parsed = urlsplit(urljoin("https://www.jobbank.gc.ca", href))
+    path = re.sub(r";jsessionid=[^/?#]+", "", parsed.path, flags=re.IGNORECASE)
+    if (
+        parsed.netloc.lower() != "www.jobbank.gc.ca"
+        or not path.startswith("/jobsearch/jobposting")
+        or not path.endswith(f"/{ats_id}")
+    ):
+        return fallback
+    return "https://www.jobbank.gc.ca/" + path.lstrip("/")
+
+
+# --- module-level helpers ----------------------------------------------------
+
+
+def _salary_period(summary: str | None) -> SalaryPeriod | None:
+    if not summary:
+        return None
+    normalized = summary.casefold().replace("’", "'")
+    markers: tuple[tuple[SalaryPeriod, tuple[str, ...]], ...] = (
+        ("HOUR", ("hourly", "per hour", "par heure", "de l'heure", "à l'heure")),
+        ("DAY", ("daily", "per day", "par jour")),
+        ("WEEK", ("weekly", "per week", "par semaine")),
+        ("MONTH", ("monthly", "per month", "par mois")),
+        (
+            "YEAR",
+            ("annually", "annual", "yearly", "per year", "par année", "annuel"),
+        ),
+    )
+    for period, candidates in markers:
+        if any(candidate in normalized for candidate in candidates):
+            return period
+    return None
+
+
+def _capture_text(pattern: re.Pattern[str], chunk: str) -> str | None:
+    """Run ``pattern`` against ``chunk`` and return cleaned inner text.
+
+    Strips nested tags, collapses whitespace, unescapes HTML entities.
+    Returns ``None`` when the match is empty.
+    """
+    m = pattern.search(chunk)
+    if not m:
+        return None
+    raw = m.group(1)
+    text = _TAG_RE.sub(" ", raw)
+    text = html.unescape(text)
+    text = _WS_RE.sub(" ", text).strip()
+    return text or None
+
+
+def _parse_date(value: str | None) -> datetime | None:
+    """Parse an English or French Job Bank publication date."""
+    if not value:
+        return None
+    # Some listings include a trailing "Expires..." clause we don't
+    # care about for posted_at.
+    head = value.split("Expires", 1)[0].strip()
+    m = re.search(r"([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})", head)
+    if m:
+        month = _MONTHS_EN.get(m.group(1).lower())
+        if month is not None:
+            try:
+                return datetime(
+                    int(m.group(3)), month, int(m.group(2)), tzinfo=UTC,
+                )
+            except ValueError:
+                return None
+    french = re.search(r"(\d{1,2})\s+([A-Za-zÀ-ÿ]+)\s+(\d{4})", head)
+    if not french:
+        return None
+    month = _MONTHS_FR.get(french.group(2).lower())
+    if month is None:
+        return None
+    try:
+        return datetime(
+            int(french.group(3)), month, int(french.group(1)), tzinfo=UTC,
+        )
+    except ValueError:
+        return None
+
+
+def _infer_is_remote(telework: str | None, title: str) -> bool | None:
+    """Set ``is_remote=True`` only when the source explicitly says so.
+
+    Job Bank ships ``<span class="telework">`` with one of four
+    labels: ``On site``, ``Hybrid``, ``Remote``, ``Telework``. We
+    return ``True`` for the last two (telework is the older synonym),
+    ``False`` only for the explicit ``On site``, and ``None`` for
+    hybrid or missing flags so the downstream enrichment isn't
+    forced to commit prematurely.
+    """
+    if telework:
+        t = telework.strip().lower()
+        if "remote" in t or "telework" in t or "télétravail" in t:
+            return True
+        if t == "on site" or "sur place" in t:
+            return False
+        if "hybrid" in t or "hybride" in t:
+            return None
+    # Title-only fallback mirrors the schema's documented behavior:
+    # only ever assert True, never False.
+    title_lc = title.lower()
+    if "remote" in title_lc or "télétravail" in title_lc:
+        return True
+    return None
+
+
+def _infer_country_iso(location: str | None) -> str | None:
+    """Return ``"CA"`` when the location string contains a Canadian
+    province / territory code or the word ``Canada``.
+
+    Job Bank only posts Canadian jobs in practice, but we still gate on
+    a visible signal so we don't claim country for, say, a freshly
+    redesigned page where the location field is empty.
+    """
+    if not location:
+        return "CA"  # Job Bank is Canada-only; default when unknown.
+    if "Canada" in location:
+        return "CA"
+    for token in re.findall(r"\b([A-Z]{2})\b", location):
+        if token in _CA_PROVINCES:
+            return "CA"
+    # Province inside parens, e.g. ``Burlington (ON)``.
+    for token in re.findall(r"\(([A-Z]{2})\)", location):
+        if token in _CA_PROVINCES:
+            return "CA"
+    return "CA"

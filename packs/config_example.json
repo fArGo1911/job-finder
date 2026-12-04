@@ -1,0 +1,39 @@
+{
+ "_about": "An EXAMPLE of config.json with the settings a new profile starts with and no personal data. Job Finder makes the real one in your own folder when you first start it; nothing here is read as yours. A key, token or password is never kept in this file.",
+ "schema": 2,
+ "target_roles": [],
+ "locations": {},
+ "areas": [],
+ "matching": {},
+ "scores": {
+  "excellent": 85,
+  "good": 70,
+  "potential": 55,
+  "borderline_floor": 40
+ },
+ "looking": {
+  "direction": "",
+  "roles": [],
+  "deal_breakers": [],
+  "level": ""
+ },
+ "features": {
+  "linkedin": false
+ },
+ "linkedin_search": {
+  "paid_runs": false
+ },
+ "company_sites": {
+  "enabled": false
+ },
+ "mail": {
+  "provider": "none"
+ },
+ "ai": {
+  "mode": "none"
+ },
+ "ollama": {
+  "url": "http://localhost:11434",
+  "enabled": false
+ }
+}

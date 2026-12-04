@@ -1,0 +1,16 @@
+{
+ "_about": "Section headings of a CV in the languages a CV may be written in (lower case, whole line). A line that is one of these is never a job title, and it ends the search for a title next to a dated line (jf/cv_facts.dated_titles; ACTOR-REVIEW 30 Nov 2026: 'Profile' and 'Education' were read as titles). Data only: add a heading or a language freely.",
+ "headings": [
+  "profile", "summary", "about me", "objective", "experience", "work experience", "professional experience", "employment", "employment history", "career", "career history", "education", "qualifications", "skills", "key skills", "languages", "references", "certificates", "certifications", "interests", "contact", "personal details", "earlier career",
+  "profil", "sammanfattning", "om mig", "erfarenhet", "arbetslivserfarenhet", "yrkeserfarenhet", "anställningar", "utbildning", "kompetenser", "färdigheter", "språk", "referenser", "intressen", "kontakt",
+  "berufserfahrung", "werdegang", "beruflicher werdegang", "ausbildung", "bildung", "kenntnisse", "fähigkeiten", "sprachen", "referenzen", "zusammenfassung", "kontaktdaten",
+  "expérience", "expérience professionnelle", "expériences", "formation", "compétences", "langues", "références", "centres d'intérêt", "résumé",
+  "perfil", "experiencia", "experiencia profesional", "formación", "educación", "habilidades", "idiomas", "referencias",
+  "ervaring", "werkervaring", "opleiding", "vaardigheden", "talen",
+  "esperienza", "esperienze professionali", "istruzione", "formazione", "competenze", "lingue",
+  "erfaring", "arbejdserfaring", "uddannelse", "utdanning", "arbeidserfaring", "kompetencer", "sprog",
+  "kokemus", "työkokemus", "koulutus", "osaaminen", "kielitaito",
+  "doświadczenie", "doświadczenie zawodowe", "wykształcenie", "umiejętności", "języki",
+  "experiência", "experiência profissional", "formação", "educação", "competências", "idiomas"
+ ]
+}

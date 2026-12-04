@@ -1,0 +1,101 @@
+{
+ "_about": "Words of the '?' keyboard list (S55), delivered to the dashboard as D.keys_copy. Every text here is a catalogue key (packs/i18n) that the page looks up with tr(), so the list follows the chosen language. The rows are the keys the page reacts to; tests/test_walk_r44.py checks that every key the page reads is here.",
+ "title": "dash.keys.title",
+ "find": "dash.keys.find",
+ "close": "dash.keys.close",
+ "none": "dash.keys.none",
+ "note": "dash.keys.note",
+ "groups": [
+  {
+   "name": "dash.keys.g_everywhere",
+   "rows": [
+    [
+     "/",
+     "dash.keys.r_find"
+    ],
+    [
+     "?",
+     "dash.keys.r_this"
+    ],
+    [
+     "1",
+     "dash.keys.r_decide"
+    ],
+    [
+     "2",
+     "dash.keys.r_apply"
+    ],
+    [
+     "3",
+     "dash.keys.r_follow"
+    ],
+    [
+     "4",
+     "dash.keys.r_recruiters"
+    ],
+    [
+     "5",
+     "dash.keys.r_settings"
+    ],
+    [
+     "6",
+     "dash.keys.r_apps"
+    ],
+    [
+     "Escape",
+     "dash.keys.r_escape"
+    ],
+    [
+     "Z",
+     "dash.keys.r_undo"
+    ]
+   ]
+  },
+  {
+   "name": "dash.keys.g_lists",
+   "rows": [
+    [
+     "J",
+     "dash.keys.r_next"
+    ],
+    [
+     "K",
+     "dash.keys.r_prev"
+    ],
+    [
+     "S",
+     "dash.keys.r_save"
+    ],
+    [
+     "R",
+     "dash.keys.r_notnow"
+    ],
+    [
+     "X",
+     "dash.keys.r_reject"
+    ],
+    [
+     "A",
+     "dash.keys.r_applied"
+    ]
+   ]
+  },
+  {
+   "name": "dash.keys.g_chosen",
+   "rows": [
+    [
+     "O",
+     "dash.keys.r_open"
+    ],
+    [
+     "V",
+     "dash.keys.r_read"
+    ],
+    [
+     "E",
+     "dash.keys.r_assess"
+    ]
+   ]
+  }
+ ]
+}

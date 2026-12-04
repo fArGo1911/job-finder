@@ -1,0 +1,3290 @@
+{
+ "schema": 1,
+ "groups": [
+  {
+   "id": "looking_for",
+   "label_key": "settings.tab.looking_for",
+   "overview": "#/settings/looking-for",
+   "owner_spec": "S4"
+  },
+  {
+   "id": "places",
+   "label_key": "settings.tab.places",
+   "overview": "#/settings/places",
+   "owner_spec": "S61"
+  },
+  {
+   "id": "leave_out",
+   "label_key": "settings.tab.leave_out",
+   "overview": "#/settings/leave-out",
+   "owner_spec": "S62"
+  },
+  {
+   "id": "searches",
+   "label_key": "settings.tab.searches",
+   "overview": "#/settings/searches",
+   "owner_spec": "S63"
+  },
+  {
+   "id": "reminders",
+   "label_key": "settings.tab.reminders",
+   "overview": "#/settings/reminders",
+   "owner_spec": "S64"
+  },
+  {
+   "id": "connections",
+   "label_key": "settings.tab.connections",
+   "overview": "#/settings/connections",
+   "owner_spec": "S65"
+  },
+  {
+   "id": "ai",
+   "label_key": "settings.tab.ai",
+   "overview": "#/settings/ai",
+   "owner_spec": "S5"
+  },
+  {
+   "id": "data",
+   "label_key": "settings.tab.data",
+   "overview": "#/settings/data",
+   "owner_spec": "S66"
+  },
+  {
+   "id": "cvs",
+   "label_key": "settings.tab.cvs",
+   "overview": "#/experience/cvs",
+   "owner_spec": "S19"
+  },
+  {
+   "id": "employers",
+   "label_key": "settings.tab.employers",
+   "overview": "#/employers",
+   "owner_spec": "S25"
+  },
+  {
+   "id": "recruiters",
+   "label_key": "settings.tab.recruiters",
+   "overview": "#/employers/recruiters",
+   "owner_spec": "S16"
+  }
+ ],
+ "settings": [
+  {
+   "id": "looking.direction",
+   "group": "looking_for",
+   "overview": "#/settings/looking-for",
+   "config_key": "direction.mode",
+   "in_context": [
+    {
+     "object": "job",
+     "spec": "S9",
+     "element": "header",
+     "control": "ctx.looking_direction.s9_header",
+     "effect": "ctx.looking_direction.s9_header.effect"
+    },
+    {
+     "object": "job",
+     "spec": "S18",
+     "element": "E2",
+     "control": "ctx.looking_direction.s18_e2",
+     "effect": "ctx.looking_direction.s18_e2.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.looking_direction.label",
+   "help_key": "settings.looking_direction.why",
+   "type": "enum{stay,sideways,change,starting}",
+   "default": null,
+   "default_legacy": "stay",
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S4",
+   "history": true
+  },
+  {
+   "id": "looking.roles",
+   "group": "looking_for",
+   "overview": "#/settings/looking-for",
+   "config_key": "target_roles",
+   "in_context": [
+    {
+     "object": "job",
+     "spec": "S10",
+     "element": "E14",
+     "control": "ctx.looking_roles.s10_e14",
+     "effect": "ctx.looking_roles.s10_e14.effect"
+    },
+    {
+     "object": "cv",
+     "spec": "S19",
+     "element": "cvs.ctx.roles",
+     "control": "ctx.looking_roles.s19_cvs_ctx_roles",
+     "effect": "ctx.looking_roles.s19_cvs_ctx_roles.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.looking_roles.label",
+   "help_key": "settings.looking_roles.why",
+   "type": "list[role]",
+   "default": [],
+   "default_legacy": "kept from v1",
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S4",
+   "history": true
+  },
+  {
+   "id": "looking.open_roles",
+   "group": "looking_for",
+   "overview": "#/settings/looking-for",
+   "config_key": "direction.open_to_roles",
+   "in_context": [
+    {
+     "object": "job",
+     "spec": "S18",
+     "element": "card_menu",
+     "control": "ctx.looking_open_roles.s18_card_menu",
+     "effect": "ctx.looking_open_roles.s18_card_menu.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.looking_open_roles.label",
+   "help_key": "settings.looking_open_roles.why",
+   "type": "list[role]",
+   "default": [],
+   "default_legacy": null,
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S4",
+   "history": true
+  },
+  {
+   "id": "looking.level_min",
+   "group": "looking_for",
+   "overview": "#/settings/looking-for",
+   "config_key": "matching.level_floor",
+   "in_context": [
+    {
+     "object": "job",
+     "spec": "S9",
+     "element": "E10",
+     "control": "ctx.looking_level_min.s9_e10",
+     "effect": "ctx.looking_level_min.s9_e10.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.looking_level_min.label",
+   "help_key": "settings.looking_level_min.why",
+   "type": "level{scale,step}",
+   "default": null,
+   "default_legacy": null,
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S4",
+   "history": true
+  },
+  {
+   "id": "looking.level_max",
+   "group": "looking_for",
+   "overview": "#/settings/looking-for",
+   "config_key": "matching.level_ceiling",
+   "in_context": [
+    {
+     "object": "job",
+     "spec": "S9",
+     "element": "E10",
+     "control": "ctx.looking_level_max.s9_e10",
+     "effect": "ctx.looking_level_max.s9_e10.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.looking_level_max.label",
+   "help_key": "settings.looking_level_max.why",
+   "type": "level{scale,step}",
+   "default": null,
+   "default_legacy": null,
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S4",
+   "history": true
+  },
+  {
+   "id": "looking.pay",
+   "group": "looking_for",
+   "overview": "#/settings/looking-for",
+   "config_key": "pay",
+   "in_context": [
+    {
+     "object": "job",
+     "spec": "S10",
+     "element": "E22",
+     "control": "ctx.looking_pay.s10_e22",
+     "effect": "ctx.looking_pay.s10_e22.effect"
+    },
+    {
+     "object": "job",
+     "spec": "S9",
+     "element": "E10",
+     "control": "ctx.looking_pay.s9_e10",
+     "effect": "ctx.looking_pay.s9_e10.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.looking_pay.label",
+   "help_key": "settings.looking_pay.why",
+   "type": "money{amount,currency,period}",
+   "default": {
+    "amount": null,
+    "currency": "from the first place's country",
+    "period": "year"
+   },
+   "default_legacy": "parsed from the old text, text kept",
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S4",
+   "history": true
+  },
+  {
+   "id": "looking.pay_unstated",
+   "group": "looking_for",
+   "overview": "#/settings/looking-for",
+   "config_key": "pay.include_unstated",
+   "in_context": [
+    {
+     "object": "job",
+     "spec": "S10",
+     "element": "E22",
+     "control": "ctx.looking_pay_unstated.s10_e22",
+     "effect": "ctx.looking_pay_unstated.s10_e22.effect"
+    },
+    {
+     "object": "job",
+     "spec": "S9",
+     "element": "E10",
+     "control": "ctx.looking_pay_unstated.s9_e10",
+     "effect": "ctx.looking_pay_unstated.s9_e10.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.looking_pay_unstated.label",
+   "help_key": "settings.looking_pay_unstated.why",
+   "type": "bool",
+   "default": true,
+   "default_legacy": null,
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S4",
+   "history": true
+  },
+  {
+   "id": "looking.industries",
+   "group": "looking_for",
+   "overview": "#/settings/looking-for",
+   "config_key": "direction.open_to_industries",
+   "in_context": [
+    {
+     "object": "job",
+     "spec": "S10",
+     "element": "E14",
+     "control": "ctx.looking_industries.s10_e14",
+     "effect": "ctx.looking_industries.s10_e14.effect"
+    },
+    {
+     "object": "job",
+     "spec": "S10",
+     "element": "E14",
+     "control": "ctx.looking_industries.s10_e14",
+     "effect": "ctx.looking_industries.s10_e14.effect"
+    },
+    {
+     "object": "job",
+     "spec": "S9",
+     "element": "E10",
+     "control": "ctx.looking_industries.s9_e10",
+     "effect": "ctx.looking_industries.s9_e10.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.looking_industries.label",
+   "help_key": "settings.looking_industries.why",
+   "type": "list[industry]",
+   "default": [],
+   "default_legacy": null,
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S4",
+   "history": true
+  },
+  {
+   "id": "looking.scoring",
+   "group": "looking_for",
+   "overview": "#/settings/looking-for",
+   "config_key": "scoring.weights",
+   "in_context": [
+    {
+     "object": "job",
+     "spec": "S10",
+     "element": "E2b",
+     "control": "ctx.looking_scoring.s10_e2b",
+     "effect": "ctx.looking_scoring.s10_e2b.effect"
+    },
+    {
+     "object": "job",
+     "spec": "S10",
+     "element": "E2b",
+     "control": "ctx.looking_scoring.s10_e2b",
+     "effect": "ctx.looking_scoring.s10_e2b.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.looking_scoring.label",
+   "help_key": "settings.looking_scoring.why",
+   "type": "scoring weights{part: points}",
+   "default": "pack weights 30/25/15/10/10/10",
+   "default_legacy": "kept from v1",
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S45",
+   "history": true
+  },
+  {
+   "id": "looking.score_groups",
+   "group": "looking_for",
+   "overview": "#/settings/looking-for",
+   "config_key": "scores",
+   "in_context": [],
+   "no_context_reason": "whole app",
+   "label_key": "settings.looking_score_groups.label",
+   "help_key": "settings.looking_score_groups.why",
+   "type": "scores{excellent,good,potential,borderline_floor}",
+   "default": "pack values",
+   "default_legacy": "kept from v1",
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S45",
+   "history": true
+  },
+  {
+   "id": "places.locations",
+   "group": "places",
+   "overview": "#/settings/places",
+   "config_key": "locations",
+   "in_context": [
+    {
+     "object": "job",
+     "spec": "S10",
+     "element": "E14",
+     "control": "ctx.places_locations.s10_e14",
+     "effect": "ctx.places_locations.s10_e14.effect"
+    },
+    {
+     "object": "search_result",
+     "spec": "S21",
+     "element": "E12",
+     "control": "ctx.places_locations.s21_e12",
+     "effect": "ctx.places_locations.s21_e12.effect"
+    },
+    {
+     "object": "search_result",
+     "spec": "S44",
+     "element": "E7e",
+     "control": "ctx.places_locations.s44_e7e",
+     "effect": "ctx.places_locations.s44_e7e.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.places_locations.label",
+   "help_key": "settings.places_locations.why",
+   "type": "map{name: {country,match,id}}",
+   "default": {},
+   "default_legacy": "2 places kept",
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S61",
+   "history": true
+  },
+  {
+   "id": "places.left_out",
+   "group": "places",
+   "overview": "#/settings/places",
+   "config_key": "places.left_out",
+   "in_context": [
+    {
+     "object": "job",
+     "spec": "S10",
+     "element": "E14",
+     "control": "ctx.places_left_out.s10_e14",
+     "effect": "ctx.places_left_out.s10_e14.effect"
+    },
+    {
+     "object": "job",
+     "spec": "S10",
+     "element": "E14",
+     "control": "ctx.places_left_out.s10_e14",
+     "effect": "ctx.places_left_out.s10_e14.effect"
+    },
+    {
+     "object": "job",
+     "spec": "S9",
+     "element": "E10",
+     "control": "ctx.places_left_out.s9_e10",
+     "effect": "ctx.places_left_out.s9_e10.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.places_left_out.label",
+   "help_key": "settings.places_left_out.why",
+   "type": "list[place]",
+   "default": [],
+   "default_legacy": null,
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S61",
+   "history": true
+  },
+  {
+   "id": "places.remote_scope",
+   "group": "places",
+   "overview": "#/settings/places",
+   "config_key": "remote.scope",
+   "in_context": [
+    {
+     "object": "job",
+     "spec": "S10",
+     "element": "E14",
+     "control": "ctx.places_remote_scope.s10_e14",
+     "effect": "ctx.places_remote_scope.s10_e14.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.places_remote_scope.label",
+   "help_key": "settings.places_remote_scope.why",
+   "type": "enum{none,country,region,timezone}",
+   "default": "none",
+   "default_legacy": "country where a location had a remote rule",
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S61",
+   "history": true
+  },
+  {
+   "id": "places.several_countries",
+   "group": "places",
+   "overview": "#/settings/places",
+   "config_key": "locations.<p>.require_international_scope",
+   "in_context": [
+    {
+     "object": "job",
+     "spec": "S10",
+     "element": "E14",
+     "control": "ctx.places_several_countries.s10_e14",
+     "effect": "ctx.places_several_countries.s10_e14.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.places_several_countries.label",
+   "help_key": "settings.places_several_countries.why",
+   "type": "bool",
+   "default": false,
+   "default_legacy": "kept from v1",
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S61",
+   "history": true
+  },
+  {
+   "id": "places.home_country",
+   "group": "places",
+   "overview": "#/settings/places",
+   "config_key": "profile.home_country",
+   "in_context": [],
+   "no_context_reason": "whole app",
+   "label_key": "settings.places_home_country.label",
+   "help_key": "settings.places_home_country.why",
+   "type": "text",
+   "default": "",
+   "default_legacy": "first place's country",
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S61",
+   "history": true
+  },
+  {
+   "id": "leaveout.words",
+   "group": "leave_out",
+   "overview": "#/settings/leave-out?section=words",
+   "config_key": "leave_out.words",
+   "in_context": [
+    {
+     "object": "job",
+     "spec": "S10",
+     "element": "E14",
+     "control": "ctx.leaveout_words.s10_e14",
+     "effect": "ctx.leaveout_words.s10_e14.effect"
+    },
+    {
+     "object": "job",
+     "spec": "S9",
+     "element": "E10",
+     "control": "ctx.leaveout_words.s9_e10",
+     "effect": "ctx.leaveout_words.s9_e10.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.leaveout_words.label",
+   "help_key": "settings.leaveout_words.why",
+   "type": "list[word{word,scope}]",
+   "default": [],
+   "default_legacy": "merged from matching.excluded_titles, searches title_excludes and learned manual_excludes",
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S62",
+   "history": true
+  },
+  {
+   "id": "leaveout.employers",
+   "group": "leave_out",
+   "overview": "#/settings/leave-out?section=employers",
+   "config_key": "employers.json:excluded",
+   "in_context": [
+    {
+     "object": "job",
+     "spec": "S10",
+     "element": "E14",
+     "control": "ctx.leaveout_employers.s10_e14",
+     "effect": "ctx.leaveout_employers.s10_e14.effect"
+    },
+    {
+     "object": "job",
+     "spec": "S9",
+     "element": "E10",
+     "control": "ctx.leaveout_employers.s9_e10",
+     "effect": "ctx.leaveout_employers.s9_e10.effect"
+    },
+    {
+     "object": "employer",
+     "spec": "S25",
+     "element": "row",
+     "control": "ctx.leaveout_employers.s25_row",
+     "effect": "ctx.leaveout_employers.s25_row.effect"
+    },
+    {
+     "object": "search_result",
+     "spec": "S21",
+     "element": "employer_menu",
+     "control": "ctx.leaveout_employers.s21_employer_menu",
+     "effect": "ctx.leaveout_employers.s21_employer_menu.effect"
+    },
+    {
+     "object": "job",
+     "spec": "S18",
+     "element": "card_menu",
+     "control": "ctx.leaveout_employers.s18_card_menu",
+     "effect": "ctx.leaveout_employers.s18_card_menu.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.leaveout_employers.label",
+   "help_key": "settings.leaveout_employers.why",
+   "type": "list[employer]",
+   "default": [],
+   "default_legacy": "kept from v1",
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S62",
+   "history": true
+  },
+  {
+   "id": "leaveout.languages",
+   "group": "leave_out",
+   "overview": "#/settings/leave-out",
+   "config_key": "matching.excluded_languages",
+   "in_context": [
+    {
+     "object": "job",
+     "spec": "S10",
+     "element": "E14",
+     "control": "ctx.leaveout_languages.s10_e14",
+     "effect": "ctx.leaveout_languages.s10_e14.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.leaveout_languages.label",
+   "help_key": "settings.leaveout_languages.why",
+   "type": "list[language]",
+   "default": [],
+   "default_legacy": null,
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S53",
+   "history": true
+  },
+  {
+   "id": "leaveout.learned",
+   "group": "leave_out",
+   "overview": "#/settings/leave-out",
+   "config_key": "learned.json:rules[].off",
+   "in_context": [
+    {
+     "object": "job",
+     "spec": "S10",
+     "element": "E20",
+     "control": "ctx.leaveout_learned.s10_e20",
+     "effect": "ctx.leaveout_learned.s10_e20.effect"
+    },
+    {
+     "object": "job",
+     "spec": "S9",
+     "element": "reject_undo",
+     "control": "ctx.leaveout_learned.s9_reject_undo",
+     "effect": "ctx.leaveout_learned.s9_reject_undo.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.leaveout_learned.label",
+   "help_key": "settings.leaveout_learned.why",
+   "type": "list[rule]",
+   "default": "every learned rule on",
+   "default_legacy": null,
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S45",
+   "history": true
+  },
+  {
+   "id": "searches.sources.jobtech",
+   "group": "searches",
+   "overview": "#/settings/searches",
+   "config_key": "sources.jobtech.enabled",
+   "in_context": [
+    {
+     "object": "job",
+     "spec": "S10",
+     "element": "E14",
+     "control": "ctx.searches_sources.s10_e14",
+     "effect": "ctx.searches_sources.s10_e14.effect"
+    },
+    {
+     "object": "source",
+     "spec": "S54",
+     "element": "E4",
+     "control": "ctx.searches_sources.s54_e4",
+     "effect": "ctx.searches_sources.s54_e4.effect"
+    },
+    {
+     "object": "health_line",
+     "spec": "S52",
+     "element": "E4",
+     "control": "ctx.searches_sources.s52_e4",
+     "effect": "ctx.searches_sources.s52_e4.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.searches_sources.label",
+   "help_key": "settings.searches_sources.why",
+   "type": "bool",
+   "default": "on when the source's countries include a user place and terms are checked",
+   "default_legacy": null,
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S41",
+   "history": true
+  },
+  {
+   "id": "searches.sources.joblinks",
+   "group": "searches",
+   "overview": "#/settings/searches",
+   "config_key": "sources.joblinks.enabled",
+   "in_context": [
+    {
+     "object": "job",
+     "spec": "S10",
+     "element": "E14",
+     "control": "ctx.searches_sources.s10_e14",
+     "effect": "ctx.searches_sources.s10_e14.effect"
+    },
+    {
+     "object": "source",
+     "spec": "S54",
+     "element": "E4",
+     "control": "ctx.searches_sources.s54_e4",
+     "effect": "ctx.searches_sources.s54_e4.effect"
+    },
+    {
+     "object": "health_line",
+     "spec": "S52",
+     "element": "E4",
+     "control": "ctx.searches_sources.s52_e4",
+     "effect": "ctx.searches_sources.s52_e4.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.searches_sources.label",
+   "help_key": "settings.searches_sources.why",
+   "type": "bool",
+   "default": "on when the source's countries include a user place and terms are checked",
+   "default_legacy": null,
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S41",
+   "history": true
+  },
+  {
+   "id": "searches.sources.arbeitnow",
+   "group": "searches",
+   "overview": "#/settings/searches",
+   "config_key": "sources.arbeitnow.enabled",
+   "in_context": [
+    {
+     "object": "job",
+     "spec": "S10",
+     "element": "E14",
+     "control": "ctx.searches_sources.s10_e14",
+     "effect": "ctx.searches_sources.s10_e14.effect"
+    },
+    {
+     "object": "source",
+     "spec": "S54",
+     "element": "E4",
+     "control": "ctx.searches_sources.s54_e4",
+     "effect": "ctx.searches_sources.s54_e4.effect"
+    },
+    {
+     "object": "health_line",
+     "spec": "S52",
+     "element": "E4",
+     "control": "ctx.searches_sources.s52_e4",
+     "effect": "ctx.searches_sources.s52_e4.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.searches_sources.label",
+   "help_key": "settings.searches_sources.why",
+   "type": "bool",
+   "default": "on when the source's countries include a user place and terms are checked",
+   "default_legacy": null,
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S41",
+   "history": true
+  },
+  {
+   "id": "searches.sources.eures",
+   "group": "searches",
+   "overview": "#/settings/searches",
+   "config_key": "sources.eures.enabled",
+   "in_context": [
+    {
+     "object": "job",
+     "spec": "S10",
+     "element": "E14",
+     "control": "ctx.searches_sources.s10_e14",
+     "effect": "ctx.searches_sources.s10_e14.effect"
+    },
+    {
+     "object": "source",
+     "spec": "S54",
+     "element": "E4",
+     "control": "ctx.searches_sources.s54_e4",
+     "effect": "ctx.searches_sources.s54_e4.effect"
+    },
+    {
+     "object": "health_line",
+     "spec": "S52",
+     "element": "E4",
+     "control": "ctx.searches_sources.s52_e4",
+     "effect": "ctx.searches_sources.s52_e4.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.searches_sources.label",
+   "help_key": "settings.searches_sources.why",
+   "type": "bool",
+   "default": "on when the source's countries include a user place and terms are checked",
+   "default_legacy": null,
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S41",
+   "history": true
+  },
+  {
+   "id": "searches.sources.adzuna",
+   "group": "searches",
+   "overview": "#/settings/searches",
+   "config_key": "sources.adzuna.enabled",
+   "in_context": [
+    {
+     "object": "job",
+     "spec": "S10",
+     "element": "E14",
+     "control": "ctx.searches_sources.s10_e14",
+     "effect": "ctx.searches_sources.s10_e14.effect"
+    },
+    {
+     "object": "source",
+     "spec": "S54",
+     "element": "E4",
+     "control": "ctx.searches_sources.s54_e4",
+     "effect": "ctx.searches_sources.s54_e4.effect"
+    },
+    {
+     "object": "health_line",
+     "spec": "S52",
+     "element": "E4",
+     "control": "ctx.searches_sources.s52_e4",
+     "effect": "ctx.searches_sources.s52_e4.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.searches_sources.label",
+   "help_key": "settings.searches_sources.why",
+   "type": "bool",
+   "default": "on when the source's countries include a user place and terms are checked",
+   "default_legacy": null,
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S41",
+   "history": true
+  },
+  {
+   "id": "searches.sources.reed",
+   "group": "searches",
+   "overview": "#/settings/searches",
+   "config_key": "sources.reed.enabled",
+   "in_context": [
+    {
+     "object": "job",
+     "spec": "S10",
+     "element": "E14",
+     "control": "ctx.searches_sources.s10_e14",
+     "effect": "ctx.searches_sources.s10_e14.effect"
+    },
+    {
+     "object": "source",
+     "spec": "S54",
+     "element": "E4",
+     "control": "ctx.searches_sources.s54_e4",
+     "effect": "ctx.searches_sources.s54_e4.effect"
+    },
+    {
+     "object": "health_line",
+     "spec": "S52",
+     "element": "E4",
+     "control": "ctx.searches_sources.s52_e4",
+     "effect": "ctx.searches_sources.s52_e4.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.searches_sources.label",
+   "help_key": "settings.searches_sources.why",
+   "type": "bool",
+   "default": "on when the source's countries include a user place and terms are checked",
+   "default_legacy": null,
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S41",
+   "history": true
+  },
+  {
+   "id": "searches.sources.jooble",
+   "group": "searches",
+   "overview": "#/settings/searches",
+   "config_key": "sources.jooble.enabled",
+   "in_context": [
+    {
+     "object": "job",
+     "spec": "S10",
+     "element": "E14",
+     "control": "ctx.searches_sources.s10_e14",
+     "effect": "ctx.searches_sources.s10_e14.effect"
+    },
+    {
+     "object": "source",
+     "spec": "S54",
+     "element": "E4",
+     "control": "ctx.searches_sources.s54_e4",
+     "effect": "ctx.searches_sources.s54_e4.effect"
+    },
+    {
+     "object": "health_line",
+     "spec": "S52",
+     "element": "E4",
+     "control": "ctx.searches_sources.s52_e4",
+     "effect": "ctx.searches_sources.s52_e4.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.searches_sources.label",
+   "help_key": "settings.searches_sources.why",
+   "type": "bool",
+   "default": "on when the source's countries include a user place and terms are checked",
+   "default_legacy": null,
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S41",
+   "history": true
+  },
+  {
+   "id": "searches.sources.workable_search",
+   "group": "searches",
+   "overview": "#/settings/searches",
+   "config_key": "sources.workable_search.enabled",
+   "in_context": [
+    {
+     "object": "job",
+     "spec": "S10",
+     "element": "E14",
+     "control": "ctx.searches_sources.s10_e14",
+     "effect": "ctx.searches_sources.s10_e14.effect"
+    },
+    {
+     "object": "source",
+     "spec": "S54",
+     "element": "E4",
+     "control": "ctx.searches_sources.s54_e4",
+     "effect": "ctx.searches_sources.s54_e4.effect"
+    },
+    {
+     "object": "health_line",
+     "spec": "S52",
+     "element": "E4",
+     "control": "ctx.searches_sources.s52_e4",
+     "effect": "ctx.searches_sources.s52_e4.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.searches_sources.label",
+   "help_key": "settings.searches_sources.why",
+   "type": "bool",
+   "default": "on when the source's countries include a user place and terms are checked",
+   "default_legacy": null,
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S41",
+   "history": true
+  },
+  {
+   "id": "searches.sources.smartrecruiters_search",
+   "group": "searches",
+   "overview": "#/settings/searches",
+   "config_key": "sources.smartrecruiters_search.enabled",
+   "in_context": [
+    {
+     "object": "job",
+     "spec": "S10",
+     "element": "E14",
+     "control": "ctx.searches_sources.s10_e14",
+     "effect": "ctx.searches_sources.s10_e14.effect"
+    },
+    {
+     "object": "source",
+     "spec": "S54",
+     "element": "E4",
+     "control": "ctx.searches_sources.s54_e4",
+     "effect": "ctx.searches_sources.s54_e4.effect"
+    },
+    {
+     "object": "health_line",
+     "spec": "S52",
+     "element": "E4",
+     "control": "ctx.searches_sources.s52_e4",
+     "effect": "ctx.searches_sources.s52_e4.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.searches_sources.label",
+   "help_key": "settings.searches_sources.why",
+   "type": "bool",
+   "default": "on when the source's countries include a user place and terms are checked",
+   "default_legacy": null,
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S41",
+   "history": true
+  },
+  {
+   "id": "searches.sources.rss_feeds",
+   "group": "searches",
+   "overview": "#/settings/searches",
+   "config_key": "sources.rss_feeds.enabled",
+   "in_context": [
+    {
+     "object": "job",
+     "spec": "S10",
+     "element": "E14",
+     "control": "ctx.searches_sources.s10_e14",
+     "effect": "ctx.searches_sources.s10_e14.effect"
+    },
+    {
+     "object": "source",
+     "spec": "S54",
+     "element": "E4",
+     "control": "ctx.searches_sources.s54_e4",
+     "effect": "ctx.searches_sources.s54_e4.effect"
+    },
+    {
+     "object": "health_line",
+     "spec": "S52",
+     "element": "E4",
+     "control": "ctx.searches_sources.s52_e4",
+     "effect": "ctx.searches_sources.s52_e4.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.searches_sources.label",
+   "help_key": "settings.searches_sources.why",
+   "type": "bool",
+   "default": "on when the source's countries include a user place and terms are checked",
+   "default_legacy": null,
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S41",
+   "history": true
+  },
+  {
+   "id": "searches.sources.recruiters",
+   "group": "searches",
+   "overview": "#/settings/searches",
+   "config_key": "sources.recruiters.enabled",
+   "in_context": [
+    {
+     "object": "job",
+     "spec": "S10",
+     "element": "E14",
+     "control": "ctx.searches_sources.s10_e14",
+     "effect": "ctx.searches_sources.s10_e14.effect"
+    },
+    {
+     "object": "source",
+     "spec": "S54",
+     "element": "E4",
+     "control": "ctx.searches_sources.s54_e4",
+     "effect": "ctx.searches_sources.s54_e4.effect"
+    },
+    {
+     "object": "health_line",
+     "spec": "S52",
+     "element": "E4",
+     "control": "ctx.searches_sources.s52_e4",
+     "effect": "ctx.searches_sources.s52_e4.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.searches_sources.label",
+   "help_key": "settings.searches_sources.why",
+   "type": "bool",
+   "default": "on when the source's countries include a user place and terms are checked",
+   "default_legacy": null,
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S41",
+   "history": true
+  },
+  {
+   "id": "searches.sources.career_sites",
+   "group": "searches",
+   "overview": "#/settings/searches",
+   "config_key": "sources.career_sites.enabled",
+   "in_context": [
+    {
+     "object": "job",
+     "spec": "S10",
+     "element": "E14",
+     "control": "ctx.searches_sources.s10_e14",
+     "effect": "ctx.searches_sources.s10_e14.effect"
+    },
+    {
+     "object": "source",
+     "spec": "S54",
+     "element": "E4",
+     "control": "ctx.searches_sources.s54_e4",
+     "effect": "ctx.searches_sources.s54_e4.effect"
+    },
+    {
+     "object": "health_line",
+     "spec": "S52",
+     "element": "E4",
+     "control": "ctx.searches_sources.s52_e4",
+     "effect": "ctx.searches_sources.s52_e4.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.searches_sources.label",
+   "help_key": "settings.searches_sources.why",
+   "type": "bool",
+   "default": "on when the source's countries include a user place and terms are checked",
+   "default_legacy": null,
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S41",
+   "history": true
+  },
+  {
+   "id": "searches.sources.linkedin",
+   "group": "searches",
+   "overview": "#/settings/searches",
+   "config_key": "sources.linkedin.enabled",
+   "in_context": [
+    {
+     "object": "job",
+     "spec": "S10",
+     "element": "E14",
+     "control": "ctx.searches_sources.s10_e14",
+     "effect": "ctx.searches_sources.s10_e14.effect"
+    },
+    {
+     "object": "source",
+     "spec": "S54",
+     "element": "E4",
+     "control": "ctx.searches_sources.s54_e4",
+     "effect": "ctx.searches_sources.s54_e4.effect"
+    },
+    {
+     "object": "health_line",
+     "spec": "S52",
+     "element": "E4",
+     "control": "ctx.searches_sources.s52_e4",
+     "effect": "ctx.searches_sources.s52_e4.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.searches_sources.label",
+   "help_key": "settings.searches_sources.why",
+   "type": "bool",
+   "default": false,
+   "default_legacy": null,
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S41",
+   "history": true
+  },
+  {
+   "id": "searches.sources.linkedin_search",
+   "group": "searches",
+   "overview": "#/settings/searches",
+   "config_key": "sources.linkedin_search.enabled",
+   "in_context": [
+    {
+     "object": "job",
+     "spec": "S10",
+     "element": "E14",
+     "control": "ctx.searches_sources.s10_e14",
+     "effect": "ctx.searches_sources.s10_e14.effect"
+    },
+    {
+     "object": "source",
+     "spec": "S54",
+     "element": "E4",
+     "control": "ctx.searches_sources.s54_e4",
+     "effect": "ctx.searches_sources.s54_e4.effect"
+    },
+    {
+     "object": "health_line",
+     "spec": "S52",
+     "element": "E4",
+     "control": "ctx.searches_sources.s52_e4",
+     "effect": "ctx.searches_sources.s52_e4.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.searches_sources.label",
+   "help_key": "settings.searches_sources.why",
+   "type": "bool",
+   "default": false,
+   "default_legacy": null,
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S41",
+   "history": true
+  },
+  {
+   "id": "searches.timed",
+   "group": "searches",
+   "overview": "#/settings/searches",
+   "config_key": "schedule.times",
+   "in_context": [
+    {
+     "object": "source",
+     "spec": "S54",
+     "element": "E7",
+     "control": "ctx.searches_timed.s54_e7",
+     "effect": "ctx.searches_timed.s54_e7.effect"
+    },
+    {
+     "object": "job",
+     "spec": "S9",
+     "element": "next_strip",
+     "control": "ctx.searches_timed.s9_next_strip",
+     "effect": "ctx.searches_timed.s9_next_strip.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.searches_timed.label",
+   "help_key": "settings.searches_timed.why",
+   "type": "time list",
+   "default": [],
+   "default_legacy": "times copied",
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S49",
+   "history": true
+  },
+  {
+   "id": "searches.paused",
+   "group": "searches",
+   "overview": "#/settings/searches",
+   "config_key": "schedule.paused",
+   "in_context": [
+    {
+     "object": "application",
+     "spec": "S14",
+     "element": "E12",
+     "control": "ctx.searches_paused.s14_e12",
+     "effect": "ctx.searches_paused.s14_e12.effect"
+    },
+    {
+     "object": "header",
+     "spec": "S8",
+     "element": "H3",
+     "control": "ctx.searches_paused.s8_h3",
+     "effect": "ctx.searches_paused.s8_h3.effect"
+    },
+    {
+     "object": "source",
+     "spec": "S54",
+     "element": "E7",
+     "control": "ctx.searches_paused.s54_e7",
+     "effect": "ctx.searches_paused.s54_e7.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.searches_paused.label",
+   "help_key": "settings.searches_paused.why",
+   "type": "bool",
+   "default": false,
+   "default_legacy": null,
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S14",
+   "history": true
+  },
+  {
+   "id": "searches.paid",
+   "group": "searches",
+   "overview": "#/settings/searches",
+   "config_key": "features.paid_sources",
+   "in_context": [
+    {
+     "object": "header",
+     "spec": "S8",
+     "element": "H3m",
+     "control": "ctx.searches_paid.s8_h3m",
+     "effect": "ctx.searches_paid.s8_h3m.effect"
+    },
+    {
+     "object": "header",
+     "spec": "S8",
+     "element": "H3m",
+     "control": "ctx.searches_paid.s8_h3m",
+     "effect": "ctx.searches_paid.s8_h3m.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.searches_paid.label",
+   "help_key": "settings.searches_paid.why",
+   "type": "bool",
+   "default": false,
+   "default_legacy": "from linkedin_search.enabled",
+   "results": true,
+   "flags": {
+    "paid": true,
+    "outbound": true,
+    "irreversible": false
+   },
+   "wizard": "S35",
+   "owner_spec": "S63",
+   "history": true
+  },
+  {
+   "id": "searches.paid_cap",
+   "group": "searches",
+   "overview": "#/settings/searches",
+   "config_key": "paid.cap",
+   "in_context": [
+    {
+     "object": "setting_list",
+     "spec": "S35",
+     "element": "E9",
+     "control": "ctx.searches_paid_cap.s35_e9",
+     "effect": "ctx.searches_paid_cap.s35_e9.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.searches_paid_cap.label",
+   "help_key": "settings.searches_paid_cap.why",
+   "type": "money{amount,currency}",
+   "default": "pack cap_default",
+   "default_legacy": null,
+   "results": false,
+   "flags": {
+    "paid": true,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S35",
+   "history": true
+  },
+  {
+   "id": "searches.paid_pairs",
+   "group": "searches",
+   "overview": "#/settings/searches",
+   "config_key": "searches.json:searches[].enabled",
+   "in_context": [
+    {
+     "object": "source",
+     "spec": "S43",
+     "element": "E9",
+     "control": "ctx.searches_paid_pairs.s43_e9",
+     "effect": "ctx.searches_paid_pairs.s43_e9.effect"
+    },
+    {
+     "object": "source",
+     "spec": "S43",
+     "element": "E11",
+     "control": "ctx.searches_paid_pairs.s43_e11",
+     "effect": "ctx.searches_paid_pairs.s43_e11.effect"
+    },
+    {
+     "object": "job",
+     "spec": "S10",
+     "element": "source_line",
+     "control": "ctx.searches_paid_pairs.s10_source_line",
+     "effect": "ctx.searches_paid_pairs.s10_source_line.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.searches_paid_pairs.label",
+   "help_key": "settings.searches_paid_pairs.why",
+   "type": "list[search]",
+   "default": "first paid.roles_used roles x places on, the rest off",
+   "default_legacy": "kept from v1",
+   "results": true,
+   "flags": {
+    "paid": true,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S43",
+   "history": true
+  },
+  {
+   "id": "searches.paid_roles_used",
+   "group": "searches",
+   "overview": "#/settings/searches",
+   "config_key": "paid.roles_used",
+   "in_context": [
+    {
+     "object": "source",
+     "spec": "S43",
+     "element": "cost_dialog",
+     "control": "ctx.searches_paid_roles_used.s43_cost_dialog",
+     "effect": "ctx.searches_paid_roles_used.s43_cost_dialog.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.searches_paid_roles_used.label",
+   "help_key": "settings.searches_paid_roles_used.why",
+   "type": "int{min:1,max:20}",
+   "default": 5,
+   "default_legacy": null,
+   "results": true,
+   "flags": {
+    "paid": true,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S43",
+   "history": true
+  },
+  {
+   "id": "searches.linkedin",
+   "group": "searches",
+   "overview": "#/settings/searches",
+   "config_key": "features.linkedin",
+   "in_context": [
+    {
+     "object": "header",
+     "spec": "S7",
+     "element": "row",
+     "control": "ctx.searches_linkedin.s7_row",
+     "effect": "ctx.searches_linkedin.s7_row.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.searches_linkedin.label",
+   "help_key": "settings.searches_linkedin.why",
+   "type": "bool",
+   "default": false,
+   "default_legacy": "from linkedin.enabled or linkedin_search.enabled",
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": true,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S63",
+   "history": true
+  },
+  {
+   "id": "searches.import_max_age",
+   "group": "searches",
+   "overview": "#/settings/searches",
+   "config_key": "imports.max_age_days",
+   "in_context": [
+    {
+     "object": "search_result",
+     "spec": "S44",
+     "element": "heading",
+     "control": "ctx.searches_import_max_age.s44_heading",
+     "effect": "ctx.searches_import_max_age.s44_heading.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.searches_import_max_age.label",
+   "help_key": "settings.searches_import_max_age.why",
+   "type": "int{min:1,max:365}",
+   "default": 30,
+   "default_legacy": null,
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S44",
+   "history": true
+  },
+  {
+   "id": "searches.company_websites",
+   "group": "searches",
+   "overview": "#/settings/searches",
+   "config_key": "companies.enabled",
+   "in_context": [
+    {
+     "object": "job",
+     "spec": "S10",
+     "element": "employer_popover",
+     "control": "ctx.searches_company_websites.s10_employer_popover",
+     "effect": "ctx.searches_company_websites.s10_employer_popover.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.searches_company_websites.label",
+   "help_key": "settings.searches_company_websites.why",
+   "type": "bool",
+   "default": true,
+   "default_legacy": null,
+   "results": false,
+   "flags": {
+    "paid": false,
+    "outbound": true,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S58",
+   "history": true
+  },
+  {
+   "id": "searches.company_websites_linkedin",
+   "group": "searches",
+   "overview": "#/settings/searches",
+   "config_key": "companies.linkedin",
+   "in_context": [
+    {
+     "object": "job",
+     "spec": "S10",
+     "element": "employer_popover",
+     "control": "ctx.searches_company_websites_linkedin.s10_employer_popover",
+     "effect": "ctx.searches_company_websites_linkedin.s10_employer_popover.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.searches_company_websites_linkedin.label",
+   "help_key": "settings.searches_company_websites_linkedin.why",
+   "type": "bool",
+   "default": false,
+   "default_legacy": "true pending the owner's decision (S58 Q1)",
+   "results": false,
+   "flags": {
+    "paid": false,
+    "outbound": true,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S58",
+   "history": true
+  },
+  {
+   "id": "searches.employer_website",
+   "group": "searches",
+   "overview": "#/settings/searches?section=websites",
+   "config_key": "employers.json:websites",
+   "in_context": [
+    {
+     "object": "job",
+     "spec": "S10",
+     "element": "employer_popover",
+     "control": "ctx.searches_employer_website.s10_employer_popover",
+     "effect": "ctx.searches_employer_website.s10_employer_popover.effect"
+    },
+    {
+     "object": "job",
+     "spec": "S10",
+     "element": "employer_popover",
+     "control": "ctx.searches_employer_website.s10_employer_popover",
+     "effect": "ctx.searches_employer_website.s10_employer_popover.effect"
+    },
+    {
+     "object": "job",
+     "spec": "S10",
+     "element": "employer_popover",
+     "control": "ctx.searches_employer_website.s10_employer_popover",
+     "effect": "ctx.searches_employer_website.s10_employer_popover.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.searches_employer_website.label",
+   "help_key": "settings.searches_employer_website.why",
+   "type": "map{employer: {url,set_by}}",
+   "default": {},
+   "default_legacy": null,
+   "results": false,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S58",
+   "history": true
+  },
+  {
+   "id": "reminders.follow_up",
+   "group": "reminders",
+   "overview": "#/settings/reminders",
+   "config_key": "follow_up.cadence_days",
+   "in_context": [
+    {
+     "object": "follow_up",
+     "spec": "S13",
+     "element": "E5",
+     "control": "ctx.reminders_follow_up.s13_e5",
+     "effect": "ctx.reminders_follow_up.s13_e5.effect"
+    },
+    {
+     "object": "header",
+     "spec": "S8",
+     "element": "H5p",
+     "control": "ctx.reminders_follow_up.s8_h5p",
+     "effect": "ctx.reminders_follow_up.s8_h5p.effect"
+    },
+    {
+     "object": "application",
+     "spec": "S14",
+     "element": "E7",
+     "control": "ctx.reminders_follow_up.s14_e7",
+     "effect": "ctx.reminders_follow_up.s14_e7.effect"
+    },
+    {
+     "object": "application",
+     "spec": "S11",
+     "element": "applied_message",
+     "control": "ctx.reminders_follow_up.s11_applied_message",
+     "effect": "ctx.reminders_follow_up.s11_applied_message.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.reminders_follow_up.label",
+   "help_key": "settings.reminders_follow_up.why",
+   "type": "list[int]",
+   "default": [
+    7,
+    14
+   ],
+   "default_legacy": "[7, 14]",
+   "results": false,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S64",
+   "history": true
+  },
+  {
+   "id": "reminders.no_reply",
+   "group": "reminders",
+   "overview": "#/settings/reminders",
+   "config_key": "follow_up.no_reply_days",
+   "in_context": [
+    {
+     "object": "follow_up",
+     "spec": "S13",
+     "element": "E7",
+     "control": "ctx.reminders_no_reply.s13_e7",
+     "effect": "ctx.reminders_no_reply.s13_e7.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.reminders_no_reply.label",
+   "help_key": "settings.reminders_no_reply.why",
+   "type": "int{min:1,max:365}",
+   "default": 21,
+   "default_legacy": null,
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S64",
+   "history": true
+  },
+  {
+   "id": "reminders.closing_soon",
+   "group": "reminders",
+   "overview": "#/settings/reminders",
+   "config_key": "closing_soon_days",
+   "in_context": [
+    {
+     "object": "header",
+     "spec": "S8",
+     "element": "H5p",
+     "control": "ctx.reminders_closing_soon.s8_h5p",
+     "effect": "ctx.reminders_closing_soon.s8_h5p.effect"
+    },
+    {
+     "object": "header",
+     "spec": "S8",
+     "element": "bell",
+     "control": "ctx.reminders_closing_soon.s8_bell",
+     "effect": "ctx.reminders_closing_soon.s8_bell.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.reminders_closing_soon.label",
+   "help_key": "settings.reminders_closing_soon.why",
+   "type": "int{min:1,max:30}",
+   "default": 3,
+   "default_legacy": null,
+   "results": false,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S64",
+   "history": true
+  },
+  {
+   "id": "reminders.interview",
+   "group": "reminders",
+   "overview": "#/settings/reminders",
+   "config_key": "follow_up.interview_reminder_days",
+   "in_context": [
+    {
+     "object": "interview",
+     "spec": "S15",
+     "element": "E3a",
+     "control": "ctx.reminders_interview.s15_e3a",
+     "effect": "ctx.reminders_interview.s15_e3a.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.reminders_interview.label",
+   "help_key": "settings.reminders_interview.why",
+   "type": "list[int]",
+   "default": [
+    1,
+    0
+   ],
+   "default_legacy": null,
+   "results": false,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S15",
+   "history": true
+  },
+  {
+   "id": "reminders.recruiter_round",
+   "group": "reminders",
+   "overview": "#/settings/reminders",
+   "config_key": "recruiters.round_day",
+   "in_context": [
+    {
+     "object": "recruiter",
+     "spec": "S16",
+     "element": "E2",
+     "control": "ctx.reminders_recruiter_round.s16_e2",
+     "effect": "ctx.reminders_recruiter_round.s16_e2.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.reminders_recruiter_round.label",
+   "help_key": "settings.reminders_recruiter_round.why",
+   "type": "enum{monday..sunday}",
+   "default": "monday",
+   "default_legacy": null,
+   "results": false,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S16",
+   "history": true
+  },
+  {
+   "id": "reminders.reports",
+   "group": "reminders",
+   "overview": "#/settings/reminders",
+   "config_key": "reports",
+   "in_context": [
+    {
+     "object": "report",
+     "spec": "S32",
+     "element": "E5-E14",
+     "control": "ctx.reminders_reports.s32_e5_e14",
+     "effect": "ctx.reminders_reports.s32_e5_e14.effect"
+    },
+    {
+     "object": "report",
+     "spec": "S32",
+     "element": "bell",
+     "control": "ctx.reminders_reports.s32_bell",
+     "effect": "ctx.reminders_reports.s32_bell.effect"
+    },
+    {
+     "object": "report",
+     "spec": "S32",
+     "element": "bell",
+     "control": "ctx.reminders_reports.s32_bell",
+     "effect": "ctx.reminders_reports.s32_bell.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.reminders_reports.label",
+   "help_key": "settings.reminders_reports.why",
+   "type": "list[report]",
+   "default": [],
+   "default_legacy": "one copied from the pack only if found in use",
+   "results": false,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S32",
+   "history": true
+  },
+  {
+   "id": "connections.mail",
+   "group": "connections",
+   "overview": "#/settings/connections",
+   "config_key": "mail_tracking.enabled",
+   "in_context": [
+    {
+     "object": "follow_up",
+     "spec": "S13",
+     "element": "E11",
+     "control": "ctx.connections_mail.s13_e11",
+     "effect": "ctx.connections_mail.s13_e11.effect"
+    },
+    {
+     "object": "header",
+     "spec": "S7",
+     "element": "row",
+     "control": "ctx.connections_mail.s7_row",
+     "effect": "ctx.connections_mail.s7_row.effect"
+    },
+    {
+     "object": "source",
+     "spec": "S20",
+     "element": "E5",
+     "control": "ctx.connections_mail.s20_e5",
+     "effect": "ctx.connections_mail.s20_e5.effect"
+    },
+    {
+     "object": "follow_up",
+     "spec": "S13",
+     "element": "section_menu",
+     "control": "ctx.connections_mail.s13_section_menu",
+     "effect": "ctx.connections_mail.s13_section_menu.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.connections_mail.label",
+   "help_key": "settings.connections_mail.why",
+   "type": "bool",
+   "default": false,
+   "default_legacy": "enabled with provider gmail",
+   "results": false,
+   "flags": {
+    "paid": false,
+    "outbound": true,
+    "irreversible": false
+   },
+   "wizard": "S33",
+   "owner_spec": "S33",
+   "history": true
+  },
+  {
+   "id": "connections.mail_days_back",
+   "group": "connections",
+   "overview": "#/settings/connections",
+   "config_key": "mail_tracking.days_back",
+   "in_context": [
+    {
+     "object": "follow_up",
+     "spec": "S13",
+     "element": "empty_state",
+     "control": "ctx.connections_mail_days_back.s13_empty_state",
+     "effect": "ctx.connections_mail_days_back.s13_empty_state.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.connections_mail_days_back.label",
+   "help_key": "settings.connections_mail_days_back.why",
+   "type": "int{min:1,max:365}",
+   "default": 30,
+   "default_legacy": null,
+   "results": false,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S46",
+   "history": true
+  },
+  {
+   "id": "connections.mail_ignore",
+   "group": "connections",
+   "overview": "#/settings/connections",
+   "config_key": "mail_tracking.ignore_senders",
+   "in_context": [
+    {
+     "object": "follow_up",
+     "spec": "S13",
+     "element": "E6",
+     "control": "ctx.connections_mail_ignore.s13_e6",
+     "effect": "ctx.connections_mail_ignore.s13_e6.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.connections_mail_ignore.label",
+   "help_key": "settings.connections_mail_ignore.why",
+   "type": "list[sender]",
+   "default": [],
+   "default_legacy": null,
+   "results": false,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S46",
+   "history": true
+  },
+  {
+   "id": "connections.source_key.adzuna",
+   "group": "connections",
+   "overview": "#/settings/connections",
+   "config_key": "sources.adzuna.secret",
+   "in_context": [
+    {
+     "object": "source",
+     "spec": "S54",
+     "element": "E4",
+     "control": "ctx.connections_source_key.s54_e4",
+     "effect": "ctx.connections_source_key.s54_e4.effect"
+    },
+    {
+     "object": "health_line",
+     "spec": "S52",
+     "element": "source_line",
+     "control": "ctx.connections_source_key.s52_source_line",
+     "effect": "ctx.connections_source_key.s52_source_line.effect"
+    },
+    {
+     "object": "source",
+     "spec": "S63",
+     "element": "source_row",
+     "control": "ctx.connections_source_key.s63_source_row",
+     "effect": "ctx.connections_source_key.s63_source_row.effect"
+    },
+    {
+     "object": "header",
+     "spec": "S8",
+     "element": "H3m",
+     "control": "ctx.connections_source_key.s8_h3m",
+     "effect": "ctx.connections_source_key.s8_h3m.effect"
+    },
+    {
+     "object": "job",
+     "spec": "S6",
+     "element": "decide_note",
+     "control": "ctx.connections_source_key.s6_decide_note",
+     "effect": "ctx.connections_source_key.s6_decide_note.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.connections_source_key.label",
+   "help_key": "settings.connections_source_key.why",
+   "type": "secret_ref",
+   "default": null,
+   "default_legacy": null,
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": true,
+    "irreversible": false
+   },
+   "wizard": "S36",
+   "owner_spec": "S36",
+   "history": true
+  },
+  {
+   "id": "connections.source_key.reed",
+   "group": "connections",
+   "overview": "#/settings/connections",
+   "config_key": "sources.reed.secret",
+   "in_context": [
+    {
+     "object": "source",
+     "spec": "S54",
+     "element": "E4",
+     "control": "ctx.connections_source_key.s54_e4",
+     "effect": "ctx.connections_source_key.s54_e4.effect"
+    },
+    {
+     "object": "health_line",
+     "spec": "S52",
+     "element": "source_line",
+     "control": "ctx.connections_source_key.s52_source_line",
+     "effect": "ctx.connections_source_key.s52_source_line.effect"
+    },
+    {
+     "object": "source",
+     "spec": "S63",
+     "element": "source_row",
+     "control": "ctx.connections_source_key.s63_source_row",
+     "effect": "ctx.connections_source_key.s63_source_row.effect"
+    },
+    {
+     "object": "header",
+     "spec": "S8",
+     "element": "H3m",
+     "control": "ctx.connections_source_key.s8_h3m",
+     "effect": "ctx.connections_source_key.s8_h3m.effect"
+    },
+    {
+     "object": "job",
+     "spec": "S6",
+     "element": "decide_note",
+     "control": "ctx.connections_source_key.s6_decide_note",
+     "effect": "ctx.connections_source_key.s6_decide_note.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.connections_source_key.label",
+   "help_key": "settings.connections_source_key.why",
+   "type": "secret_ref",
+   "default": null,
+   "default_legacy": null,
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": true,
+    "irreversible": false
+   },
+   "wizard": "S36",
+   "owner_spec": "S36",
+   "history": true
+  },
+  {
+   "id": "connections.source_key.jooble",
+   "group": "connections",
+   "overview": "#/settings/connections",
+   "config_key": "sources.jooble.secret",
+   "in_context": [
+    {
+     "object": "source",
+     "spec": "S54",
+     "element": "E4",
+     "control": "ctx.connections_source_key.s54_e4",
+     "effect": "ctx.connections_source_key.s54_e4.effect"
+    },
+    {
+     "object": "health_line",
+     "spec": "S52",
+     "element": "source_line",
+     "control": "ctx.connections_source_key.s52_source_line",
+     "effect": "ctx.connections_source_key.s52_source_line.effect"
+    },
+    {
+     "object": "source",
+     "spec": "S63",
+     "element": "source_row",
+     "control": "ctx.connections_source_key.s63_source_row",
+     "effect": "ctx.connections_source_key.s63_source_row.effect"
+    },
+    {
+     "object": "header",
+     "spec": "S8",
+     "element": "H3m",
+     "control": "ctx.connections_source_key.s8_h3m",
+     "effect": "ctx.connections_source_key.s8_h3m.effect"
+    },
+    {
+     "object": "job",
+     "spec": "S6",
+     "element": "decide_note",
+     "control": "ctx.connections_source_key.s6_decide_note",
+     "effect": "ctx.connections_source_key.s6_decide_note.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.connections_source_key.label",
+   "help_key": "settings.connections_source_key.why",
+   "type": "secret_ref",
+   "default": null,
+   "default_legacy": null,
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": true,
+    "irreversible": false
+   },
+   "wizard": "S36",
+   "owner_spec": "S36",
+   "history": true
+  },
+  {
+   "id": "connections.source_key.linkedin_search",
+   "group": "connections",
+   "overview": "#/settings/connections",
+   "config_key": "sources.linkedin_search.secret",
+   "in_context": [
+    {
+     "object": "source",
+     "spec": "S54",
+     "element": "E4",
+     "control": "ctx.connections_source_key.s54_e4",
+     "effect": "ctx.connections_source_key.s54_e4.effect"
+    },
+    {
+     "object": "health_line",
+     "spec": "S52",
+     "element": "source_line",
+     "control": "ctx.connections_source_key.s52_source_line",
+     "effect": "ctx.connections_source_key.s52_source_line.effect"
+    },
+    {
+     "object": "source",
+     "spec": "S63",
+     "element": "source_row",
+     "control": "ctx.connections_source_key.s63_source_row",
+     "effect": "ctx.connections_source_key.s63_source_row.effect"
+    },
+    {
+     "object": "header",
+     "spec": "S8",
+     "element": "H3m",
+     "control": "ctx.connections_source_key.s8_h3m",
+     "effect": "ctx.connections_source_key.s8_h3m.effect"
+    },
+    {
+     "object": "job",
+     "spec": "S6",
+     "element": "decide_note",
+     "control": "ctx.connections_source_key.s6_decide_note",
+     "effect": "ctx.connections_source_key.s6_decide_note.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.connections_source_key.label",
+   "help_key": "settings.connections_source_key.why",
+   "type": "secret_ref",
+   "default": null,
+   "default_legacy": null,
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": true,
+    "irreversible": false
+   },
+   "wizard": "S36",
+   "owner_spec": "S36",
+   "history": true
+  },
+  {
+   "id": "connections.cloud_ai",
+   "group": "connections",
+   "overview": "#/settings/connections",
+   "config_key": "ai.cloud.provider",
+   "in_context": [
+    {
+     "object": "application",
+     "spec": "S12",
+     "element": "E28",
+     "control": "ctx.connections_cloud_ai.s12_e28",
+     "effect": "ctx.connections_cloud_ai.s12_e28.effect"
+    },
+    {
+     "object": "setting_list",
+     "spec": "S5",
+     "element": "card",
+     "control": "ctx.connections_cloud_ai.s5_card",
+     "effect": "ctx.connections_cloud_ai.s5_card.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.connections_cloud_ai.label",
+   "help_key": "settings.connections_cloud_ai.why",
+   "type": "secret_ref",
+   "default": null,
+   "default_legacy": null,
+   "results": false,
+   "flags": {
+    "paid": false,
+    "outbound": true,
+    "irreversible": false
+   },
+   "wizard": "S34",
+   "owner_spec": "S34",
+   "history": true
+  },
+  {
+   "id": "connections.paid_account",
+   "group": "connections",
+   "overview": "#/settings/connections",
+   "config_key": "credential:JobFinder <Paid service>",
+   "in_context": [
+    {
+     "object": "header",
+     "spec": "S8",
+     "element": "search_menu",
+     "control": "ctx.connections_paid_account.s8_search_menu",
+     "effect": "ctx.connections_paid_account.s8_search_menu.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.connections_paid_account.label",
+   "help_key": "settings.connections_paid_account.why",
+   "type": "secret_ref",
+   "default": null,
+   "default_legacy": null,
+   "results": false,
+   "flags": {
+    "paid": true,
+    "outbound": true,
+    "irreversible": false
+   },
+   "wizard": "S35",
+   "owner_spec": "S35",
+   "history": true
+  },
+  {
+   "id": "connections.browser",
+   "group": "connections",
+   "overview": "#/settings/connections",
+   "config_key": "browser",
+   "in_context": [
+    {
+     "object": "recruiter",
+     "spec": "S16",
+     "element": "advanced",
+     "control": "ctx.connections_browser.s16_advanced",
+     "effect": "ctx.connections_browser.s16_advanced.effect"
+    },
+    {
+     "object": "recruiter",
+     "spec": "S16",
+     "element": "E4",
+     "control": "ctx.connections_browser.s16_e4",
+     "effect": "ctx.connections_browser.s16_e4.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.connections_browser.label",
+   "help_key": "settings.connections_browser.why",
+   "type": "enum{browsers from packs/browsers.json}",
+   "default": "first supported browser found",
+   "default_legacy": null,
+   "results": false,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S16",
+   "history": true
+  },
+  {
+   "id": "ai.mode",
+   "group": "ai",
+   "overview": "#/settings/ai",
+   "config_key": "ai.mode",
+   "in_context": [
+    {
+     "object": "job",
+     "spec": "S10",
+     "element": "E9",
+     "control": "ctx.ai_mode.s10_e9",
+     "effect": "ctx.ai_mode.s10_e9.effect"
+    },
+    {
+     "object": "header",
+     "spec": "S8",
+     "element": "H3m",
+     "control": "ctx.ai_mode.s8_h3m",
+     "effect": "ctx.ai_mode.s8_h3m.effect"
+    },
+    {
+     "object": "application",
+     "spec": "S12",
+     "element": "choose",
+     "control": "ctx.ai_mode.s12_choose",
+     "effect": "ctx.ai_mode.s12_choose.effect"
+    },
+    {
+     "object": "header",
+     "spec": "S7",
+     "element": "row",
+     "control": "ctx.ai_mode.s7_row",
+     "effect": "ctx.ai_mode.s7_row.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.ai_mode.label",
+   "help_key": "settings.ai_mode.why",
+   "type": "enum{none,local,cloud,desktop}",
+   "default": "none",
+   "default_legacy": "local if ollama.enabled else none",
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S5",
+   "history": true
+  },
+  {
+   "id": "ai.local",
+   "group": "ai",
+   "overview": "#/settings/ai",
+   "config_key": "ai.local",
+   "in_context": [],
+   "no_context_reason": "whole app",
+   "label_key": "settings.ai_local.label",
+   "help_key": "settings.ai_local.why",
+   "type": "object{url,model,tailor_model,max_jobs,timeout_seconds}",
+   "default": "pack model for the PC's tier; url 127.0.0.1:11434",
+   "default_legacy": "from ollama",
+   "results": false,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S5",
+   "history": true
+  },
+  {
+   "id": "ai.cloud_model",
+   "group": "ai",
+   "overview": "#/settings/ai",
+   "config_key": "ai.cloud.model",
+   "in_context": [
+    {
+     "object": "setting_list",
+     "spec": "S47",
+     "element": "ask_dialog",
+     "control": "ctx.ai_cloud_model.s47_ask_dialog",
+     "effect": "ctx.ai_cloud_model.s47_ask_dialog.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.ai_cloud_model.label",
+   "help_key": "settings.ai_cloud_model.why",
+   "type": "text",
+   "default": "the provider pack's default model",
+   "default_legacy": null,
+   "results": false,
+   "flags": {
+    "paid": true,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S47",
+   "history": true
+  },
+  {
+   "id": "ai.daily_limit",
+   "group": "ai",
+   "overview": "#/settings/ai",
+   "config_key": "ai.cloud.daily_limit",
+   "in_context": [
+    {
+     "object": "setting_list",
+     "spec": "S47",
+     "element": "ask_dialog",
+     "control": "ctx.ai_daily_limit.s47_ask_dialog",
+     "effect": "ctx.ai_daily_limit.s47_ask_dialog.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.ai_daily_limit.label",
+   "help_key": "settings.ai_daily_limit.why",
+   "type": "int{min:0,max:1000}",
+   "default": 20,
+   "default_legacy": null,
+   "results": false,
+   "flags": {
+    "paid": true,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S47",
+   "history": true
+  },
+  {
+   "id": "ai.assistant",
+   "group": "ai",
+   "overview": "#/settings/ai",
+   "config_key": "ai.assistant",
+   "in_context": [
+    {
+     "object": "setting_list",
+     "spec": "S5",
+     "element": "card",
+     "control": "ctx.ai_assistant.s5_card",
+     "effect": "ctx.ai_assistant.s5_card.effect"
+    },
+    {
+     "object": "job",
+     "spec": "S10",
+     "element": "E9",
+     "control": "ctx.ai_assistant.s10_e9",
+     "effect": "ctx.ai_assistant.s10_e9.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.ai_assistant.label",
+   "help_key": "settings.ai_assistant.why",
+   "type": "object",
+   "default": null,
+   "default_legacy": null,
+   "results": false,
+   "flags": {
+    "paid": false,
+    "outbound": true,
+    "irreversible": false
+   },
+   "wizard": "S48",
+   "owner_spec": "S48",
+   "history": true
+  },
+  {
+   "id": "data.backup_every",
+   "group": "data",
+   "overview": "#/settings/data",
+   "config_key": "backup.every",
+   "in_context": [
+    {
+     "object": "bell_item",
+     "spec": "S50",
+     "element": "back_up_message",
+     "control": "ctx.data_backup_every.s50_back_up_message",
+     "effect": "ctx.data_backup_every.s50_back_up_message.effect"
+    },
+    {
+     "object": "bell_item",
+     "spec": "S50",
+     "element": "E11",
+     "control": "ctx.data_backup_every.s50_e11",
+     "effect": "ctx.data_backup_every.s50_e11.effect"
+    },
+    {
+     "object": "health_line",
+     "spec": "S52",
+     "element": "backups_line",
+     "control": "ctx.data_backup_every.s52_backups_line",
+     "effect": "ctx.data_backup_every.s52_backups_line.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.data_backup_every.label",
+   "help_key": "settings.data_backup_every.why",
+   "type": "enum{off,day,week}",
+   "default": "day",
+   "default_legacy": "from pref:backup in marks.json",
+   "results": false,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S50",
+   "history": true
+  },
+  {
+   "id": "data.backup_folder",
+   "group": "data",
+   "overview": "#/settings/data",
+   "config_key": "backup.folder",
+   "in_context": [
+    {
+     "object": "bell_item",
+     "spec": "S50",
+     "element": "E9",
+     "control": "ctx.data_backup_folder.s50_e9",
+     "effect": "ctx.data_backup_folder.s50_e9.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.data_backup_folder.label",
+   "help_key": "settings.data_backup_folder.why",
+   "type": "text",
+   "default": "Documents\\Job Finder backups",
+   "default_legacy": "keeps its Desktop folder",
+   "results": false,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S50",
+   "history": true
+  },
+  {
+   "id": "data.backup_keep",
+   "group": "data",
+   "overview": "#/settings/data",
+   "config_key": "backup.keep",
+   "in_context": [],
+   "no_context_reason": "whole app",
+   "label_key": "settings.data_backup_keep.label",
+   "help_key": "settings.data_backup_keep.why",
+   "type": "int{min:3,max:30}",
+   "default": 7,
+   "default_legacy": null,
+   "results": false,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S50",
+   "history": true
+  },
+  {
+   "id": "data.theme",
+   "group": "data",
+   "overview": "#/settings/data",
+   "config_key": "profile.theme",
+   "in_context": [],
+   "no_context_reason": "whole app",
+   "label_key": "settings.data_theme.label",
+   "help_key": "settings.data_theme.why",
+   "type": "enum{windows,dark,light}",
+   "default": "windows",
+   "default_legacy": null,
+   "results": false,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S66",
+   "history": true
+  },
+  {
+   "id": "data.reduce_motion",
+   "group": "data",
+   "overview": "#/settings/data",
+   "config_key": "profile.reduce_motion",
+   "in_context": [],
+   "no_context_reason": "whole app",
+   "label_key": "settings.data_reduce_motion.label",
+   "help_key": "settings.data_reduce_motion.why",
+   "type": "enum{windows,on,off}",
+   "default": "windows",
+   "default_legacy": null,
+   "results": false,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S66",
+   "history": true
+  },
+  {
+   "id": "data.ui_language",
+   "group": "data",
+   "overview": "#/settings/data",
+   "config_key": "profile.ui_language",
+   "in_context": [],
+   "no_context_reason": "whole app",
+   "label_key": "settings.data_ui_language.label",
+   "help_key": "settings.data_ui_language.why",
+   "type": "enum{language packs}",
+   "default": "en-GB",
+   "default_legacy": null,
+   "results": false,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S53",
+   "history": true
+  },
+  {
+   "id": "data.formats",
+   "group": "data",
+   "overview": "#/settings/data",
+   "config_key": "profile.formats",
+   "in_context": [],
+   "no_context_reason": "whole app",
+   "label_key": "settings.data_formats.label",
+   "help_key": "settings.data_formats.why",
+   "type": "enum{windows,...}",
+   "default": "from Windows region",
+   "default_legacy": "windows",
+   "results": false,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S53",
+   "history": true
+  },
+  {
+   "id": "data.work_languages",
+   "group": "data",
+   "overview": "#/settings/data",
+   "config_key": "profile.work_languages",
+   "in_context": [
+    {
+     "object": "job",
+     "spec": "S10",
+     "element": "E14",
+     "control": "ctx.data_work_languages.s10_e14",
+     "effect": "ctx.data_work_languages.s10_e14.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.data_work_languages.label",
+   "help_key": "settings.data_work_languages.why",
+   "type": "list[language]",
+   "default": "[ui language] + the place countries' languages",
+   "default_legacy": null,
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S53",
+   "history": true
+  },
+  {
+   "id": "data.single_keys",
+   "group": "data",
+   "overview": "#/settings/data",
+   "config_key": "dashboard.single_keys",
+   "in_context": [
+    {
+     "object": "setting_list",
+     "spec": "S55",
+     "element": "E4",
+     "control": "ctx.data_single_keys.s55_e4",
+     "effect": "ctx.data_single_keys.s55_e4.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.data_single_keys.label",
+   "help_key": "settings.data_single_keys.why",
+   "type": "bool",
+   "default": true,
+   "default_legacy": null,
+   "results": false,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S55",
+   "history": true
+  },
+  {
+   "id": "data.display_name",
+   "group": "data",
+   "overview": "#/settings/data",
+   "config_key": "profile.display_name",
+   "in_context": [
+    {
+     "object": "cv",
+     "spec": "S19",
+     "element": "cvs.ctx.name",
+     "control": "ctx.data_display_name.s19_cvs_ctx_name",
+     "effect": "ctx.data_display_name.s19_cvs_ctx_name.effect"
+    },
+    {
+     "object": "application",
+     "spec": "S12",
+     "element": "E23",
+     "control": "ctx.data_display_name.s12_e23",
+     "effect": "ctx.data_display_name.s12_e23.effect"
+    },
+    {
+     "object": "cv",
+     "spec": "S24",
+     "element": "E7",
+     "control": "ctx.data_display_name.s24_e7",
+     "effect": "ctx.data_display_name.s24_e7.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.data_display_name.label",
+   "help_key": "settings.data_display_name.why",
+   "type": "text",
+   "default": "",
+   "default_legacy": "from outreach.full_name",
+   "results": false,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S66",
+   "history": true
+  },
+  {
+   "id": "data.make_pdf",
+   "group": "data",
+   "overview": "#/settings/data",
+   "config_key": "tailor.pdf",
+   "in_context": [
+    {
+     "object": "application",
+     "spec": "S12",
+     "element": "E24",
+     "control": "ctx.data_make_pdf.s12_e24",
+     "effect": "ctx.data_make_pdf.s12_e24.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.data_make_pdf.label",
+   "help_key": "settings.data_make_pdf.why",
+   "type": "bool",
+   "default": true,
+   "default_legacy": null,
+   "results": false,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S12",
+   "history": true
+  },
+  {
+   "id": "data.delete_all",
+   "group": "data",
+   "overview": "#/settings/data",
+   "config_key": null,
+   "in_context": [],
+   "no_context_reason": "irreversible",
+   "label_key": "settings.data_delete_all.label",
+   "help_key": "settings.data_delete_all.why",
+   "type": "action",
+   "default": null,
+   "default_legacy": null,
+   "results": false,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": true
+   },
+   "wizard": null,
+   "owner_spec": "S66",
+   "history": true
+  },
+  {
+   "id": "cvs.main",
+   "group": "cvs",
+   "overview": "#/experience/cvs",
+   "config_key": "cv_main",
+   "in_context": [
+    {
+     "object": "cv",
+     "spec": "S19",
+     "element": "E7",
+     "control": "ctx.cvs_main.s19_e7",
+     "effect": "ctx.cvs_main.s19_e7.effect"
+    },
+    {
+     "object": "cv",
+     "spec": "S19",
+     "element": "E18",
+     "control": "ctx.cvs_main.s19_e18",
+     "effect": "ctx.cvs_main.s19_e18.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.cvs_main.label",
+   "help_key": "settings.cvs_main.why",
+   "type": "cv_ref",
+   "default": null,
+   "default_legacy": "from cv_file",
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S19",
+   "history": true
+  },
+  {
+   "id": "cvs.for",
+   "group": "cvs",
+   "overview": "#/experience/cvs",
+   "config_key": "state/cv_index.json:versions[].for",
+   "in_context": [
+    {
+     "object": "application",
+     "spec": "S11",
+     "element": "E7",
+     "control": "ctx.cvs_for.s11_e7",
+     "effect": "ctx.cvs_for.s11_e7.effect"
+    },
+    {
+     "object": "application",
+     "spec": "S12",
+     "element": "step2",
+     "control": "ctx.cvs_for.s12_step2",
+     "effect": "ctx.cvs_for.s12_step2.effect"
+    },
+    {
+     "object": "cv",
+     "spec": "S19",
+     "element": "E10",
+     "control": "ctx.cvs_for.s19_e10",
+     "effect": "ctx.cvs_for.s19_e10.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.cvs_for.label",
+   "help_key": "settings.cvs_for.why",
+   "type": "list[role]",
+   "default": [],
+   "default_legacy": null,
+   "results": false,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S19",
+   "history": true
+  },
+  {
+   "id": "cvs.sign_off",
+   "group": "cvs",
+   "overview": "#/experience/cvs",
+   "config_key": "outreach.sign_off",
+   "in_context": [
+    {
+     "object": "application",
+     "spec": "S11",
+     "element": "E10",
+     "control": "ctx.cvs_sign_off.s11_e10",
+     "effect": "ctx.cvs_sign_off.s11_e10.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.cvs_sign_off.label",
+   "help_key": "settings.cvs_sign_off.why",
+   "type": "text",
+   "default": "",
+   "default_legacy": "kept from v1",
+   "results": false,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S19",
+   "history": true
+  },
+  {
+   "id": "letters.mode",
+   "group": "cvs",
+   "overview": "#/experience/cvs",
+   "config_key": "letters.mode",
+   "in_context": [],
+   "no_context_reason": "the letter page shows both modes as two buttons (S24 E9a); the choice is remembered here",
+   "label_key": "settings.letters_mode.label",
+   "help_key": "settings.letters_mode.why",
+   "type": "enum{own,ai}",
+   "default": "own",
+   "default_legacy": null,
+   "results": false,
+   "flags": {
+    "paid": false,
+    "outbound": true,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S24",
+   "history": true
+  },
+  {
+   "id": "employers.watch",
+   "group": "employers",
+   "overview": "#/employers",
+   "config_key": "watchlist.json",
+   "in_context": [
+    {
+     "object": "job",
+     "spec": "S10",
+     "element": "employer_menu",
+     "control": "ctx.employers_watch.s10_employer_menu",
+     "effect": "ctx.employers_watch.s10_employer_menu.effect"
+    },
+    {
+     "object": "employer",
+     "spec": "S42",
+     "element": "suggestion",
+     "control": "ctx.employers_watch.s42_suggestion",
+     "effect": "ctx.employers_watch.s42_suggestion.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.employers_watch.label",
+   "help_key": "settings.employers_watch.why",
+   "type": "list[employer]",
+   "default": [],
+   "default_legacy": "143 distinct kept",
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S25",
+   "history": true
+  },
+  {
+   "id": "employers.paused",
+   "group": "employers",
+   "overview": "#/employers",
+   "config_key": "watchlist.json:[].paused_at",
+   "in_context": [
+    {
+     "object": "employer",
+     "spec": "S25",
+     "element": "E5",
+     "control": "ctx.employers_paused.s25_e5",
+     "effect": "ctx.employers_paused.s25_e5.effect"
+    },
+    {
+     "object": "health_line",
+     "spec": "S52",
+     "element": "E5",
+     "control": "ctx.employers_paused.s52_e5",
+     "effect": "ctx.employers_paused.s52_e5.effect"
+    },
+    {
+     "object": "health_line",
+     "spec": "S52",
+     "element": "E5",
+     "control": "ctx.employers_paused.s52_e5",
+     "effect": "ctx.employers_paused.s52_e5.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.employers_paused.label",
+   "help_key": "settings.employers_paused.why",
+   "type": "list[employer]",
+   "default": [],
+   "default_legacy": "from employers.json paused_sites",
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S25",
+   "history": true
+  },
+  {
+   "id": "recruiters.active",
+   "group": "recruiters",
+   "overview": "#/employers/recruiters",
+   "config_key": "recruiters.json:[].active",
+   "in_context": [
+    {
+     "object": "recruiter",
+     "spec": "S16",
+     "element": "E9",
+     "control": "ctx.recruiters_active.s16_e9",
+     "effect": "ctx.recruiters_active.s16_e9.effect"
+    },
+    {
+     "object": "recruiter",
+     "spec": "S16",
+     "element": "E9",
+     "control": "ctx.recruiters_active.s16_e9",
+     "effect": "ctx.recruiters_active.s16_e9.effect"
+    }
+   ],
+   "no_context_reason": null,
+   "label_key": "settings.recruiters_active.label",
+   "help_key": "settings.recruiters_active.why",
+   "type": "bool",
+   "default": true,
+   "default_legacy": "34 of 61 kept",
+   "results": true,
+   "flags": {
+    "paid": false,
+    "outbound": false,
+    "irreversible": false
+   },
+   "wizard": null,
+   "owner_spec": "S16",
+   "history": true
+  }
+ ],
+ "not_settings": [
+  {
+   "config_key": "schema",
+   "kind": "state",
+   "reason": "file version (R5)"
+  },
+  {
+   "config_key": "profile_summary",
+   "kind": "legacy_readonly",
+   "reason": "Old CV excerpt removed from settings and settings copies by migration; no upload writes this key"
+  },
+  {
+   "config_key": "cv_file",
+   "kind": "legacy_readonly",
+   "reason": "mirrored from cv_main until P0.5 (CC-9)"
+  },
+  {
+   "config_key": "outreach.full_name",
+   "kind": "legacy_readonly",
+   "reason": "retired for profile.display_name (CC-9); migration copies once"
+  },
+  {
+   "config_key": "profile_name",
+   "kind": "legacy_readonly",
+   "reason": "retired for profile.display_name (CC-9); migration copies once"
+  },
+  {
+   "config_key": "outreach.pitch",
+   "kind": "legacy_readonly",
+   "reason": "old pitch field; S24 replaces it"
+  },
+  {
+   "config_key": "outreach.looking_for",
+   "kind": "legacy_readonly",
+   "reason": "old pitch field; S24 replaces it"
+  },
+  {
+   "config_key": "areas",
+   "kind": "legacy_readonly",
+   "reason": "the owner's areas; kept untouched (DATA-MODELS 1)"
+  },
+  {
+   "config_key": "_about*",
+   "kind": "legacy_readonly",
+   "reason": "the owner's notes; kept untouched (DATA-MODELS 1)"
+  },
+  {
+   "config_key": "matching.*",
+   "kind": "legacy_readonly",
+   "reason": "lists not named above are read by migration into leave_out.words, scoring.weights and industries (R-41)"
+  },
+  {
+   "config_key": "sources.<key>.*",
+   "kind": "pack_data",
+   "reason": "region ids, max_per_query, distance, extra_queries: per-source defaults come from the pack (S41 section 15); a user value is kept, not shown"
+  },
+  {
+   "config_key": "linkedin.*",
+   "kind": "legacy_readonly",
+   "reason": "mailbox, search_locations, keywords: superseded by the mail connection and paid searches (S44 P3, S43 P14)"
+  },
+  {
+   "config_key": "dashboard.marks_folder",
+   "kind": "legacy_readonly",
+   "reason": "old export folder"
+  },
+  {
+   "config_key": "direction.relax_title_screen",
+   "kind": "legacy_readonly",
+   "reason": "default that reproduces today's scoring (M1d); no control"
+  },
+  {
+   "config_key": "direction.industry_penalty",
+   "kind": "legacy_readonly",
+   "reason": "default that reproduces today's scoring (M1d); no control"
+  },
+  {
+   "config_key": "ai.cloud.tested_at",
+   "kind": "secret_ref_status",
+   "reason": "status, not a choice; moves to state/connection_state.json"
+  },
+  {
+   "config_key": "paid.token_ok_at",
+   "kind": "secret_ref_status",
+   "reason": "status, not a choice; moves to state/connection_state.json"
+  },
+  {
+   "config_key": "mail_tracking.connected_at",
+   "kind": "secret_ref_status",
+   "reason": "status, not a choice; moves to state/connection_state.json"
+  },
+  {
+   "config_key": "ui.better",
+   "kind": "state",
+   "reason": "first-days card; moves to state/"
+  },
+  {
+   "config_key": "wizard.at",
+   "kind": "state",
+   "reason": "setup progress; moves to state/"
+  }
+ ]
+}

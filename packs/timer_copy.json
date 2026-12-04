@@ -1,0 +1,15 @@
+{
+  "title": "Free searches at set times",
+  "on_line": "Free searches at {times} only while Job Finder is open. Nothing runs when it is closed.",
+  "off_line": "Off. Timed free searches run only while Job Finder is open.",
+  "times_label": "Times, like 07:00 or 07:00, 15:00",
+  "switch_on": "Switch on",
+  "switch_off": "Switch off",
+  "no_answer": "Job Finder did not answer.",
+  "ask": "A timed search was due at {time} while Job Finder was closed. Run it now?",
+  "run_now": "Run it now",
+  "not_now": "Not now",
+  "cleanup_line": "An earlier version of Job Finder set up a Windows entry for this copy. It is not needed any more.",
+  "cleanup_button": "Remove it",
+  "cleanup_done": "Removed. Nothing runs when Job Finder is closed."
+}

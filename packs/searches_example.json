@@ -1,0 +1,59 @@
+{
+ "_about": "An EXAMPLE of searches.json with invented titles and places and nothing personal. Job Finder builds the real one in your own folder from what you say you are looking for; every search starts switched off here.",
+ "version": 1,
+ "categories": {
+  "example": {
+   "name": "Example Role Family",
+   "enabled": true,
+   "about": "An invented role family: replace the titles with the ones you look for.",
+   "titles": [
+    "example role title one",
+    "example role title two"
+   ]
+  }
+ },
+ "geographies": {
+  "example": {
+   "name": "Example City",
+   "location": "Example City, Example Country",
+   "about": "An invented place: replace it with where you look.",
+   "focused": [
+    "example term"
+   ],
+   "forms_on": [
+    "broad"
+   ]
+  }
+ },
+ "settings": {
+  "title_excludes": [
+   "intern",
+   "trainee",
+   "student"
+  ]
+ },
+ "searches": [
+  {
+   "id": "example-example-focused-1",
+   "origin": "generated",
+   "category": "Example Role Family",
+   "geography": "Example City",
+   "form": "focused",
+   "query": "(\"example role title one\" OR \"example role title two\") AND (\"example term\")",
+   "location": "Example City, Example Country",
+   "enabled": false,
+   "about": "Example Role Family in Example City - steered to international / regional / Nordic responsibility (titles 1 of 1)."
+  },
+  {
+   "id": "example-example-broad-1",
+   "origin": "generated",
+   "category": "Example Role Family",
+   "geography": "Example City",
+   "form": "broad",
+   "query": "\"example role title one\" OR \"example role title two\"",
+   "location": "Example City, Example Country",
+   "enabled": false,
+   "about": "Example Role Family in Example City - titles only, widest coverage (titles 1 of 1)."
+  }
+ ]
+}

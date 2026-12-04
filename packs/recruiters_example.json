@@ -1,0 +1,23 @@
+{
+ "_about": "An EXAMPLE of recruiters.json with invented firms. 'kind': teamtailor = its Teamtailor job feed (feed = the career site's host); page = its own vacancy page (feed = the listing address, link = the pattern of its job links); browser = the same for a page that needs JavaScript; none = nothing public to read (shown as a contact on the dashboard). Switch one off with \"active\": false. Nothing here is a real firm.",
+ "recruiters": [
+  {
+   "name": "Example Recruitment One",
+   "market": "Example City",
+   "website": "https://example.invalid",
+   "kind": "none",
+   "active": true,
+   "specialism": "An invented firm",
+   "note": "Replace with a firm you want to follow"
+  },
+  {
+   "name": "Example Search Two",
+   "market": "Example City",
+   "website": "https://example.invalid/two",
+   "kind": "none",
+   "active": false,
+   "specialism": "Another invented firm",
+   "note": ""
+  }
+ ]
+}

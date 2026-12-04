@@ -1,0 +1,9 @@
+{
+ "_about": "Jobs next door to each other, for a person who chose 'Move sideways' or 'Change direction' (audit 17 M17-12). A group is a few words (any language, lower-case, one word each) that name related work: if a role the person asked for holds one word of a group and a title holds another, the title is a neighbouring job. It is shown lower than the person's own role (R 0.6), not turned away. A person who stays in their field gets none of this. Data, not code: add a group here, never in jf/. Kept small on purpose.",
+ "source": "Written by hand for Job Finder from everyday job words; no registry, no third-party data.",
+ "licence": "Job Finder's own words (own words, no third-party data). A native reader should confirm the Swedish words before the groups grow.",
+ "groups": [
+  {"name": "teaching and training", "words": ["training", "trainer", "trainers", "learning", "elearning", "e-learning", "instructor", "educator", "teacher", "tutor", "lecturer", "facilitator", "coach", "coaching", "utbildare", "lärare", "handledare"]},
+  {"name": "everyday care work", "words": ["carer", "caregiver", "undersköterska", "vårdbiträde", "stödassistent", "omsorgsassistent", "skötare", "vårdare", "stödpersonal", "vårdpersonal"]}
+ ]
+}

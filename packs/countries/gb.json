@@ -1,0 +1,17 @@
+{
+  "code": "gb",
+  "names": ["United Kingdom", "Great Britain", "England", "UK", "GB"],
+  "names_in": {"sv-SE": "Storbritannien"},
+  "languages": ["en"],
+  "scope_words": ["uk", "united kingdom", "great britain", "britain", "england", "scotland", "wales", "ireland", "irland", "storbritannien"],
+  "noise": [],
+  "company_info": {"label": "Company info", "tip": "Companies House: company details and accounts", "url_template": "https://find-and-update.company-information.service.gov.uk/search?q={q}"},
+  "sources": ["arbeitnow", "reed", "adzuna"],
+  "adzuna": "gb",
+  "employment_service": {},
+  "search": {
+    "location": "{city}, England, United Kingdom",
+    "focused": ["EMEA", "Europe", "international", "regional", "multi-country"],
+    "about": "{city} roles with EMEA, European, international or regional responsibility. A broad version (titles only) is available but off."
+  }
+}

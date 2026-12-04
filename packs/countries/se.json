@@ -1,0 +1,21 @@
+{
+  "code": "se",
+  "names": ["Sweden", "Sverige"],
+  "names_in": {"sv-SE": "Sverige"},
+  "languages": ["sv"],
+  "scope_words": ["sweden", "sverige"],
+  "noise": [],
+  "company_info": {"label": "Company info", "tip": "Allabolag: company details and accounts", "url_template": "https://www.allabolag.se/what/{q}"},
+  "sources": ["jobtech", "joblinks", "eures"],
+  "adzuna": "",
+  "employment_service": {"name": "Arbetsförmedlingen", "label": "Arbetsförmedlingen (Sweden)", "site": "arbetsformedlingen.se", "unemployment_report": true},
+  "job_boards_label": "Swedish job boards",
+  "search": {
+    "location": "{city}, Sweden",
+    "focused": ["Nordics", "Nordic", "international", "expansion", "market entry"],
+    "about": "{city}-based roles with Nordic or international reach, expansion or market entry.",
+    "titles_only_key": "sweden",
+    "titles_only_about": "Senior roles in the {city} area with no extra terms, so roles that do not mention Nordic or international reach are found too.",
+    "regional": {"key": "nordics", "name": "{city} (Nordic roles)", "about": "Nordic and Scandinavian leadership roles based in the {city} area.", "focused": ["Nordics", "Nordic", "Scandinavia", "Baltics"]}
+  }
+}

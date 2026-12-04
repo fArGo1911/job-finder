@@ -1,0 +1,978 @@
+{
+  "_about": "ALL wording of the setup wizard, written once so it can be reviewed and translated. Plain British English. Every failure has ONE message and ONE recovery button; details go behind 'More' (Copy details), never a stack trace. {placeholders} are filled by the program. Steps 1 to 5 are the first run (four answers, then the first free search); mail and LinkedIn come after the first result.",
+  "common": {
+    "progress": "Step {n} of {total}",
+    "back": "Back",
+    "skip": "Skip for now",
+    "later": "You can do this later in Settings.",
+    "more": "More",
+    "copy_details": "Copy details",
+    "recommended": "Recommended for this PC",
+    "checking": "Checking...",
+    "ok_mark": "Worked",
+    "bad_mark": "Did not work",
+    "next": "Continue",
+    "working": "Working...",
+    "done": "Done",
+    "open_dashboard": "Open my job list",
+    "leave": "Leave setup and open my job list",
+    "reload": "Reload this page",
+    "stale": "Job Finder was restarted since this page opened. Reload this page and carry on.",
+    "no_copy": "Job Finder could not load its setup screens. Reload this page, or close it and open Job Finder again.",
+    "install_ollama": "Installing Ollama",
+    "install_model": "Downloading the AI model",
+    "install_wait": "This can take several minutes. Keep Job Finder open.",
+    "install_file_progress": "Current file: {percent}%",
+    "install_verifying": "Checking the installed files",
+    "install_ready": "Installation checked and ready.",
+    "install_problem": "The installation did not finish. Check your internet connection and free disk space, then try again.",
+    "install_manual": "Automatic installation is unavailable. You can install Ollama from its download page or continue without AI.",
+    "install_download_page": "Open the Ollama download page",
+    "install_retry": "Try again",
+    "page_title": "Set up Job Finder",
+    "extras_title": "What happens next",
+    "extras_intro": "All of these are optional. You can do them any time in Settings.",
+    "next_found": "Jobs found by your first search: {count}. Good matches among them: {good}.",
+    "next_first": "What do you want to do first?",
+    "next_decide": "Decide on your jobs",
+    "next_cv": "Make a CV for a job",
+    "next_follow": "Set up follow-up",
+    "next_optional": "Optional extras",
+    "next_again": "You can run this setup again any time from Settings > Your data.",
+    "bad_step": "That is not a step of this setup.",
+    "steps_label": "Your steps",
+    "step_optional": "optional",
+    "step_skipped": "skipped",
+    "step_done": "done",
+    "step_here": "you are here",
+    "next_up": "Next: {name}",
+    "more_levels": "More levels",
+    "set_up": "Set up",
+    "change": "Change"
+  },
+  "welcome": {
+    "title": "Set up Job Finder",
+    "privacy": "Your CV and decisions stay on this PC. Nothing leaves it unless you press a button that says so, like a paid search.",
+    "lines": [
+      "Find jobs, compare them with your CV, tailor your application and track your follow-ups in one place."
+    ],
+    "time": "About 10 minutes: {questions} questions, then your first search (step {n} of {total}).",
+    "time_apify": "About 12 minutes: your Apify key, {questions} questions, then your first search (step {n} of {total}).",
+    "start": "Start",
+    "start_question": "How do you want to start?",
+    "paths": {
+      "free": {
+        "title": "Built-in search",
+        "text": "Start searching built-in sources without an Apify account. Paid LinkedIn search is unavailable in this build.",
+        "button": "Continue with built-in search"
+      },
+      "apify": {
+        "title": "Optional search on Apify",
+        "text": "Set up optional Indeed and Glassdoor searches. Review the cost before approving each run.",
+        "button": "Connect Apify"
+      }
+    },
+    "lang_label": "Language",
+    "lang_note": "Job Finder is in English and Swedish today. It reads CVs and adverts in German too.",
+    "removed": "Your data was removed on {date}. You can put it back for {days} more days.",
+    "put_back": "Put my data back",
+    "put_back_busy": "Putting your data back ..."
+  },
+  "steps": [
+    {
+      "id": "cv",
+      "optional": false,
+      "title": "Your CV",
+      "task": "Choose your CV so Job Finder can learn what you have done.",
+      "explain": "Job Finder reads your CV on this PC to find your skills and the words employers use. Word, PDF and plain text files work.",
+      "privacy": "Job sites and readers you switch on get your titles, their local names and places. CV lines reach a cloud AI only after your yes.",
+      "button": "Choose your CV",
+      "found": "Found {words} words in your CV. Your name looks like {name}. Is that right?",
+      "found_noname": "Found {words} words in your CV. Type your name below.",
+      "name_label": "Your name",
+      "name_save": "That is right",
+      "no_cv": "I do not have a CV yet",
+      "no_cv_note": "No problem. Answer what you like; every question except your name can be left empty. You can add a CV later in Settings.",
+      "no_cv_name": "Your name",
+      "no_cv_school": "Where did you study? (optional)",
+      "no_cv_area": "What did you study? (optional)",
+      "no_cv_job": "A job you have done, paid or not (optional)",
+      "no_cv_did": "What did you do there? (optional)",
+      "no_cv_proud": "One thing you are proud of (optional)",
+      "no_cv_save": "Save and continue",
+      "failures": {
+        "damaged": {
+          "message": "That file could not be opened. It may be damaged. Save it again from Word, or choose another file.",
+          "button": "Choose another file"
+        },
+        "no_language": {
+          "message": "That language is not available.",
+          "button": "Try again"
+        },
+        "unreadable": {
+          "message": "Almost no text could be read. It may be a scanned picture. Save it from Word, or press 'I do not have a CV yet'.",
+          "button": "Choose another file"
+        },
+        "letters": {
+          "message": "Some letters in {file} could not be read. Open it in Notepad and choose Save as. Set Encoding to UTF-8, then choose it again.",
+          "button": "Choose another file"
+        }
+      }
+    },
+    {
+      "id": "contacts",
+      "optional": true,
+      "skippable": true,
+      "title": "Your LinkedIn contacts",
+      "task": "Add your LinkedIn contacts so Job Finder can show who you know.",
+      "explain": "In LinkedIn open Settings & Privacy, then Data privacy, then Get a copy of your data. Choose Connections and download the file.",
+      "privacy": "The file stays on this PC. Only your connections list is read, never your messages.",
+      "button": "Choose your LinkedIn file",
+      "found": "Contacts found: {count}. Recruiters among them: {recruiters}.",
+      "skip": "Skip for now",
+      "later": "You can add your contacts later in Settings > Your data.",
+      "lost_title": "Without your LinkedIn file, these stop working:",
+      "lost": [
+        "On every job: who you know at that company.",
+        "On jobs from recruitment firms: who you know at the firm.",
+        "Jobs where you know someone no longer come first in your list.",
+        "On the Recruiters page: who you know at each firm.",
+        "On the Recruiters page: the recruiters and headhunters among your contacts, grouped by firm."
+      ],
+      "failures": {
+        "no_file": {"message": "No file was chosen.", "button": "Choose your LinkedIn file"},
+        "wrong_type": {"message": "That file is not a LinkedIn .zip or a .csv file.", "button": "Choose another file"},
+        "too_big": {"message": "That file is too big. In LinkedIn choose only Connections when you ask for your data.", "button": "Choose another file"},
+        "no_connections": {"message": "That .zip has no connections list. Ask LinkedIn for Connections and try again.", "button": "Choose another file"},
+        "unreadable": {"message": "That file has no connections list that Job Finder can read. Choose another file.", "button": "Choose another file"}
+      }
+    },
+    {
+      "id": "places",
+      "optional": false,
+      "title": "Where you would work",
+      "task": "Tell Job Finder the town you live in and any towns you would travel to.",
+      "explain": "Job Finder only shows jobs in these places, plus remote jobs in your country if you want them.",
+      "privacy": "Job sites get these places as search words. Nothing else from this step leaves the PC.",
+      "button": "Save my places",
+      "city": "Town or city",
+      "country": "Country",
+      "commute": "Towns you would travel to (optional, separate with commas)",
+      "remote": "Also remote jobs in this country",
+      "saved": "Saved {city}.",
+      "failures": {
+        "no_source": {
+          "message": "{country}: Job Finder searches employers' own job pages there.",
+          "button": "Continue"
+        },
+        "no_site": {
+          "message": "{country}: Job Finder has no built-in job board there.",
+          "button": "Continue"
+        }
+      }
+    },
+    {
+      "id": "looking_for",
+      "optional": false,
+      "title": "What you are looking for",
+      "task": "Say which way you want to go, and which roles.",
+      "explain": "Pick a direction first, then the roles. Type a role, or press Suggest roles from my CV. You can change every role.",
+      "privacy": "The titles you pick go to job sites as search words. Your CV file does not.",
+      "button": "Save what I am looking for",
+      "direction_q": "Which way do you want to go?",
+      "roles_q": "Roles you want (add your own, remove any)",
+      "roles_change": "Roles you are open to, even ones you have never held",
+      "level_q": "What is the lowest level you would take?",
+      "effects": {"stay": "Job Finder looks for titles like the ones in your CV.", "sideways": "Job Finder also looks at titles next to yours, and shows what they share with your experience.", "change": "Job Finder looks for the roles you choose, even ones you have never held, and judges them by what you have done.", "starting": "Job Finder looks for entry-level jobs, and uses your study and jobs instead of a CV."},
+      "sug": {"title": "Roles you could move to", "why": "Each one shares skills with jobs like yours (job data, not your CV).", "because": "because: {n} shared skills with jobs like yours: {skills}", "more": "and {m} more", "add": "Add", "added": "Added", "none": "No suggestions yet. Add what you have done, and Job Finder can suggest roles.", "none_language": "Roles from your CV are not available in this language yet. Type the roles you want."},
+      "use_roles": "Use these roles",
+      "need_direction": "Choose a direction first.",
+      "need_role": "Add at least one role first.",
+      "add_role": "Add a role",
+      "failures": {
+        "no_roles": {
+          "message": "Choose at least one role. Type one, or press Suggest roles from my CV.",
+          "button": "Suggest roles from my CV"
+        }
+      },
+      "suggest": "Suggest roles from my CV",
+      "titles_shown": "{shown} of {found} titles from your CV shown.",
+      "show_all": "Show all titles",
+      "earlier": "Earlier career (not added):",
+      "names_for": "Other names for {title} (suggested):",
+      "suggest_none": "No role found. Put a title in your CV's first three lines. Type one or two roles, even one you have never held.",
+      "directions": [
+        {
+          "id": "stay",
+          "label": "Stay in my field",
+          "hint": "Jobs like the ones in your CV."
+        },
+        {
+          "id": "sideways",
+          "label": "Move sideways",
+          "hint": "A related field that uses what you already know."
+        },
+        {
+          "id": "change",
+          "label": "Change direction",
+          "hint": "Something new. You choose the roles you are open to."
+        },
+        {
+          "id": "starting",
+          "label": "Just starting out",
+          "hint": "Your first job, or close to it."
+        }
+      ],
+      "levels": [
+        {
+          "id": "junior",
+          "label": "Starting out"
+        },
+        {
+          "id": "mid",
+          "label": "Experienced"
+        },
+        {
+          "id": "senior",
+          "label": "Senior"
+        },
+        {
+          "id": "leader",
+          "label": "Leading a team or function"
+        },
+        {
+          "id": "head",
+          "label": "Head of a function"
+        },
+        {
+          "id": "upper",
+          "label": "Senior leadership"
+        },
+        {
+          "id": "top",
+          "label": "Top leadership"
+        }
+      ]
+    },
+    {
+      "id": "nope",
+      "optional": false,
+      "skippable": true,
+      "title": "What decides a no for you",
+      "task": "Say what makes you turn a job down, so Job Finder can leave those out.",
+      "explain": "Everything here is optional. Leave a box empty if it does not matter to you. You can change it any time in Settings.",
+      "privacy": "Everything you write here stays on this PC.",
+      "button": "Save what decides a no",
+      "skip": "Skip for now",
+      "skipped": "Skipped. You can add this any time in Settings.",
+      "level_q": "What is the lowest level you would take?",
+      "level_hint": "Jobs clearly below the level you pick are turned down.",
+      "pay_q": "The least pay you would take (optional)",
+      "pay_amount": "Amount",
+      "pay_currency": "Currency",
+      "pay_currency_help": "Three letters, for example EUR or GBP.",
+      "pay_currency_from_place": "Filled in from the country of your first place. Change it if you want.",
+      "pay_period": "Paid per",
+      "periods": [{"id": "year", "label": "year"}, {"id": "month", "label": "month"}, {"id": "hour", "label": "hour"}],
+      "pay_note": "Adverts that state a lower pay in this currency are hidden. Adverts that do not state a pay are always kept.",
+      "add": "Add",
+      "remove": "Remove",
+      "industry_q": "Industries you do not want (optional)",
+      "industry_note": "Adverts in these industries are hidden.",
+      "company_q": "Companies you never want to see (optional)",
+      "company_note": "Jobs from these companies are left out from your next search.",
+      "saved": "Saved.",
+      "failures": {
+        "unreadable": {"message": "Your answers could not be saved. Try again.", "button": "Try again"},
+        "pay": {"message": "Give the pay as a whole number, a three-letter currency and year, month or hour. Or leave all three empty.", "button": "Check the pay"}
+      }
+    },
+    {
+      "id": "languages",
+      "optional": false,
+      "skippable": true,
+      "title": "Languages you speak",
+      "task": "Check the languages you can work in, so Job Finder judges adverts in other languages fairly.",
+      "explain": "These come from your CV. Add or remove a language and say how well you speak it.",
+      "privacy": "Everything you write here stays on this PC.",
+      "button": "Save my languages",
+      "skip": "Skip for now",
+      "skipped": "Skipped. Job Finder keeps reading the languages from your CV.",
+      "saved": "Saved.",
+      "add": "Add a language",
+      "remove": "Remove",
+      "none_found": "No languages found in your CV. Add the ones you speak.",
+      "levels": [
+        {"id": 5, "label": "Native"},
+        {"id": 4, "label": "Fluent"},
+        {"id": 3, "label": "Very good"},
+        {"id": 2, "label": "Good"},
+        {"id": 1, "label": "Basic"},
+        {"id": null, "label": "Level not said"}
+      ],
+      "failures": {
+        "unreadable": {"message": "Your languages could not be saved. Try again.", "button": "Try again"}
+      }
+    },
+    {
+      "id": "ai",
+      "optional": false,
+      "title": "How you want AI help",
+      "task": "Choose how AI helps read adverts. You can change this later in Settings.",
+      "explain": "An AI can say why an advert fits you. Ollama runs one free on your PC. A key is a secret code from a company.",
+      "privacy": "Choose the card that fits. Every card says what leaves this PC and what it costs.",
+      "button": "See which AI this PC can run",
+      "cards": {
+        "none": {
+          "title": "No AI for the first search (recommended)",
+          "leaves": "Nothing leaves this PC.",
+          "cost": "Free.",
+          "lost": "Job Finder still works. Its notes on each advert are shorter."
+        },
+        "private": {
+          "title": "Private AI on this PC (optional)",
+          "leaves": "Advert and CV text stay on this PC while local AI runs. Job Finder shows the download size before you install the model.",
+          "cost": "Free. It needs memory and disk space.",
+          "lost": ""
+        },
+        "cloud": {
+          "title": "Your own key for Claude (Anthropic) or ChatGPT (OpenAI)",
+          "leaves": "The text of one advert, when you press a button. Lines of your CV only after you say yes for one letter or note.",
+          "cost": "You pay that company directly for what you use. Check their price on their website. Job Finder charges nothing.",
+          "lost": "Today it helps with single adverts you choose, such as making a CV. It does not read every advert.",
+          "consent": "Your CV words are sent only when you say yes for one task. Each yes works once, for ten minutes."
+        }
+      },
+      "found_ready": "Ollama is running with the model {model} ({size} GB).",
+      "recommend": "Recommended for this PC: {model}, download {size} GB. {speed}",
+      "choose_none": "Continue without AI",
+      "choose_private": "Use a private AI",
+      "choose_cloud": "Use my own key",
+      "provider_q": "Which provider?",
+      "key_label": "Paste your key",
+      "key_test": "Test the key",
+      "key_save": "Save the key",
+      "cloud": {
+        "found": "This key works. Nothing was charged."
+      },
+      "failures": {
+        "too_little_memory": {
+          "message": "This PC has {ram} GB of memory, which is too little for a private AI.",
+          "button": "Continue without AI"
+        },
+        "disk_small": {
+          "message": "Not enough free disk space: this model needs {need} GB and you have {have} GB.",
+          "button": "Continue without AI"
+        },
+        "refused": {
+          "message": "The key was refused. Copy it again from {provider}'s key page.",
+          "button": "Test the key"
+        },
+        "busy": {
+          "message": "{provider} is busy. Your key may be fine. Wait a minute, then press Test again.",
+          "button": "Test the key"
+        },
+        "trouble": {
+          "message": "{provider} is having trouble. This is on their side, and your key may be fine. Press Test again in a few minutes.",
+          "button": "Test the key"
+        },
+        "no_credit": {
+          "message": "The account has no credit. Add credit at {provider}, then test again.",
+          "button": "Test the key"
+        },
+        "offline": {
+          "message": "No internet connection. Check that your Wi-Fi or cable is on, then press Try again.",
+          "button": "Try again"
+        },
+        "fault": {
+          "message": "This step did not work. Press Try again; if it keeps happening, use Copy details under More.",
+          "button": "Try again"
+        }
+      }
+    },
+    {
+      "id": "first_search",
+      "optional": false,
+      "title": "Your first free search",
+      "task": "Run a search now to see real jobs.",
+      "explain": "This search never uses a paid service. What it covers depends on the country. Add a free key in Settings > Connections to use more sources.",
+      "privacy": "The search asks public job sites for adverts, using the job titles and places you chose. Your CV file is not sent.",
+      "button": "Start the free search",
+      "running": "Searching free sources only. This never costs money.",
+      "stop": "Stop the search",
+      "found": "Found {count} jobs. {good} look like good matches.",
+      "found_link": "Show me the {good} good matches",
+      "paid_ready": "Paid boards are ready: {sites}. Open Decide and press Paid search: you see the cost first, and nothing is spent until you press Spend.",
+      "failures": {
+        "none_found": {
+          "message": "The search found no jobs. Add more towns or roles, then search again.",
+          "button": "Add more towns or roles"
+        },
+        "none_found_partial": {
+          "message": "Some job sources failed. The sources that answered returned no jobs.",
+          "button": "Add more towns or roles"
+        },
+        "none_in_places": {
+          "message": "The free sources showed {read} adverts, but none were in your places. Check the towns, or add a larger one nearby.",
+          "button": "Check my places"
+        },
+        "none_fit": {
+          "message": "{in_area} adverts were in your places, but none fitted your roles. Try a broader job title or a second role.",
+          "button": "Change my roles"
+        },
+        "none_in_places_one": {
+          "message": "The free sources showed 1 advert, but it was not in your places. Check the towns, or add a larger one nearby.",
+          "button": "Check my places"
+        },
+        "none_fit_one": {
+          "message": "1 advert was in your places, but it did not fit your roles. Try a broader job title or a second role.",
+          "button": "Change my roles"
+        },
+        "crashed": {
+          "message": "The search stopped with a problem before it finished. Nothing was lost. Use Copy details under More if you need to ask for help.",
+          "button": "Try again"
+        },
+        "no_answer": {
+          "message": "No source returned adverts. Check Settings > Search sources and try again.",
+          "button": "Try again"
+        },
+        "sources_failed": {
+          "message": "The job sources could not return results. Try again later.",
+          "button": "Try again"
+        }
+      },
+      "next_title": "What to do next",
+      "next_items": [
+        "Open your job list and decide on each job: Save, Not now, or Reject with a reason.",
+        "On a job you like, press 'Make a CV for this job'. It builds a CV from your own words on this PC.",
+        "Below you can also turn on job e-mails and paid searches. Both are optional and off."
+      ]
+    },
+    {
+      "id": "mail",
+      "optional": true,
+      "title": "Job e-mails (optional, off)",
+      "title_on": "Job e-mails (on)",
+      "task": "Job Finder reads your job alert and reply e-mails, read-only, to keep your applications up to date.",
+      "if_skipped": "Skip it and you enter your applications and follow-ups by hand.",
+      "explain": "It never sends or deletes mail. An app password is made by your mail company for one program.",
+      "privacy": "Your password is kept in Windows Credential Manager on this computer. Nothing is sent anywhere except to your mail provider.",
+      "button": "Test the connection",
+      "providers": {
+        "gmail": "Gmail",
+        "icloud": "iCloud",
+        "yahoo": "Yahoo",
+        "fastmail": "Fastmail",
+        "microsoft": "Outlook or Microsoft 365"
+      },
+      "address_label": "Your e-mail address",
+      "password_label": "App password",
+      "save": "Test and save",
+      "ms_note": "Outlook and Microsoft 365 take about 10 minutes and need a free Microsoft Azure account. Most people skip this and use another mailbox.",
+      "ms_id_label": "Application (client) ID",
+      "ms_connect": "Connect",
+      "found": "Signed in. Job Finder will only read.",
+      "failures": {
+        "missing_part": {
+          "message": "Mail needs a part that is not installed: run Install.bat again.",
+          "button": "Run Install.bat"
+        },
+        "login_refused": {
+          "message": "The mail provider refused the sign-in. Check the address and make a new app password.",
+          "button": "Test again"
+        },
+        "mail_form_empty": {
+          "message": "Type your e-mail address and the app password first.",
+          "button": "Test again"
+        },
+        "mail_no_address": {
+          "message": "Type your e-mail address first.",
+          "button": "Test again"
+        },
+        "mail_no_password": {
+          "message": "Type the app password first.",
+          "button": "Test again"
+        },
+        "gmail_no_app_password": {
+          "message": "Google would not make an app password. This happens with work or school accounts, or when 2-Step Verification is off.",
+          "button": "Skip mail"
+        },
+        "imap_off": {
+          "message": "Your mailbox has IMAP switched off. Switch it on in your mail settings first.",
+          "button": "Test again"
+        },
+        "ms_unknown_app": {
+          "message": "Microsoft does not know this app id. Copy the Application (client) ID again.",
+          "button": "Check the app id"
+        },
+        "ms_public_client": {
+          "message": "In your app's Authentication page, turn on 'Allow public client flows', Save, then press Connect again.",
+          "button": "Connect again"
+        },
+        "ms_expired": {
+          "message": "The sign-in code ran out after 15 minutes. Press Connect for a new one.",
+          "button": "Connect"
+        },
+        "ms_declined": {
+          "message": "You pressed No on the Microsoft page. Press Connect to try again.",
+          "button": "Connect"
+        },
+        "ms_org_blocked": {
+          "message": "Your organisation does not allow this app. Use a personal mailbox, or skip mail.",
+          "button": "Skip mail"
+        },
+        "offline": {
+          "message": "No internet connection. Check that your Wi-Fi or cable is on, then press Try again.",
+          "button": "Try again"
+        }
+      }
+    },
+    {
+      "id": "linkedin",
+      "optional": true,
+      "title": "Optional paid search",
+      "task": "Choose whether to add paid searches on Indeed and Glassdoor.",
+      "explain": "Apify is a paid service that reads those sites for you. Their rules forbid programs, so it stays off until you switch it on.",
+      "privacy": "This can cost money. Job Finder shows the cost before every search and waits for your click. This step never starts a search.",
+      "button": "Test the Apify key (free)",
+      "terms": "I understand this uses a paid service and that those sites' own rules do not allow programs to read their pages.",
+      "token_label": "Paste your Apify key (from your Apify account settings)",
+      "save": "Test and switch on",
+      "found": "The Apify key works. Nothing was charged.",
+      "token_where": "In Apify, open Settings > API & Integrations and copy your key. Job Finder keeps it in Windows Credential Manager.",
+      "sites_label": "Which boards may Job Finder search for money?",
+      "cap_label": "The most one click may cost, in US dollars (0.05 to 5)",
+      "boards_save": "Save my boards",
+      "boards_saved": "Saved. Open Decide and press Paid search: you see the cost first, and nothing is spent until you press Spend.",
+      "no_boards": "Tick at least one board, or continue with free sources.",
+      "cap_range": "The most one click may cost must be between 0.05 and 5 US dollars.",
+      "token_first": "Test and switch on your Apify key first, then choose the boards.",
+      "free_instead": "Continue with free sources",
+      "failures": {
+        "refused": {
+          "message": "Apify refused the key. Copy it again from Apify > Settings > API & Integrations.",
+          "button": "Test the Apify key (free)"
+        },
+        "no_credit": {
+          "message": "Apify says the account has no credit. Your key may be fine. Add credit on Apify's billing page, then press Test again.",
+          "button": "Test the Apify key (free)"
+        },
+        "busy": {
+          "message": "Apify is busy. Your key may be fine. Wait a minute, then press Test again.",
+          "button": "Test the Apify key (free)"
+        },
+        "trouble": {
+          "message": "Apify is having trouble. This is on their side, and your key may be fine. Press Test again in a few minutes.",
+          "button": "Test the Apify key (free)"
+        },
+        "offline": {
+          "message": "No internet connection. Check that your Wi-Fi or cable is on, then press Try again.",
+          "button": "Try again"
+        }
+      }
+    }
+  ],
+  "messages": {
+    "choose_free_or_apify": {
+      "code": "unknown_path",
+      "message": "Choose free search or set up paid search with Apify.",
+      "button": "Back to the start"
+    },
+    "that_file_is_not": {
+      "code": "wrong_type",
+      "message": "That file is not a Word, PDF or text file.",
+      "button": "Choose another file"
+    },
+    "no_file_was_chosen": {
+      "code": "no_file",
+      "message": "No file was chosen.",
+      "button": "Choose your CV"
+    },
+    "type_your_name_so": {
+      "code": "no_name",
+      "message": "Type your name so Job Finder can sign letters.",
+      "button": "Save my name"
+    },
+    "no_cv_not_saved": {
+      "code": "not_saved",
+      "message": "Something you typed could not be kept. Remove any odd characters and try again. Nothing was changed.",
+      "button": "Try again"
+    },
+    "setup_pause_not_saved": {
+      "code": "not_saved",
+      "message": "Job Finder could not save your place in setup.",
+      "button": "Try again"
+    },
+    "type_the_town_and": {
+      "code": "missing",
+      "message": "Type the town and the country.",
+      "button": "Save my places"
+    },
+    "choose_one_of_the": {
+      "code": "unknown",
+      "message": "Choose one of the three cards.",
+      "button": "Choose"
+    },
+    "job_finder_can_install": {
+      "code": "unknown",
+      "message": "Job Finder can install Ollama or the model from here.",
+      "button": "Check my PC"
+    },
+    "paste_the_key_first": {
+      "code": "paste_first",
+      "message": "Paste the key first.",
+      "button": "Test the key"
+    },
+    "the_key_works_but": {
+      "code": "vault",
+      "message": "The key works but Windows could not store it. Nothing was saved.",
+      "button": "Test the key"
+    },
+    "the_search_cannot_start": {
+      "code": "no_runner",
+      "message": "The search cannot start from here. Open Job Finder and press Free search.",
+      "button": "Open Job Finder"
+    },
+    "the_free_search_is": {
+      "code": "no_search",
+      "message": "The free search is not available.",
+      "button": "Try again"
+    },
+    "a_search_is_already": {
+      "code": "busy",
+      "message": "A search is already running. Wait for it to finish.",
+      "button": "Check again"
+    },
+    "the_password_works_but": {
+      "code": "vault",
+      "message": "The password works but Windows could not store it. Nothing was saved.",
+      "button": "Test again"
+    },
+    "microsoft_accepted_the_sign": {
+      "code": "vault",
+      "message": "Microsoft accepted the sign-in but the access could not be stored. Nothing was saved.",
+      "button": "Connect"
+    },
+    "paste_the_token_first": {
+      "code": "paste_first",
+      "message": "Paste your Apify key first.",
+      "button": "Test the Apify key (free)"
+    },
+    "read_the_terms_warning": {
+      "code": "terms",
+      "message": "Read the terms warning and tick the box first. It stays off until you do.",
+      "button": "Test the Apify key (free)"
+    },
+    "the_token_works_but": {
+      "code": "vault",
+      "message": "The Apify key works but Windows could not store it. Nothing was saved.",
+      "button": "Test the Apify key (free)"
+    },
+    "consent_needs_task": {
+      "code": "consent_task",
+      "message": "Say which task you are agreeing to.",
+      "button": "Choose a task"
+    },
+    "no_direction": {
+      "code": "no_direction",
+      "message": "Choose one of the four directions first.",
+      "button": "Choose a direction"
+    }
+  },
+  "notes": {
+    "stored_in_windows_credential": "Stored in Windows Credential Manager. An advert's text goes when you press a button; lines of your CV only after your yes for one letter.",
+    "connected_job_finder_can": "Connected. Job Finder can read your mail, never send or delete it. Remove access any time at account.microsoft.com.",
+    "saved_nothing_has_run": "Saved. No search has started and nothing was charged. Every paid search shows its cost first and waits for your click.",
+    "consent_granted": "Yes recorded for this one task. It works once and runs out in ten minutes.",
+    "folders_downloads": "Not the Downloads folder: it is shared with other people on this PC. Choose a folder of your own.",
+    "folders_not_found_folder": "That folder was not found. Check the name and try again.",
+    "folders_not_found_file": "That folder or export file was not found. Check the name and try again.",
+    "also_called": "Also called:",
+    "preview_none": "No adverts to preview yet. Your first search comes after the last step.",
+    "preview_count": "{shown} of the {checked} adverts from your last search would show."
+  },
+  "settings": {
+    "contacts": {
+      "title": "Your LinkedIn contacts",
+      "state_none": "Not added yet.",
+      "state_skipped": "Not added. You skipped it during setup.",
+      "state_added": "Contacts: {count}. Recruiters among them: {recruiters}. File dated {date}.",
+      "replace": "Choose a newer LinkedIn file",
+      "replaced": "Replaced. Contacts: {count}. Recruiters among them: {recruiters}. Your follow-ups and notes are kept.",
+      "remove": "Remove my contacts",
+      "removed": "Your contacts are removed from Job Finder. Your follow-ups and notes are kept.",
+      "undo": "Undo",
+      "undone": "Your contacts are back.",
+      "nothing_to_undo": "There is nothing to put back.",
+      "outside": "Job Finder also reads contacts from the place you set below."
+    },
+    "run_again": {
+      "title": "Run setup again",
+      "explain": "Go through the first-time steps again, from the step you pick. Nothing you saved changes until you press that step's own save button.",
+      "pick_label": "Start at",
+      "button": "Open setup"
+    }
+  },
+  "daily": {
+    "title": "Search for me every day (optional)",
+    "text": "Job Finder runs a free search at the time you pick, while it is open. It starts nothing when it is closed.",
+    "time_label": "Time of day",
+    "on_button": "Switch on the daily search",
+    "off_button": "Switch off the daily search",
+    "state_off": "Off. Nothing runs by itself.",
+    "state_on": "On: a free search every day at {time} while Job Finder is open.",
+    "bad_time": "Type a time like 07:00."
+  },
+  "paid_service": {
+    "title": "Job Finder's own paid search",
+    "text": "Job Finder Search is the default for paid LinkedIn searches when your account can use it. You approve the spending cap before each search.",
+    "store_link": "View Job Finder Search on Apify",
+    "check": "Check my Apify account",
+    "checking": "Checking your Apify account ...",
+    "free_note": "The check is free. Nothing is started and nothing is spent.",
+    "use_service": "Use Job Finder's own paid search",
+    "use_tools": "Use the tested tools",
+    "unlock": "Check your Apify account first.",
+    "bad_choice": "That is not a choice Job Finder has.",
+    "chosen_service": "Paid LinkedIn searches use Job Finder Search after you approve the cost.",
+    "chosen_tools": "Paid searches use the tested tools",
+    "free_only": "Without a paid search your searches stay free-only.",
+    "health_not_set": "not set up. Your searches stay free-only. Set it up in Settings > Search sources.",
+    "health_set": "Job Finder Search is ready for paid LinkedIn searches.",
+    "health_tools": "paid searches use the tested tools",
+    "states": {
+      "not_checked": "Not checked yet.",
+      "ready": "Your Apify account can use it. Nothing was started or spent.",
+      "not_open": "Not open to Apify accounts yet. The tested tools work now.",
+      "key_missing": "Save your Apify key above first.",
+      "refused": "Apify refused the key. Check it above.",
+      "offline": "Could not reach Apify. Check your internet and try again.",
+      "busy": "Apify did not answer as expected. Try again in a minute."
+    }
+  },
+  "send": {
+    "open": "Open",
+    "cards": {
+      "check": {
+        "title": "Check a CV before you send it",
+        "task": "See where every line came from and what an applicant system can read from the PDF. Nothing leaves this PC."
+      },
+      "letter": {
+        "title": "Write a cover letter from your own words",
+        "task": "Built only from your CV and the answers you confirmed. Each sentence shows where it came from."
+      }
+    },
+    "files": {
+      "back": "‹ Back to Apply",
+      "back_tailor": "‹ Back to Tailor CV",
+      "rb_partial": "Some information was not read from the PDF.",
+      "rb_unreadable": "Job Finder could not read this PDF.",
+      "title": "Check the files",
+      "subtitle": "{title} at {employer}",
+      "summary_ok": "Nothing to fix in {n} files. Read each one through before you send it.",
+      "summary_fix": "{b} to fix before you send. {w} to read. Nothing has been sent.",
+      "summary_read": "The files pass, but {n} things were not read from the PDF. See what it reads below. Nothing has been sent.",
+      "summary_read_one": "The files pass, but 1 thing was not read from the PDF. See what it reads below. Nothing has been sent.",
+      "working": "Checking {file}…",
+      "chip_ok": "Nothing to fix",
+      "chip_fix": "Fix before sending",
+      "chip_read": "Read these",
+      "chip_none": "Not checked yet",
+      "chip_stale": "Changed since checked",
+      "kind_cv": "CV for this job (Word)",
+      "kind_pdf": "CV as PDF",
+      "kind_letter": "Cover letter",
+      "checked": "Checked {time}",
+      "again": "Check again",
+      "src_cv": "From your CV",
+      "src_you": "From you",
+      "src_none": "None yet",
+      "col_line": "Line",
+      "col_from": "Where it came from",
+      "col_facts": "Facts an employer can check",
+      "row_none": "This line is not in your CV or your entries.",
+      "title_diff": "Your CV says {cv}. This file says {file}. Employers can check titles.",
+      "title_keep": "Keep this title",
+      "title_kept": "Kept by you",
+      "edit": "Edit",
+      "true": "It is true: add it to Everything I've done",
+      "first": "Fix the first line",
+      "apply": "Apply page",
+      "dl_word": "Download Word",
+      "dl_pdf": "Download PDF",
+      "copy_letter": "Copy letter",
+      "copied": "Copied: {file}",
+      "download_blocked": "Fix {b} lines first. Then you can download it.",
+      "download_blocked_one": "Fix 1 line first. Then you can download it.",
+      "pdf_stale": "The PDF is older than the Word file. Make it again.",
+      "pdf_not": "This is not a real PDF.",
+      "pdf_make": "Make the PDF again",
+      "pdf_make_first": "Make the PDF",
+      "pdf_none": "No PDF yet.",
+      "pdf_none_hint": "Make one from the Word file once it has nothing to fix.",
+      "summary_ok_one": "Nothing to fix in 1 file. Read it through before you send it.",
+      "fine_one": "1 line is fine",
+      "pdf_made_from": "Made from the Word file checked {time}.",
+      "fine": "{n} lines are fine",
+      "fine_why": "Each of these lines has a confirmed source.",
+      "note": "Job Finder checks facts, not how well they are put. Read each file through before you send it.",
+      "limit": "Job Finder checks the files it hands over. A file you attach from the folder is not checked.",
+      "details": "How this check works",
+      "details_body": "Each sentence must match one line of your CV or your entries. Each figure, date, name and title must too.",
+      "empty": "No CV or letter made for this job yet.",
+      "make": "Make a CV for this job",
+      "choose_cv": "Choose your CV",
+      "retry": "Try again",
+      "open_link": "Check the files",
+      "see_reads": "See what it reads",
+      "rb_title": "What an employer system reads",
+      "rb_name": "Name",
+      "rb_phone": "Phone",
+      "rb_email": "Email",
+      "rb_headings": "Headings",
+      "rb_order": "Reading order kept",
+      "rb_yes": "Yes",
+      "rb_no": "No",
+      "rb_text": "The text it read",
+      "rb_no_pdf": "No PDF to read back yet. Save your Word file as a PDF, then check.",
+      "blocked_top": "{n} lines in this CV are not in your CV or your answers, so it was not handed over.",
+      "blocked_top_one": "1 line in this CV is not in your CV or your answers, so it was not handed over.",
+      "rb_ok": "Read fine",
+      "rb_bad": "Not read",
+      "rb_layout": "Layout",
+      "rb_keywords": "Words from the advert",
+      "rb_found": "Found: {list}",
+      "rb_missing": "Missing: {list}",
+      "rb_show": "Show what was read",
+      "rb_not_pdf": "This is not a real PDF.",
+      "rb_fixed": "Fixed it in Word? Save the PDF again.",
+      "rb_headings_n": "{n} headings read",
+      "rb_r_name_missing": "Your name is not in the text a system reads.",
+      "rb_f_name_missing": "Put your name at the top of the Word file as plain text, then make the PDF again.",
+      "rb_r_contact_only_in_header_footer": "Your phone or email is only in the page header or footer. Some systems skip those.",
+      "rb_f_contact_only_in_header_footer": "Move your contact line into the main page, then make the PDF again.",
+      "rb_r_contact_missing_in_pdf": "Your phone or email is not in the PDF text.",
+      "rb_f_contact_missing_in_pdf": "Put it in the main text of the Word file, then make the PDF again.",
+      "rb_r_text_order": "The text is read in a different order from the page.",
+      "rb_f_text_order": "Use one column and no text boxes, then make the PDF again.",
+      "rb_r_text_lost": "Some of your text is not read at all.",
+      "rb_f_text_lost": "Check for text boxes or pictures of text, then make the PDF again.",
+      "rb_r_no_headings": "No headings were found, so sections are not told apart.",
+      "rb_f_no_headings": "Use the Heading styles in Word for Experience, Education and the rest.",
+      "rb_r_headings": "No headings were found, so sections are not told apart.",
+      "rb_f_headings": "Use the Heading styles in Word for Experience, Education and the rest.",
+      "rb_r_layout_table": "A table holds your text. Some systems read it out of order.",
+      "rb_f_layout_table": "Turn the table into plain paragraphs, then make the PDF again.",
+      "rb_r_text_in_boxes": "Text sits in boxes. Some systems skip it.",
+      "rb_f_text_in_boxes": "Move the text out of the boxes, then make the PDF again.",
+      "rb_r_order": "The text is read in a different order from the page.",
+      "rb_f_order": "Use one column and no text boxes, then make the PDF again.",
+      "rb_r_keywords": "Some words from the advert are not in your CV.",
+      "rb_f_keywords": "Add them only where they are true of you.",
+      "rb_close": "Close",
+      "rb_again": "Check again",
+      "need_job": "Open this from a job on the Apply page.",
+      "server": "Job Finder must be running to check the files."
+    },
+    "check": {
+      "page_title": "Cover letter",
+      "tab_decide": "Decide",
+      "tab_apply": "Apply",
+      "tab_follow": "Follow up",
+      "title": "Check before sending",
+      "intro": "Pick a CV you made. Job Finder checks every line against your CV and your confirmed answers. Nothing is sent anywhere.",
+      "docx_label": "Word file",
+      "pdf_label": "PDF (to see what an applicant system reads)",
+      "none": "There are no CVs made for a job yet. Make one first, then come back.",
+      "run": "Check it",
+      "working": "Checking...",
+      "clean": "Every line comes from your CV or your answers.",
+      "blocked": "Do not send this yet.",
+      "titles": "Job titles to look at",
+      "list": "Lines added to your CV",
+      "from_you": "Lines from your own answers: {n}",
+      "facts": "Facts an employer can check: {n}",
+      "readback": "What an applicant system reads",
+      "name": "Name",
+      "phone": "Phone",
+      "email": "Email",
+      "headings": "Headings",
+      "order": "Reading order kept",
+      "yes": "Yes",
+      "no": "No",
+      "unknown": "Not checked",
+      "no_pdf": "Choose a PDF as well to see what an applicant system reads."
+    },
+    "letter": {
+      "title": "Cover letter from your own words",
+      "intro": "Say which job it is for. Job Finder uses only your CV lines and the answers you confirmed, word for word. Nothing is sent anywhere.",
+      "job_title": "Job title",
+      "employer": "Employer (optional)",
+      "requirements": "What the advert asks for (one per line)",
+      "back_job": "Back to my job list",
+      "write": "Write the letter",
+      "needs_more": "None of your answers fit this advert yet. Add something you have done, then try again.",
+      "few": "Only {k} of your sentences match this advert. Add an entry or an answer to say more.",
+      "few_one": "Only {k} of your sentences matches this advert. Add an entry or an answer to say more.",
+      "mode_own": "Your own sentences",
+      "mode_ai": "Written with AI help",
+      "mode_own_note": "Nothing leaves this computer. Every sentence is yours, word for word.",
+      "mode_ai_note": "An AI writes in its own words from your chosen lines. A fact not in your CV or answers blocks the letter.",
+      "write_local": "Write with the AI on this computer",
+      "write_cloud": "Write with my cloud AI",
+      "cloud_card_title": "Send to {service}?",
+      "cloud_card_items": [
+        "The job title and employer you typed above.",
+        "The lines of your CV and saved answers that fit this advert: up to {k}. You can read them under the letter afterwards.",
+        "{service} charges you for the call: {cost}. Nothing is sent until you press Yes.",
+        "Your name, phone and e-mail stay on this computer."
+      ],
+      "cloud_card_yes": "Yes, send",
+      "cloud_card_no": "No, keep it here",
+      "cloud_service_unknown": "your cloud AI",
+      "no_ai": "No AI is set up. Your own sentences work without one: use that mode.",
+      "lang": {"label": "Letters are written in", "own": "My own language", "advert": "The advert's language", "one": "Just for this letter", "set": "As I set it", "note": "This applies to a letter the AI writes. Your own sentences stay in your own words.", "names": {"en": "English", "sv": "Swedish", "de": "German", "es": "Spanish", "nl": "Dutch", "fr": "French"}},
+      "size_label": "How long",
+      "size_2": "Short (2 lines)",
+      "size_4": "Medium (4 lines)",
+      "size_6": "Long (6 lines)",
+      "style_label": "What leads",
+      "style_must": "What the advert asks for first",
+      "style_strong": "Your strongest lines first",
+      "style_bridge": "Your reason for the move first",
+      "use": "Use this one",
+      "saved": "Saved as {file}",
+      "overlap": "Your own sentences repeat your CV: {n}% of this letter is copied from it word for word.",
+      "lead_else": "Lead with something else",
+      "lead_nothing": "There is nothing else to lead with yet. Add an answer in Your experience and write the letter again.",
+      "use_own": "Use my own sentences",
+      "versions": "Versions of this letter",
+      "versions_n": "{n} saved. A new save keeps the older one.",
+      "compare": "Compare the last two",
+      "compare_old": "Only in the older one",
+      "compare_new": "Only in the newer one",
+      "undo": "Go back to the older one",
+      "nothing_to_undo": "There is only one version, so there is nothing to go back to.",
+      "letter_label": "Your letter (you can edit it)",
+      "check": "Check my changes",
+      "sources": "Where each sentence came from",
+      "pitch": "Short pitch to say out loud",
+      "pitch_why": "A short version of the letter that takes about 30 seconds to say. Use it on a call or in an interview.",
+      "fixed_why": "A fixed label is a line Job Finder adds itself, such as the greeting or the closing line. It does not come from your CV.",
+      "page_title": "Cover letter",
+      "tab_decide": "Decide",
+      "tab_apply": "Apply",
+      "tab_follow": "Follow up",
+      "back_app": "Back to Job Finder",
+      "download": "Download the letter",
+      "open_folder": "Open the folder",
+      "add_lines": "Add something you have done",
+      "saved_here": "The letter is saved in your cover_letters folder.",
+      "copy": "Copy",
+      "copied": "Copied",
+      "clean": "Every sentence comes from you.",
+      "blocked": "These sentences do not come from you:",
+      "need_title": "Say which job it is for."
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "_about": "Official job feeds of Germany's own authorities, as data (P4.2). A feed ships 'unverified' until someone has read its terms and compared its real answer with 'fields'; jf/official_feeds.py never runs an unverified feed. The answer shape below is written from the published description and has NOT been checked against a live answer.",
+  "country": "de",
+  "feeds": [
+    {
+      "key": "bundesagentur",
+      "label": "Federal Employment Agency (Germany)",
+      "host": "rest.arbeitsagentur.de",
+      "url": "https://rest.arbeitsagentur.de/jobboerse/jobsuche-service/pc/v4/jobs",
+      "method": "GET",
+      "query": {"was": "{query}", "size": "50", "page": "1"},
+      "headers": {"X-API-Key": "jobboerse-jobsuche"},
+      "headers_note": "the public client name the agency publishes for its open job search; not a personal secret",
+      "results": "stellenangebote",
+      "fields": {"id": "refnr", "title": "beruf", "employer": "arbeitgeber", "location": "arbeitsort.ort", "date": "aktuelleVeroeffentlichungsdatum"},
+      "url_template": "https://www.arbeitsagentur.de/jobsuche/jobdetail/{id}",
+      "link_host": "www.arbeitsagentur.de",
+      "status": "unverified",
+      "terms": {"url": "", "read": ""},
+      "not_verified": ["terms of use (the community README says the agency offers no official API; no terms text found 25 Nov 2026)", "the path version (README says v4, the community spec says v6)", "that the list answer has no field called titel (the spec has beruf; titel is in the detail answer)", "terms of use", "that the list answer carries no advert text (the full text needs a second call per job)", "the answer shape above"],
+      "display_translations": {
+        "sv-SE": {
+          "label": {
+            "Federal Employment Agency (Germany)": "Tyska arbetsförmedlingen (Tyskland)"
+          },
+          "not_verified": {
+            "terms of use (the community README says the agency offers no official API; no terms text found 25 Nov 2026)": "Användningsvillkor (communityprojektets README säger att myndigheten inte erbjuder något officiellt API; ingen villkorstext hittades den 25 november 2026)",
+            "the path version (README says v4, the community spec says v6)": "Sökvägens version (README anger v4, communityprojektets specifikation anger v6)",
+            "that the list answer has no field called titel (the spec has beruf; titel is in the detail answer)": "Att listsvar inte har något fält med namnet titel (specifikationen har beruf; titel finns i detaljsvaret)",
+            "terms of use": "Användningsvillkor",
+            "that the list answer carries no advert text (the full text needs a second call per job)": "Att listsvar inte innehåller annonstext (hela texten kräver ett andra anrop per jobb)",
+            "the answer shape above": "Svarsformatet ovan"
+          }
+        }
+      }
+    }
+  ]
+}

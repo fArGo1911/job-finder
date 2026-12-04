@@ -1,0 +1,919 @@
+{
+ "about": "The words jf/mail_track.classify() reads an e-mail by (D-24: words are data, not code). Each signal is [regular expression, weight]; the expression is matched case-insensitively against the subject (weight x subject_boost), the first early_chars of the body (x early_boost) or the rest of the body (x1). Invented wording, tuned on tests/mail_bench.json; add a language by adding signals, not code.",
+ "version": 1,
+ "thresholds": {
+  "sure": 3.0,
+  "margin": 1.0,
+  "unsure": 1.5,
+  "none_wins": 0.8,
+  "rejected_discount_from": 3.5,
+  "applied_discount": 0.5,
+  "interview_discount_from": 3.5
+ },
+ "subject_boost": 1.5,
+ "early_boost": 1.3,
+ "early_chars": 300,
+ "body_chars": 4000,
+ "quote_markers": [
+  "^on .{5,100} wrote:\\s*$",
+  "^-{2,}\\s*(original message|forwarded message)",
+  "^from: .{3,80}$",
+  "^am .{5,100} schrieb .{0,60}:\\s*$",
+  "^le .{5,100} a écrit\\s*:\\s*$",
+  "^el .{5,100} escribió:\\s*$",
+  "^den .{5,100} skrev .{0,60}:\\s*$",
+  "^op .{5,100} schreef .{0,60}:\\s*$",
+  "^(sent|skickat|gesendet|envoy[ée]|enviado|sendt|verzonden)\\s*:\\s.{3,80}$",
+  "^_{8,}\\s*$",
+  "^(from|från|von|de|fra|van)\\s*:.{3,80}(<|@)"
+ ],
+ "job_context": "\\b(job|jobs|position|positions|role|roles|vacancy|vacancies|candidate|candidates|cv|resume|hiring|recruit\\w*|employer|employers|employment|career|careers|interview\\w*)\\b|your application was sent to|\\bjobb\\w*|tjänst\\w*|befattning|rekryter\\w*|kandidat\\w*|arbetsgivare|anställning|intervju\\w*|karriär\\w*|stelle\\w*|stellenanzeige|bewerbung (als|auf die stelle|um die stelle|auf eine stelle|um eine stelle)|vorstellungsgespräch\\w*|arbeitgeber|lebenslauf|einstellung|karriere|\\bposte\\b|\\bemploi\\w*|candidat\\b|recrut\\w*|employeur|entretien\\w*|carrière|ressources humaines|\\bpuesto\\w*|vacante\\w*|\\bempleo\\w*|\\btrabajo\\b|candidato\\w*|reclut\\w*|selección de personal|empleador|entrevista\\w*|currículum|recursos humanos|\\bstilling\\w*|\\bledig\\w*|rekrutt\\w*|arbeidsgiver|ansettelse|\\bsøker\\w*|jobsamtale|ansættelse|arbejdsgiver|rekrutter\\w*|vacature\\w*|\\bfunctie\\b|sollicit\\w*|kandidaat|werkgever|werving|\\bbaan\\b|personalabteilung|personalwesen|bewerbungsgespräch|bewerbungsunterlagen|bewerbungsprozess|ausschreibung|auswahlverfahren",
+ "expert_networks": "third ?bridge|\\bglg\\b|gerson lehrman|alphasights|guidepoint|dialectica|coleman research|arbolus|tegus|atheneum|prosapient|expert network",
+ "search_words": [
+  "application",
+  "applying",
+  "applied",
+  "ansökan",
+  "ansökt",
+  "interview",
+  "intervju",
+  "unfortunately",
+  "tyvärr",
+  "candidacy",
+  "kandidatur",
+  "next steps",
+  "rekrytering",
+  "recruitment",
+  "bewerbung",
+  "vorstellungsgespräch",
+  "leider",
+  "candidature",
+  "entretien",
+  "malheureusement",
+  "candidatura",
+  "solicitud",
+  "entrevista",
+  "lamentablemente",
+  "søknad",
+  "intervju",
+  "dessverre",
+  "ansøgning",
+  "samtale",
+  "desværre",
+  "sollicitatie",
+  "gesprek",
+  "helaas"
+ ],
+ "subject_words": "applic|applying|applied|interview|candida|position|vacanc|\\brole\\b|\\bjob\\b|recruit|hiring|ansök|tjänst|bewerb|stelle|candidatur|entretien|solicitud|entrevista|søknad|ansøgning|sollicitatie|gesprek|intervju|samtale",
+ "signals": {
+  "applied": [
+   [
+    "your application was sent to",
+    4
+   ],
+   [
+    "thank(s| you) for (your )?(applying|application)",
+    3
+   ],
+   [
+    "(application|cv|resume|candidacy)( for [\\w ,&-]{0,50})? (has been |was |is )?(successfully )?(received|submitted|sent|registered)\\b",
+    2.5
+   ],
+   [
+    "your application (for [\\w ,&-]{0,50} )?is in\\b",
+    2.5
+   ],
+   [
+    "we('ve| have) received your (cv|resume|application|details)",
+    3.5
+   ],
+   [
+    "we got your application",
+    3.5
+   ],
+   [
+    "confirm(ation)? (of )?(receipt|your application)|application confirmation|application received",
+    3
+   ],
+   [
+    "(keep track of|track) (your [\\w ]{0,25})?application",
+    2.5
+   ],
+   [
+    "we (have |ve )?got your (details|application|cv|resume)|(will|to) look at your application",
+    3
+   ],
+   [
+    "thank(s| you) for your interest|thanks? for (your )?interest",
+    1.2
+   ],
+   [
+    "(we|someone|our team) will (be in touch|contact you|let you know) if|if (your|you) [^.]{0,60}(suitable|shortlisted|match)",
+    1.0
+   ],
+   [
+    "(vielen dank|danke) für ihre bewerbung",
+    3
+   ],
+   [
+    "eingangsbestätigung|bewerbung (ist )?(bei uns )?(eingegangen|erhalten)|unterlagen erhalten",
+    3.5
+   ],
+   [
+    "tack för (din|er) ansökan",
+    3.5
+   ],
+   [
+    "(tagit emot|mottagit) (din|er) ansökan|ansökan (har|är) (skickad|mottagen|registrerad|registrerats|mottagits)",
+    3.5
+   ],
+   [
+    "reçu votre candidature|candidature a bien été (enregistrée|reçue)|merci pour votre candidature|confirmation de (votre )?candidature|accusé de réception",
+    3.5
+   ],
+   [
+    "recibido tu (candidatura|solicitud)|gracias por (postularte|tu (solicitud|candidatura))|solicitud (ha sido )?(enviada|recibida|registrada)",
+    3.5
+   ],
+   [
+    "takk for (søknaden|din søknad)|(mottatt|registrert) søknaden|søknaden din er (mottatt|registrert)",
+    3.5
+   ],
+   [
+    "tak for din ansøgning|modtaget din ansøgning|ansøgning(en)? er (modtaget|registreret)",
+    3.5
+   ],
+   [
+    "(bedankt|dankjewel|dank) voor je sollicitatie|sollicitatie (is )?(ontvangen|succesvol verzonden|verzonden)|je sollicitatie ontvangen",
+    3.5
+   ],
+   [
+    "(confirmamos|confirmo) la recepción|recepción de tu (candidatura|solicitud)|candidatura recibida",
+    3.5
+   ],
+   [
+    "(we have|we've got) your application|your application for the [\\w ,&-]{3,50} (job|role|position)",
+    2.5
+   ],
+   [
+    "eingang ihrer bewerbung|den eingang",
+    3.5
+   ],
+   [
+    "(this is |dette er |detta är |dit is |das ist )?(an? |en |et |een |eine )?(automat\\w+)[^.]{0,20}(message|reply|e-?mail|svar|meddelande|besked|bericht|antwoord|nachricht|mail)",
+    2
+   ],
+   [
+    "vi bekräftar att vi (har )?(mottagit|tagit emot)|din ansökan har kommit in|vi har fått din ansökan|(bekräftelse|bekräftar) (på )?(din )?ansökan",
+    3.5
+   ],
+   [
+    "ontvangstbevestiging|we bevestigen de ontvangst|je (sollicitatie|cv|aanmelding) is (binnen|ontvangen)|bedankt voor je (interesse|aanmelding)",
+    3.5
+   ],
+   [
+    "(bekreftelse|bekräftelse|bekræftelse) (på|av|af)|vi bekrefter|vi bekræfter|vi har mottatt|vi har modtaget",
+    2.5
+   ],
+   [
+    "vi har tagit emot|kvitto på|din ansökan (är|har blivit) (registrerad|inkommen)|ansökan har (inkommit|kommit)",
+    3.5
+   ],
+   [
+    "we hebben (je|uw) (sollicitatie|cv|reactie|aanmelding)|je (reactie|aanmelding) (is|hebben we)|bedankt voor (je|uw) (reactie|sollicitatie)",
+    3.5
+   ],
+   [
+    "(candidatura|solicitud)( ha sido| fue) (registrada|recibida|enviada)",
+    3.5
+   ],
+   [
+    "(din|er|ni) ansökan[\\w ,-]{0,80}(har )?(tagits emot|kommit in|mottagits|är mottagen|är registrerad|har registrerats)|vi har (tagit emot|mottagit) din ansökan",
+    3.5
+   ]
+  ],
+  "rejected": [
+   [
+    "(regret|sorry|unfortunate\\w*)[^.]{0,30}(to )?(inform|let|tell|advise|notify) you",
+    3.5,
+    [
+     "another_day_offered"
+    ]
+   ],
+   [
+    "(not|n't) (to |be |going to )*(progress|proceed|mov|advanc|tak|continu|go ahead|go forward)\\w*[\\w ,]{0,30}(with )?(your|you|it|further|forward|ahead)",
+    4.5,
+    [
+     "another_day_offered"
+    ]
+   ],
+   [
+    "(decided|chosen|chose|opted|selected) to (go|move|progress|proceed|continue|pursue|work|hire|offer)[\\w ,]{0,30}(other|another|different|a candidate|someone|closer|stronger)",
+    4,
+    [
+     "another_day_offered"
+    ]
+   ],
+   [
+    "(have|has) filled the (vacancy|position|role)|filled (it|the (vacancy|position|role)) with",
+    3.5,
+    [
+     "another_day_offered"
+    ]
+   ],
+   [
+    "regret that we (cannot|can't|are unable)(?! (reply|respond|answer|give|provide|send|get back))|(cannot|can't|unable to|not able to) offer you",
+    3.5,
+    [
+     "another_day_offered"
+    ]
+   ],
+   [
+    "(kan|kunde) (vi )?(tyvärr |dessvärre )?inte (längre )?erbjuda dig (tjänsten|rollen|befattningen|(en |någon )?\\w*(anställning|tjänst)\\b)|inte (kan|kunna) erbjuda dig (tjänsten|jobbet|rollen|(en |någon )?\\w*(anställning|tjänst)\\b)|(ihnen|dir) (leider )?(die|diese|eine) (stelle|position|anstellung)\\b[\\w ]{0,30} nicht (anbieten|machen) (können|kann)|(ihnen|dir) (leider )?(kein\\w*) (\\w+ )?(stelle|position|anstellung)\\w* anbieten|ne (pouvons|pourrons) pas (vous )?(proposer|offrir) (le|ce|un) (poste|emploi)\\b|no (podemos|podremos) ofrecer(le|te) (el|este|un) (puesto|empleo|trabajo)\\b|kan (vi )?(dessverre )?ikke tilby deg (stillingen|jobben|en (fast )?stilling)\\b|kan (vi )?(desværre )?ikke tilbyde dig (stillingen|jobbet|en (fast )?stilling)\\b|(kunnen|kan) (wij |we )?(je|u|jou) (helaas )?geen (\\w+ )?(functie|baan|positie)\\w* aan ?(te )?bieden|(kunnen|kan) (wij |we )?(je|u|jou) (helaas )?(de|deze) (functie|baan|positie)\\b[\\w ]{0,30}niet aan ?(te )?bieden",
+    3.5,
+    [
+     "another_day_offered"
+    ]
+   ],
+   [
+    "(other|another|stronger|more suitable|better[- ]suited) candidates?",
+    2,
+    [
+     "another_day_offered"
+    ]
+   ],
+   [
+    "(position|role|vacancy) (has (now |already )?been|is now|was) (filled|closed)|has been filled",
+    3,
+    [
+     "another_day_offered"
+    ]
+   ],
+   [
+    "not been (selected|shortlisted)|not (been )?successful|unsuccessful",
+    3.5,
+    [
+     "another_day_offered"
+    ]
+   ],
+   [
+    "after (a )?(careful|thorough)(ly)? (consideration|review)|after careful consideration",
+    1.5,
+    [
+     "another_day_offered"
+    ]
+   ],
+   [
+    "(keep|retain)[^.]{0,30}(cv|resume|details|profile)[^.]{0,20}(on file|for future)|future (roles|openings|opportunities|vacancies)",
+    1.0,
+    [
+     "another_day_offered"
+    ]
+   ],
+   [
+    "not (quite )?the right fit|not a (good |right )?(fit|match)|(isn't|is not) a match",
+    2.5,
+    [
+     "another_day_offered"
+    ]
+   ],
+   [
+    "sorry,? but",
+    0.9,
+    [
+     "another_day_offered"
+    ]
+   ],
+   [
+    "a no from us|it'?s a no\\b|it is a no\\b",
+    3,
+    [
+     "another_day_offered"
+    ]
+   ],
+   [
+    "(unfortunately|regrettably)[^.]{0,80}(your application|candidacy|your candidature|your (profile|background|cv)|(other|another) candidate)",
+    2.0,
+    [
+     "another_day_offered"
+    ]
+   ],
+   [
+    "we wish you (every success|the best|all the best|luck)|best of luck|good luck with",
+    0.8,
+    [
+     "another_day_offered"
+    ]
+   ],
+   [
+    "für (einen )?(anderen|andere)n? (bewerber|kandidat)\\w*",
+    4,
+    [
+     "another_day_offered"
+    ]
+   ],
+   [
+    "gegen ihre bewerbung|ihre bewerbung nicht (berücksichtigen|weiter)|(bewerbung|bewerber|unterlagen)[^.]{0,30}nicht (weiter)?berücksichtig|^absage\\b",
+    4,
+    [
+     "another_day_offered"
+    ]
+   ],
+   [
+    "(müssen|mussten) (wir )?ihnen leider (mitteilen|absagen)|leider (müssen|können) wir[^.]{0,40}(absag|mitteilen)",
+    3.5,
+    [
+     "another_day_offered"
+    ]
+   ],
+   [
+    "(tyvärr|dessvärre)[^.]{0,120}(ansökan|kandidat|gå vidare|gått vidare|blev det inte)",
+    4,
+    [
+     "another_day_offered"
+    ]
+   ],
+   [
+    "gått vidare med|valt (att gå vidare med )?(en )?(annan|andra) kandidat\\w*|beslutat att inte gå vidare|inte gå vidare med din",
+    4,
+    [
+     "another_day_offered"
+    ]
+   ],
+   [
+    "malheureusement[^.]{0,80}(candidature|retenu|suite)|ne donnerons? pas suite|pas (été )?retenue|retenu un autre|au regret de vous (informer|annoncer)",
+    4,
+    [
+     "another_day_offered"
+    ]
+   ],
+   [
+    "autres? candidat(e)?s?",
+    2,
+    [
+     "another_day_offered"
+    ]
+   ],
+   [
+    "lamentablemente[^.]{0,80}(candidat|continuar|puesto)|continuar con otros candidatos|no continuaremos con tu|no has sido seleccionad[oa]|(sentimos|lamentamos) informarte|otro candidato",
+    4,
+    [
+     "another_day_offered"
+    ]
+   ],
+   [
+    "dessverre[^.]{0,80}(søknad|kandidat|gå videre|valgt)|gå videre med andre|ikke gå videre med|beklager å meddele|ikke (har )?blitt valgt",
+    4,
+    [
+     "another_day_offered"
+    ]
+   ],
+   [
+    "desværre[^.]{0,80}(ansøgning|kandidat|gå videre|valgt|udvalgt)|gå videre med andre|ikke at gå videre med|ikke er blevet udvalgt|^afslag\\b",
+    4,
+    [
+     "another_day_offered"
+    ]
+   ],
+   [
+    "helaas[^.]{0,80}(sollicitatie|kandidaat|gekozen|geselecteerd)|gekozen voor een andere kandidaat|niet verder (te gaan )?met je sollicitatie|besloten niet verder|niet bent geselecteerd|helaas meedelen",
+    4,
+    [
+     "another_day_offered"
+    ]
+   ],
+   [
+    "(will not|won't|not) be (offering|extending)( you)?|(will not|won't) offer you|not the right (role|job|position) for you|closing your application|keep? your application (closed)?",
+    4,
+    [
+     "another_day_offered"
+    ]
+   ],
+   [
+    "inte (att )?gå(r)? vidare med (dig|din)|kommer vi inte att gå vidare|inte kommer att gå vidare",
+    4,
+    [
+     "another_day_offered"
+    ]
+   ],
+   [
+    "(leider )?(können|koennen) wir ihnen[^.]{0,40}(kein angebot|keine zusage)|andere bewerber (besser|mehr)|kein angebot machen",
+    4,
+    [
+     "another_day_offered"
+    ]
+   ],
+   [
+    "ne poursuivrons pas|ne pas (poursuivre|donner suite)|le regret de vous informer",
+    4,
+    [
+     "another_day_offered"
+    ]
+   ],
+   [
+    "hemos optado por (otro|otra) (candidat[ao]|perfil|persona)|lamentamos comunicarte|no (ha(s)? )?(sido )?seleccionad|otro perfil",
+    4,
+    [
+     "another_day_offered"
+    ]
+   ],
+   [
+    "besloten (je|u) niet (uit )?te nodigen|niet (uit te nodigen|verder)|helaas geen",
+    4,
+    [
+     "another_day_offered"
+    ]
+   ],
+   [
+    "bestemt oss for å gå videre med en annen|gå videre med en annen søker|annen søker",
+    4,
+    [
+     "another_day_offered"
+    ]
+   ],
+   [
+    "(har|hade) (vi )?(dessvärre |tyvärr )?(beslutat|bestämt) (oss )?(för|att)[^.]{0,40}(annan|andra)|föll valet på (en )?annan|(inte|ej) (blivit|valts|gått) (vidare|ut)|inte (aktuell|kommit vidare)|(vi|jag) (kan )?(tyvärr|dessvärre) (inte|ej) (erbjuda dig (tjänsten|rollen|befattningen|en intervju|en tjänst|ett samtal)|gå vidare|komma vidare)",
+    4,
+    [
+     "another_day_offered"
+    ]
+   ],
+   [
+    "(haben|hat) (wir )?(uns )?(leider |nach )?[^.]{0,40}(anders|anderen|andere)[^.]{0,20}entschieden|nicht (in die )?engere wahl|nicht (zum zug|berücksichtigen)|absage (erteilen|müssen)|(können|müssen) (wir )?(ihre|ihnen)[^.]{0,30}(leider )?(nicht|keine)",
+    4,
+    [
+     "another_day_offered"
+    ]
+   ],
+   [
+    "(je|u|din|jou) (niet )?(verder|uit)[^.]{0,30}(nodigen|gaan|procedure)|geen (vervolg|uitnodiging)|niet (door)?(naar de|in de) (volgende|tweede) (ronde|fase)|(kiezen|gekozen|besloten) (we |wij )?(voor|om)[^.]{0,30}(andere|anders)",
+    4,
+    [
+     "another_day_offered"
+    ]
+   ],
+   [
+    "helaas(?![^.]{0,80}(verplaats|verzet|uitstel|verschuif|opnieuw in|nieuwe (tijd|datum|afspraak)))(([^.]{0,60}(andere|ander)(?! leverancier))|([^.]{0,60}(niet|geen)[^.]{0,60}(functie|vacature|sollicitatie|kandidaat|selectie|gesprek))|([^.]{0,60}(functie|vacature|sollicitatie|kandidaat|selectie)[^.]{0,60}(niet|geen)))|(we|wij) (hebben|zijn)[^.]{0,30}(iemand anders|een andere (kandidaat|sollicitant)|andere (kandidaten|sollicitanten))|niet (doorgaan|doorgaan met)|afwijzing|helaas (kunnen|moeten) (we|wij) (je|u|jou) (?![^.]{0,60}(verplaats|verzet|uitstel|verschuif|afspraak|gesprek))|teleur(stellen|gesteld)",
+    4,
+    [
+     "another_day_offered"
+    ]
+   ],
+   [
+    "\\bavslag\\b|avslå|andra sökande|annan sökande|inte (blivit|bli) utvald|inte (gå|går) (vi )?vidare|vi har (valt|gått) (att )?(gå )?vidare med (andra|en annan)",
+    4,
+    [
+     "another_day_offered"
+    ]
+   ],
+   [
+    "valgt (at gå videre med )?(andre|en anden (kandidat|ansøger|person))|andre (kandidater|ansøgere)|ikke (gå videre|komme i betragtning|blevet valgt)|afslå|desværre ikke",
+    4,
+    [
+     "another_day_offered"
+    ]
+   ],
+   [
+    "decidido no (continuar|seguir)|no (vamos a |podemos |podremos )?(continuar|seguir|avanzar)( adelante)? con (tu|su|el)|(no|ya no) (seguiremos|continuaremos)|hemos decidido (no|dar por|cerrar)|dar por (cerrado|finalizado) (tu|el|su)",
+    4,
+    [
+     "another_day_offered"
+    ]
+   ],
+   [
+    "nous ne (donnerons|poursuivrons|retiendrons|pouvons)[^.]{0,30}(pas|plus)|ne (sera|serez) pas retenu|(avons|a) décidé de ne pas|pas (donner|poursuivre|retenir)",
+    4,
+    [
+     "another_day_offered"
+    ]
+   ],
+   [
+    "(tyvärr|dessvärre)[^.]{0,60}(inte|ej)[^.]{0,20}vidare|(går|gå) (vi |jag )?(inte|ej) vidare",
+    4,
+    [
+     "another_day_offered"
+    ]
+   ],
+   [
+    "(decided|chosen|opted|elected|come to the decision) not to (offer|hire|appoint|extend)[\\w ,]{0,30}(you|the (position|role|job))",
+    4.5,
+    [
+     "another_day_offered"
+    ]
+   ],
+   [
+    "(continuar|seguir)( adelante)?( el proceso)? con otros (candidatos|perfiles)|no (has|ha) sido seleccionad[oa]|no (podemos|vamos a) (continuar|seguir) con (tu|su) candidatura",
+    4.5,
+    [
+     "another_day_offered"
+    ]
+   ]
+  ],
+  "interview": [
+   [
+    "invite you (to|for) (an? |a first |a short |the )*(\\w+ )?(interview|call|meeting|conversation|chat|video|assessment)",
+    4
+   ],
+   [
+    "(would (like|love) to|like to|want to|wish to|can we|could we|shall we|let's) (invite you|meet (you|with you)|schedule|set up|arrange|book|speak (with|to) you|talk (with|to) you|have a (call|chat))",
+    3
+   ],
+   [
+    "(schedule|book|arrange|set up) (an? )?([\\w-]+ )?(interview|call|chat|meeting|video call)",
+    2.5
+   ],
+   [
+    "calendly\\.com/|cal\\.com/|goodtime\\.io|doodle\\.com/",
+    2.5
+   ],
+   [
+    "(available|free|time) (for|to) (an? )?(\\d+[- ]minutes? )?(short |quick )?(interview|call|chat|talk|meeting|conversation)",
+    2.5
+   ],
+   [
+    "your interview (with|on|at|tomorrow|is|has been)|(reminder|confirmation)[^.]{0,30}interview",
+    3.5
+   ],
+   [
+    "interview (invitation|invite|request)|invitation to (an )?interview",
+    3
+   ],
+   [
+    "(please )?(pick|choose|select) a (time|slot)|book (a|an) (time|slot)",
+    2
+   ],
+   [
+    "zum (vorstellungs|bewerbungs)gespräch|vorstellungsgespräch einladen|kennenzulernen|kennenlernen|telefon(gespräch|interview)|(einladen|einladung)[^.]{0,30}(gespräch|interview)",
+    3.5
+   ],
+   [
+    "(vill|skulle) (gärna )?(vilja )?(träffa|bjuda in|boka)|(vill|skulle) gärna (träffa|bjuda in|boka)|bjuder? in dig|kom(ma)? på intervju|intervju på|boka (en )?(tid|intervju)|första samtal",
+    3.5
+   ],
+   [
+    "inviter à un entretien|invitation à un entretien|planifier un appel|programmer un appel|échanger sur le poste|seriez-vous disponible|souhaiterions vous inviter",
+    3.5
+   ],
+   [
+    "invitarte a (una )?entrevista|invitación a entrevista|programar una llamada|agendar una llamada|conocerte mejor",
+    3.5
+   ],
+   [
+    "invitere deg til (et )?(intervju|samtale)|invitasjon til intervju|intervju torsdag|kalle deg inn",
+    3.5
+   ],
+   [
+    "invitere dig til (en )?(jobsamtale|samtale|interview)|invitation til samtale",
+    3.5
+   ],
+   [
+    "nodigen je (graag )?uit voor (een )?(\\w+ )?(gesprek|interview)|uitnodiging (voor )?(een )?gesprek|kennismakingsgesprek",
+    3.5
+   ],
+   [
+    "(invited|invite) (you )?to our (assessment|interview|selection)|assessment cent(re|er)",
+    3.5,
+    [
+     "practice_after",
+     "practice_before"
+    ]
+   ],
+   [
+    "(free|available|time) for a [\\w -]{0,20}(conversation|call|chat) with the",
+    3
+   ],
+   [
+    "telefon(isk)? ?interview|entretien (téléphonique|vidéo)|(disponible|disponibles) pour un entretien",
+    3.5
+   ],
+   [
+    "invitation: |has invited you to|calendar (invite|invitation|event)|join (the |our )?(meeting|call|video)|zoom\\.us/j/|teams\\.microsoft\\.com/l/meetup|meet\\.google\\.com/|\\.ics\\b|add to (your )?calendar|meeting request|accepted: ",
+    3
+   ],
+   [
+    "inviterer dig|inviterede dig|vil (gerne )?(se|møde) dig|(tid|plads) til en (samtale|snak)|kom(me)? til (en )?(jobsamtale|samtale)|samtale (med os|om stillingen|hos os)|første samtale",
+    3.5
+   ],
+   [
+    "nodigen je uit|nodig je uit|plannen (een )?(gesprek|afspraak|belafspraak)|kennismaking|wanneer schikt|heb je tijd voor een|uitnodiging voor",
+    3.5
+   ],
+   [
+    "(kallar|kalla|bjuda in) dig till|(vi|jag) (vill|skulle vilja) (gärna )?(prata|ses|ringa)|(boka|bokat) (ett )?(möte|samtal)|möte med|inbjudan till",
+    3.5
+   ],
+   [
+    "(graag|wil(len)?) (we |wij )?(met je|je) (spreken|ontmoeten|zien|leren kennen)|telefonisch gesprek|beschikbaar (voor|om)|inplannen|langskomen|videogesprek|gesprek (plannen|inplannen)",
+    3.5
+   ],
+   [
+    "(møde|mødes) (med )?(dig|os)|ringe (til )?dig|er du ledig|har du tid|jobsamtale|invitere dig|samtale (om|med)",
+    3.5
+   ],
+   [
+    "telefonat|telefonisch\\w*|persönliche[sn]? kennenlernen|gespräch (vereinbaren|führen)|termin(vorschlag| für| zum)|rückruf|haben sie zeit|passt es ihnen|einladen",
+    3.5
+   ],
+   [
+    "convier à un entretien|vous convier|nous aimerions (vous )?(rencontrer|voir)|échanger avec vous",
+    3.5
+   ],
+   [
+    "lad(en|et) (wir )?sie[\\w ,.]{0,80}(vorstellungs|gespräch|interview|kennenlern|termin)|(vorstellungsgespräch|gespräch|interview)[\\w ,.]{0,80}\\bein(zu)?lad",
+    4.0
+   ],
+   [
+    "\\b(offer|extend|give) (to )?you (an?|the|our) ((first|second|final|next|short|video|phone|telephone|in-person|face-to-face|online)[ -])*(round of )?(interview|assessment)\\b(?!( cent(re|er))? ?(checklist|guide|tips|questions|preparation|practice|prep|course|training|template|webinar|workshop|booklet|pack|coaching|skills))|erbjuda dig (en )?\\w*intervju|\\b(ihnen|dir)\\b[\\w ]{0,30}gespräch[\\w ]{0,40}(anbieten|anzubieten)|vous proposer un entretien|ofrecer(le|te) una entrevista|tilby deg (et )?intervju|tilbyde dig (en )?(jobsamtale|samtale|interview)|\\b(je|u) (een )?([\\w-]+ )?(gesprek|interview)[\\w ]{0,40}aan ?(te )?bieden",
+    4.0,
+    [
+     "negation_in_mail"
+    ]
+   ],
+   [
+    "\\b((interview\\w*|intervju\\w*|samtale\\w*|entretien\\w*|gespräch\\w*|vorstellungsgespr\\w+|bewerbungsgespr\\w+|entrevista\\w*|gesprek\\w*)\\b[^.!?\\n]{0,40}?\\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow|måndag|tisdag|onsdag|torsdag|fredag|lördag|söndag|imorgon|i morgon|mandag|tirsdag|lørdag|søndag|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|demain|lunes|martes|miércoles|jueves|viernes|sábado|domingo|mañana|maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)|(monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow|måndag|tisdag|onsdag|torsdag|fredag|lördag|söndag|imorgon|i morgon|mandag|tirsdag|lørdag|søndag|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|demain|lunes|martes|miércoles|jueves|viernes|sábado|domingo|mañana|maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)\\b[^.!?\\n]{0,40}?\\b(interview\\w*|intervju\\w*|samtale\\w*|entretien\\w*|gespräch\\w*|vorstellungsgespr\\w+|bewerbungsgespr\\w+|entrevista\\w*|gesprek\\w*))\\b[^.!?\\n]{0,30}?\\b(but|men|mais|aber|pero|maar)\\b\\s+(\\w+\\s+){0,2}?\\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow|måndag|tisdag|onsdag|torsdag|fredag|lördag|söndag|imorgon|i morgon|mandag|tirsdag|lørdag|søndag|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|demain|lunes|martes|miércoles|jueves|viernes|sábado|domingo|mañana|maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)\\b(?:(?!\\b(decid\\w*|chose|chosen|selected|filled|closed|beschlossen|entschieden|vergeben|besetzt|décidé|pourvu|decidimos|decidido|cerrado|beslut\\w*|tillsatt|besloten|ingevuld|besluttet|besat|valgt|valt|not|no|longer|nicht|kein\\w*|mehr|ne|pas|plus|non|ya|niet|geen|meer|ikke|inte|ej|längre|lenger|længere|leider|helaas|desværre|dessverre|tyvärr|lamentablemente|malheureusement|unfortunately|sadly|regret\\w*|another|andere\\w*|autre|otro|otra|annan|andra|anden|andre)\\b)(?:[^.!?;\\n]|\\.(?=\\s?\\d))){0,30}?\\b(works|suits|is fine|is available|would work|passer|passar|fungerar|fungerer|funkar|går bra|passt|wäre möglich|convient|conviendrait|nos va bien|nos viene bien|komt goed uit|schikt|kan wel)\\b(?!(?:[^.!?;\\n]|\\.(?=\\s?\\d))*\\b(decid\\w*|chose|chosen|selected|filled|closed|beschlossen|entschieden|vergeben|besetzt|décidé|pourvu|decidimos|decidido|cerrado|beslut\\w*|tillsatt|besloten|ingevuld|besluttet|besat|valgt|valt|not|no|longer|nicht|kein\\w*|mehr|ne|pas|plus|non|ya|niet|geen|meer|ikke|inte|ej|längre|lenger|længere|leider|helaas|desværre|dessverre|tyvärr|lamentablemente|malheureusement|unfortunately|sadly|regret\\w*|another|andere\\w*|autre|otro|otra|annan|andra|anden|andre)\\b)",
+    2,
+    [
+     "adds_only"
+    ]
+   ]
+  ],
+  "none": [
+   [
+    "job alert|jobs? you may (be interested|like)|jobs you may|recommended jobs|new jobs? (for|matching)|new roles|jobs near you|(is|are) hiring",
+    4
+   ],
+   [
+    "webinar|newsletter|careers? fair|privacy policy|interview of the week|nyhetsbrev|nyhedsbrev|nieuwsbrief|boletín",
+    4
+   ],
+   [
+    "payment[^.]{0,40}(failed|declined)|(card|payment) (was )?declined",
+    4
+   ],
+   [
+    "parking|licen[cs]e|council|planning application|visa application",
+    4
+   ],
+   [
+    "(credit|debit|platinum|gold) card|mortgage|\\bloan\\b|insurance|your order|has shipped|flight|survey|your parcel|your package",
+    2.5
+   ],
+   [
+    "lediga jobb för dig|nya jobb som matchar|betalning[^.]{0,20}(misslyckades|inte igenom)|leveransen (är )?försenad",
+    4
+   ],
+   [
+    "neue (jobs|stellen|stellenangebote)|stellenangebote|stellt ein|offene stellen|zahlung[^.]{0,30}(fehlgeschlagen|nicht verarbeitet)|konnte ihre zahlung",
+    4
+   ],
+   [
+    "offres? d'emploi|nouvelles offres|paiement (refusé|a échoué)|votre paiement",
+    4
+   ],
+   [
+    "ofertas de empleo|pago rechazado|no se pudo procesar",
+    4
+   ],
+   [
+    "nye stillinger|betalingen feilet|kunne vi ikke trekke",
+    4
+   ],
+   [
+    "nye jobs|betalingen mislykkedes|betaling[^.]{0,20}ikke gennemføres",
+    4
+   ],
+   [
+    "nieuwe vacatures|betaling mislukt|betaling niet gelukt",
+    4
+   ],
+   [
+    "membership|subscription|discount|gym|booking|reservation|bank holiday|loyalty|student card|tax return|avbokad|avbokats|packet|pakket|paquete|colis|lieferung|zustell",
+    3
+   ],
+   [
+    "profile views|people viewed",
+    4
+   ],
+   [
+    "mortgage|\\bloans?\\b|bolån|studielån|studielaan|hypotheek|hypothek|prêt|préstamo|lån\\b|lån |kredit|credit|insurance|försäkring|forsikring|verzekering|versicherung|assurance|seguro|bank\\b|\\bbank|scholarship|stipend|admission|university|college|universit|høgskole|högskola|hochschule|student|studie|tuition|visa\\b|passport|rental|\\blease\\b|tenancy|hyresgäst|mietvertrag|loyer|alquiler|huur",
+    4
+   ],
+   [
+    "hyra\\b|hyresrätt|bostad|lägenhet|\\bwohn\\w*|wohngeld|logement|vivienda|\\bbolig\\w*|\\bwoning\\w*|\\bhuurwoning|\\brent(al)?\\b|\\bflat\\b|apartment",
+    4
+   ],
+   [
+    "\\bgrants?\\b|(?-i:\\bSU\\b)|stipendium|\\bbeca\\b|\\bbeurs\\b|library|bibliotek\\w*|tarjeta|\\bcard\\b|\\bantrag\\b|\\baanvraag\\b|demande de|solicitud de (tarjeta|crédito|beca|ayuda)|\\bpermit\\b|licen[cs]e|refund|\\bbenefit\\b|\\bpension\\b|\\bpassport\\b",
+    4
+   ],
+   [
+    "out of (the )?office|automatic reply|auto-?reply|abwesenheit|frånvaro|fraværsbesked|afwezig|vacation reply|semesterstängt",
+    4
+   ],
+   [
+    "\\btable\\b|restaurant|reservation|\\blunch\\b|\\bdinner\\b|\\bcoffee\\b|\\bparty\\b|birthday|stand-?up|catch-?up|all-hands|\\bsync\\b|1:1|\\bwebinar\\b",
+    3
+   ],
+   [
+    "zimmer|wohnung\\w*|mieter|vermieter|besichtigung|kita[a-z]*\\b|kindergarten|barnehage\\w*|børnehave|daycare|nursery|\\bschool\\b|\\bschule\\b|\\bskole\\b|\\bskola\\b|förskola|\\bplass\\b|\\bplads\\b|\\bplaats\\b",
+    4
+   ],
+   [
+    "mitglied\\w*|membership|\\bclub\\b|\\bverein\\b|forening\\w*|förening\\w*|\\bklub\\w*|tennis|\\bsports?\\b|\\bflat\\b|lejlighed|lejemål|\\bhousing\\b|\\bhome\\b|\\bhus\\b",
+    4
+   ],
+   [
+    "keep track of your application|track the progress of your application|your (application )?status is|continue your application|finish (applying|your application)|complete your application|application was viewed|viewed by|ha visto tu candidatura|volg (de voortgang van )?je sollicitatie|följ din ansökan|verfolgen sie (den status )?ihrer bewerbung",
+    6.0
+   ]
+  ]
+ },
+ "clause_guards_about": "Step M (30 Nov 2026): a signal row may name guards (third element); its hit counts only when no guard matches in the part of the text it names. 'mail': the whole text read. The 'offer you an interview' row may only add a reading, so a negation anywhere in the mail ('we cannot offer you an interview', 'kein Gespraech') turns it off. Other parts (_clause_search in jf/mail_track.py): 'before'/'after' the hit in its clause, 'near_before'/'near_after' up to a comma or and/but, 'match', 'object' (a named group 'obj'). MAIL4 (30 Nov 2026): 'another_day_offered' (on every rejection row) turns a refusal off when its clause names a day, then but / men / mais / aber / pero / maar and another day with a time or 'works / passer / passt / convient' ('not on Monday, but Tuesday at 10:00'); a row reads that shape as an invitation. 'practice_after' / 'practice_before' turn the assessment centre row off for a practice session, a course, tips or a mock. 'adds_only' (on the 'not Monday, but Tuesday works' row) never matches: it only marks a row that may add a reading but is left out when read_mail checks a mail whose refusal row was switched off for another day (MAIL4, 30 Nov 2026).",
+ "clause_guards": {
+  "negation_in_mail": {
+   "where": [
+    "mail"
+   ],
+   "pattern": "\\b(not|never|unable|cannot|\\w+n['’]t|unfortunately|regret\\w*|sadly|declin\\w*|inte|aldrig|tyvärr|dessvärre|nicht|kein\\w*|leider|malheureusement|regrettons|pas|nunca|lamentablemente|lamentamos|ikke|ikkje|dessverre|aldri|desværre|niet|geen|helaas|nooit)\\b|(?-i:\\b(no|No|ne|Ne|ej|Ej|nie|Nie)\\b)|\\bn['’]"
+  },
+  "another_day_offered": {
+   "where": [
+    "before",
+    "match",
+    "after"
+   ],
+   "pattern": "\\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow|måndag|tisdag|onsdag|torsdag|fredag|lördag|söndag|imorgon|i morgon|mandag|tirsdag|lørdag|søndag|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|demain|lunes|martes|miércoles|jueves|viernes|sábado|domingo|mañana|maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)\\b[^.!?\\n]{0,30}?\\b(but|men|mais|aber|pero|maar)\\b\\s+(\\w+\\s+){0,2}?\\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow|måndag|tisdag|onsdag|torsdag|fredag|lördag|söndag|imorgon|i morgon|mandag|tirsdag|lørdag|søndag|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|demain|lunes|martes|miércoles|jueves|viernes|sábado|domingo|mañana|maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)\\b(?:(?!\\b(decid\\w*|chose|chosen|selected|filled|closed|beschlossen|entschieden|vergeben|besetzt|décidé|pourvu|decidimos|decidido|cerrado|beslut\\w*|tillsatt|besloten|ingevuld|besluttet|besat|valgt|valt|not|no|longer|nicht|kein\\w*|mehr|ne|pas|plus|non|ya|niet|geen|meer|ikke|inte|ej|längre|lenger|længere|leider|helaas|desværre|dessverre|tyvärr|lamentablemente|malheureusement|unfortunately|sadly|regret\\w*|another|andere\\w*|autre|otro|otra|annan|andra|anden|andre)\\b)(?:[^.!?;\\n]|\\.(?=\\s?\\d))){0,30}?\\b(works|suits|is fine|is available|would work|passer|passar|fungerar|fungerer|funkar|går bra|passt|wäre möglich|convient|conviendrait|nos va bien|nos viene bien|komt goed uit|schikt|kan wel)\\b(?!(?:[^.!?;\\n]|\\.(?=\\s?\\d))*\\b(decid\\w*|chose|chosen|selected|filled|closed|beschlossen|entschieden|vergeben|besetzt|décidé|pourvu|decidimos|decidido|cerrado|beslut\\w*|tillsatt|besloten|ingevuld|besluttet|besat|valgt|valt|not|no|longer|nicht|kein\\w*|mehr|ne|pas|plus|non|ya|niet|geen|meer|ikke|inte|ej|längre|lenger|længere|leider|helaas|desværre|dessverre|tyvärr|lamentablemente|malheureusement|unfortunately|sadly|regret\\w*|another|andere\\w*|autre|otro|otra|annan|andra|anden|andre)\\b)"
+  },
+  "practice_after": {
+   "where": [
+    "near_after"
+   ],
+   "pattern": "^\\s*(practice|practise|course|training|workshop|webinar|tips|guide|skills|coaching|checklist|questions|exercises?|simulation|masterclass|e-?learning|prep\\b)\\b"
+  },
+  "practice_before": {
+   "where": [
+    "near_before"
+   ],
+   "pattern": "\\b(practice|practise|mock|sample|example|how to (pass|prepare for|succeed at|ace))( an| a| the| your| our)?\\s*$"
+  },
+  "adds_only": {
+   "where": [
+    "match"
+   ],
+   "pattern": "(?!)"
+  }
+ },
+ "job_senders": "hiring|recruit|talent|careers?|\\bjobs?\\b|\\bhr\\b|people team|rekryter|karriär|personal|bewerbung|candidat|reclut|rekrutt|vacature|greenhouse|lever\\.co|ashbyhq|myworkday|workday|smartrecruiters|teamtailor|icims|jobvite|successfactors|workable|recruitee|bamboohr|personio|linkedin\\.com|indeed|jobylon|varbi|reachmee|cvmaker|jobtip|ofa|recrut|\\brh\\b|rrhh|selecci[oó]n|rekruttering|rekrytering|werving|selectie|sollicitatie",
+ "regret_markers": "\\b(unfortunately|regret|regrettably|sorry|leider|bedauern|tyvärr|dessvärre|desværre|dessverre|malheureusement|regrettons|au regret|lamentablemente|lamentamos|sentimos|helaas|jammer)\\b(?![^.]{0,60}(respond|reply|feedback|answer|individual|antworten|rückmeldung|svara|svare|besvare|beantwoorden|répondre|responder|contestar))",
+ "noreply_sender": "(?:^|[\\s<\"])(?:no[-_.]?reply|do[-_.]?not[-_.]?reply|donotreply|mailer|notifications?|careers?|hiring|recruit\\w*|talent\\w*|jobs?|apply|applications?|rekryter\\w*)[-_.\\w]*@",
+ "application_role": "\\b(appl(?:y|ied|ying|ication)|candidatur\\w*|bewerb\\w*|ansökan|ansökt|søknad|ansøgning|sollicit\\w*|postul\\w*)\\b.{0,160}\\b(position|role|vacancy|post|job|stelle|poste|puesto|tjänst\\w*|stilling\\w*|functie|vacature)\\b|\\b(position|role|vacancy|job|stelle|poste|puesto|tjänst\\w*|stilling\\w*|functie|vacature)\\b.{0,160}\\b(appl(?:y|ied|ying|ication)|candidatur\\w*|bewerb\\w*|ansökan|søknad|ansøgning|sollicit\\w*|postul\\w*)\\b",
+ "conditional_rejection": "(?is)(?:\\b(?:if|unless|in case|should|om|wenn|falls|si|als|hvis|dersom)\\b|\\b(?:within|after|inom|innerhalb|dans|en|binnen|innen)\\s+(?:\\w+\\s+){0,2}(?:days?|weeks?|dagar|veckor|tagen|wochen|jours|semaines|dagen|weken|dager|uker)\\b)[^.!?\\n]{0,160}?(?:not\\s+(?:to\\s+)?(?:been\\s+)?(?:selected|successful|shortlisted|chosen|progress|proceed|moving|advanc|continu)|unsuccessful|not\\s+heard|haven\\'?t\\s+heard|(?:no|not)\\s+(?:reply|response|hear)|inte\\s+(?:har\\s+)?(?:hört|gått vidare|blivit)|nicht\\s+(?:berücksichtigt|ausgewählt|gemeldet)|pas\\s+(?:été\\s+)?retenu|no\\s+(?:has\\s+sido|hemos)|ikke\\s+(?:hørt|valgt))[^.!?\\n]*[.!?]?",
+ "ack_structure": "(?i)(thank(?:s| you) for (?:your application|applying)|tack för (?:din ansökan|att du sökte)|vielen dank für ihre bewerbung|merci pour votre candidature|gracias por (?:tu candidatura|postularte)|takk for søknaden)(?s:.{0,800})(what happens next|next steps|what to expect|our process|the process|vad händer|nästa steg|wie geht es weiter|prochaines étapes|siguientes pasos|hva skjer)",
+ "decision_verbs": "(?i)\\b(we have decided|we(?:\\'ve| have) chosen|we regret|regret to inform|unfortunately|have decided not|will not be (?:moving|proceeding|progressing)|not (?:be )?(?:moving|proceeding|progress)\\w* (?:forward )?with|decided to (?:move|proceed|go) (?:forward )?with (?:other|another)|we are unable to (?:offer|progress)|tyvärr|har beslutat|vi har valt|leider|haben uns (?:für|entschieden)|wir bedauern|malheureusement|nous regrettons|hemos decidido|lamentamos|dessverre|vi har besluttet)",
+ "invite_subject": "(?i)(interview.{0,40}(confirm|invit|schedul|booked|details)|(confirm|invit|schedul)\\w*.{0,40}interview|^\\s*(updated )?invitation:|^\\s*(accepted|updated invitation):|intervju.{0,30}(bekräft|inbjud|kallelse)|vorstellungsgespräch.{0,30}(bestätig|einladung)|entretien.{0,30}(confirm|invitation)|entrevista.{0,30}(confirm|invitaci)|samtale.{0,30}(bekreft|invit))",
+ "meeting_link": "(?i)https?://[^\\s>]*(teams\\.microsoft|teams\\.live|zoom\\.us|meet\\.google|webex|whereby|gotomeeting|skype|calendly|hirevue|goodtime|chime\\.aws|bluejeans)",
+ "clock_time": "(?i)\\b(?:[01]?\\d|2[0-3])[:.][0-5]\\d\\b\\s*(?:am|pm|cet|cest|gmt|utc|bst|est|pst)?",
+ "social_words": "(?i)\\b(lunch|dinner|fika|drinks|party|birthday|webinar|standup|stand-up|team meeting|all-hands|sprint|1:1|one-on-one|lunsj|middag|frukost|breakfast|afterwork)\\b",
+ "interview_word": "\\b(interview\\w*|intervju\\w*|vorstellungsgespr\\w+|bewerbungsgespr\\w+|entretien\\w*|entrevista\\w*|samtale\\w*|gesprek\\w*)\\b",
+ "reply_subject": "^\\s*((re|sv|aw|vs|antw|ref|odp|tr|rv|fw|fwd|vb|wg)\\s*:\\s*)+",
+ "shared_domains": [
+  "greenhouse.io",
+  "lever.co",
+  "ashbyhq.com",
+  "myworkday.com",
+  "workday.com",
+  "smartrecruiters.com",
+  "teamtailor.com",
+  "icims.com",
+  "jobvite.com",
+  "successfactors.com",
+  "successfactors.eu",
+  "workable.com",
+  "recruitee.com",
+  "bamboohr.com",
+  "personio.de",
+  "personio.com",
+  "linkedin.com",
+  "indeed.com",
+  "mail.indeed.com",
+  "gmail.com",
+  "googlemail.com",
+  "outlook.com",
+  "hotmail.com",
+  "live.com",
+  "yahoo.com",
+  "icloud.com",
+  "me.com",
+  "proton.me",
+  "protonmail.com",
+  "gmx.de",
+  "gmx.net",
+  "web.de",
+  "t-online.de",
+  "orange.fr",
+  "wanadoo.fr",
+  "free.fr",
+  "telia.com",
+  "hotmail.se",
+  "live.se",
+  "online.no",
+  "tdc.dk",
+  "ziggo.nl",
+  "kpnmail.nl",
+  "greenhouse-mail.io",
+  "teamtailor-mail.com",
+  "jobylon.com",
+  "varbi.com",
+  "reachmee.com",
+  "jobs.personio.de",
+  "jobs.personio.com"
+ ],
+ "hiring_domains_about": "Step M (LANGUAGE-DESIGN-FABLE 4.5): the mail domains of hiring systems (applicant tracking systems). Mail from one (or a subdomain) is fetched and is about a job, in every language. Never a private-mail, social or job-board domain: the job boards' own alert senders are handled by the search words. Only pure applicant tracking systems: HR suites (Workday, SuccessFactors, BambooHR, Personio) also carry the person's own employer's HR mail, so they stay sender words ('job_senders'), as on the base, and are not fetched by domain.",
+ "hiring_domains": [
+  "greenhouse.io",
+  "greenhouse-mail.io",
+  "lever.co",
+  "ashbyhq.com",
+  "smartrecruiters.com",
+  "teamtailor.com",
+  "teamtailor-mail.com",
+  "icims.com",
+  "jobvite.com",
+  "workable.com",
+  "recruitee.com",
+  "jobylon.com",
+  "varbi.com",
+  "reachmee.com",
+  "taleo.net",
+  "avature.net",
+  "applytojob.com",
+  "breezy.hr",
+  "pinpointhq.com",
+  "homerun.co",
+  "comeet.co",
+  "jobscore.com",
+  "hire.trakstar.com"
+ ],
+ "employer_subdomain_domains": [
+  "teamtailor-mail.com",
+  "teamtailor.com",
+  "recruitee.com",
+  "workable.com",
+  "bamboohr.com",
+  "jobs.personio.de",
+  "jobs.personio.com",
+  "jobylon.com",
+  "varbi.com",
+  "reachmee.com"
+ ],
+ "employer_localpart_domains": [
+  "myworkday.com"
+ ],
+ "title_markers": [
+  "tjänsten som",
+  "tjänsten",
+  "befattningen",
+  "ansökan som",
+  "stillingen som",
+  "stillingen",
+  "stilling som",
+  "stelle als",
+  "stelle",
+  "bewerbung als",
+  "bewerbung um die stelle",
+  "poste de",
+  "poste d'",
+  "puesto de",
+  "puesto",
+  "plaza de",
+  "candidatura al puesto de",
+  "functie van",
+  "functie",
+  "vacature voor",
+  "vacature",
+  "position of",
+  "role of"
+ ],
+ "employer_via_body_domains": [
+  "deel.com",
+  "remote.com",
+  "oysterhr.com",
+  "papayaglobal.com"
+ ],
+ "bulk_headers_about": "Step M (LANGUAGE-DESIGN-FABLE 4.5 item 4): a mailing list or bulk sender says so in its headers, the same in every language. [header, value pattern ('' = present at all)]. A mail with one whose reading is only 'unsure' is set aside after the whole read is linked (jf/mail_track.update), unless it is from a hiring system, a reply in a stored job thread, names a saved job or an employer you applied to anywhere in the mail, the sequence links it to an acknowledgement (thread, employer, title or sender domain), or you acted on it; a sure reading is always kept (Workday, SuccessFactors and mailing platforms add these headers to real acknowledgements and rejections). List-Unsubscribe is NOT here: real acknowledgements carry it (owner's mailbox, 30 Nov 2026: List-Id on all 65 Google Alerts and on 0 of 33 stored sure job mails; List-Unsubscribe on 9 of them).",
+ "bulk_headers": [
+  [
+   "List-Id",
+   ""
+  ],
+  [
+   "Precedence",
+   "^\\s*(bulk|list|junk)\\s*$"
+  ]
+ ],
+ "cancelled": "^\\s*(cancell?ed|canceled event|abgesagt|annulé|cancelad[oa]|inställt|aflyst|avlyst|geannuleerd)\\s*:|\\b(\\w*(interview|intervju|samtal|gespräch|gesprek)\\w*|termin\\w*|appointment|entretien\\w*|entrevista\\w*)\\b(?:[^.!?\\n]|\\.(?=\\s?\\d)){0,60}?\\b((has|have) been|is|was|(ist|wurde)( leider)?|est|a été|(ha sido|fue)|(är|har)( tyvärr| dessvärre)?|er( desværre| dessverre)?|(is|werd)( helaas)?)\\s+(now\\s+)?(cancell?ed|ställts in|inställd|inställt|abgesagt|annulée?s?|cancelad[oa]s?|aflyst|avlyst|geannuleerd)\\b|\\bwe\\s+(have\\s+|had\\s+to\\s+)?cancell?(ed)?\\s+(the|your|our|this)\\s+(\\w*(interview|intervju|samtal|gespräch|gesprek)\\w*|termin\\w*|appointment|entretien\\w*|entrevista\\w*)\\b|\\bnot\\s+(be\\s+)?(going|go)\\s+ahead\\s+with\\s+(the\\s+|your\\s+|our\\s+|any\\s+)?(interview\\w*|meeting)|\\b(interview\\w*|meeting)\\b[^.!?\\n]{0,40}\\bno longer (take|taking) place",
+ "cancelled_unless_before": "\\b(if|when|whenever|should|unless|in case|om|ifall|falls|sollte|wenn|si|hvis|als|indien|cuando)\\b",
+ "cancelled_about": "MAIL4 (30 Nov 2026): a stated cancellation of an interview or meeting, in every pack language; read_mail reads it in the subject and the own text, never in a clause that starts with a condition (cancelled_unless_before). It stops the calendar-meeting and reply readings and makes an interview or rejection reading 'unsure' (a new time may follow; a role on hold decides nothing on you).",
+ "rescheduled": "\\b(reschedul\\w*|re-schedul\\w*|new (date|time)|move (it|the interview) to|postpon\\w*|verschoben|verlegen|neuer termin|flytta\\w*|omboka\\w*|ny tid|nytt datum|ny dato|reporté\\w*|reporter|nouvelle date|reprogramad\\w*|reprogramar|aplazad\\w*|nueva fecha|verzet\\w*|verplaats\\w*|nieuwe datum|flytte\\w*|udsat|utsatt)\\b",
+ "rescheduled_about": "MAIL4: after a stated cancellation (pack 'cancelled'), these words with a clock time say the interview moved to a new time, so the mail stays a sure invitation; without them a cancelled mail is 'unsure' (a calendar cancellation repeats the old time)."
+}

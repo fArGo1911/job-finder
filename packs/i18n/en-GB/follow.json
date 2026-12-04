@@ -1,0 +1,19 @@
+{
+ "follow.source": "found on {name}, read by the local AI",
+ "follow.msg.proposal": "The local AI found {n} adverts on this page. Tick the ones that are right. After that, new adverts are picked up on their own.",
+ "follow.msg.proposal_one": "The local AI found 1 advert on this page. Tick it if it is right. After that, new adverts are picked up on their own.",
+ "follow.msg.new": "{n} new adverts from this page.",
+ "follow.msg.new_one": "1 new advert from this page.",
+ "follow.msg.no_new": "No new adverts on this page since the last read.",
+ "follow.msg.nothing": "The local AI found no adverts on this page; it stays on your checklist to open by hand.",
+ "follow.msg.ai_off": "The local AI is off, so this page stays on your checklist to open by hand.",
+ "follow.msg.robots": "This site asks programs not to read its pages, so this page stays on your checklist to open by hand.",
+ "follow.msg.signin": "This page needs a sign-in. Job Finder never signs in, so it stays on your checklist to open by hand.",
+ "follow.msg.failed": "Job Finder could not read this page just now. The next check tries again.",
+ "follow.msg.ai_error": "The local AI did not answer. The next check tries again.",
+ "follow.msg.not_read": "Not read yet.",
+ "follow.msg.bad_address": "That address cannot be followed. Paste an address that starts with https://.",
+ "follow.msg.bad_schedule": "That time cannot be used. Write it as hours and minutes, for example 02:00.",
+ "follow.msg.already": "You already follow that page.",
+ "follow.msg.gone": "That page is not on your list any more."
+}

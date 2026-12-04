@@ -1,0 +1,22 @@
+{
+  "_about": "Which job source works where, and what it needs. Data only: nothing here is read by the program yet (the wizard will read it in the 'GO D-PAGES' step). 'countries': ['*'] means any country. 'paid' sources are never run by the wizard. 'linkedin' sources are OFF until the user switches LinkedIn features on (the owner, 17 Nov 2026). Source keys equal jf/sources.py SOURCE_KEYS values.",
+  "sources": [
+    {"key": "jobtech", "label": "Swedish public employment service (JobTech)", "countries": ["se"], "paid": false, "needs_key": false, "linkedin": false, "probe": {"path": "https://jobsearch.api.jobtechdev.se/search", "params": {"limit": 1}}},
+    {"key": "joblinks", "label": "Swedish job boards via JobTech Links", "countries": ["se"], "paid": false, "needs_key": false, "linkedin": false},
+    {"key": "arbeitnow", "label": "Arbeitnow (aggregator)", "countries": ["de", "gb"], "paid": false, "needs_key": false, "linkedin": false, "probe": {"path": "https://www.arbeitnow.com/api/job-board-api", "params": {"page": 1}}},
+    {"key": "eures", "label": "EURES, the EU job portal (European Labour Authority)", "countries": ["at", "be", "bg", "hr", "cy", "cz", "dk", "ee", "fi", "fr", "de", "gr", "hu", "ie", "it", "lv", "lt", "lu", "mt", "nl", "pl", "pt", "ro", "sk", "si", "es", "se", "is", "li", "no", "ch"], "paid": false, "needs_key": false, "linkedin": false, "module": "jf/sources/boards/eures.py", "hosts": ["europa.eu"], "rate": "1 request per second per host (jf/polite.py); one search per role, at most two pages of 50", "terms_checked": "2026-11-29: EURES legal notice (ELA): re-use allowed if the European Labour Authority is acknowledged; nothing on automated access; robots.txt blocks only admin paths", "config_defaults": {}},
+    {"key": "adzuna", "label": "Adzuna", "countries": ["gb", "de"], "paid": false, "needs_key": true, "key_is_free": true, "linkedin": false},
+    {"key": "reed", "label": "Reed", "countries": ["gb"], "paid": false, "needs_key": true, "key_is_free": true, "linkedin": false},
+    {"key": "jooble", "label": "Jooble", "countries": ["*"], "paid": false, "needs_key": true, "key_is_free": true, "linkedin": false},
+    {"key": "workable_search", "label": "Workable job search", "countries": ["*"], "paid": false, "needs_key": false, "linkedin": false},
+    {"key": "smartrecruiters_search", "label": "SmartRecruiters job search", "countries": ["*"], "paid": false, "needs_key": false, "linkedin": false},
+    {"key": "official_feeds", "label": "Official job feeds of a country's authorities", "countries": ["*"], "paid": false, "needs_key": false, "linkedin": false, "module": "jf/sources/boards/official_feeds.py", "hosts": [], "rate": "1 request per second per host (jf/polite.py)", "terms_checked": "per feed, in packs/feeds; none verified", "config_defaults": {}},
+    {"key": "rss_feeds", "label": "Job-board RSS feeds", "countries": ["*"], "paid": false, "needs_key": false, "linkedin": false},
+    {"key": "recruiters", "label": "Recruiters and executive search firms", "countries": ["*"], "paid": false, "needs_key": false, "linkedin": false},
+    {"key": "career_sites", "label": "Employer career sites (watch list)", "countries": ["*"], "paid": false, "needs_key": false, "linkedin": false},
+    {"key": "linkedin", "label": "LinkedIn alerts and imports", "countries": ["*"], "paid": false, "needs_key": false, "linkedin": true},
+    {"key": "linkedin_search", "label": "LinkedIn search through Apify", "countries": ["*"], "paid": true, "needs_key": true, "linkedin": true}
+  ],
+  "no_source_message": "{country}: Job Finder searches employers' own job pages there. LinkedIn, Indeed and Glassdoor add more.",
+  "no_site_message": "{country}: Job Finder has no free job site there. LinkedIn, Indeed and Glassdoor cover it."
+}

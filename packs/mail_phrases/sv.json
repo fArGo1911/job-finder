@@ -1,0 +1,286 @@
+{
+ "lang": "sv",
+ "name": "Swedish",
+ "about": "Extra Swedish rows found by the MAIL-LANG-01 bench (the base pack already reads Swedish; these close the gaps the bench showed). Words are short phrases in the style of the published templates below, not copied text.",
+ "status": "check_only",
+ "sources": [
+  {
+   "url": "https://peoplemanagingpeople.com/sv/rekryteringsmejlsmallar/",
+   "note": "Swedish recruiting e-mail templates (received, regret)"
+  },
+  {
+   "url": "https://textcortex.com/sv/post/avslagsmejl",
+   "note": "Swedish rejection e-mail examples"
+  },
+  {
+   "url": "https://www.jibble.io/sv/resurser/mall-for-avslag-pa-jobbansokan",
+   "note": "Swedish rejection letter template"
+  }
+ ],
+ "signals": {
+  "applied": [
+   [
+    "din ansökan (till|som)[^.]{0,60}(tjänst|jobb|befattning|roll)[^.]{0,40}har skickats",
+    3.5
+   ],
+   [
+    "din ansökan (skickades in|har skickats in)[^.]{0,80}(rekryter|chef)",
+    3.5
+   ],
+   [
+    "(bekräftar|meddelar) (vi )?att din ansökan[^.]{0,80}(tjänst|jobb|befattning)[^.]{0,60}(kommit|inkommit|mottagits)",
+    3.5
+   ],
+   [
+    "(bekräftar|meddelar) (vi )?att din ansökan[^.]{0,40}(kommit|inkommit|mottagits)[^.]{0,80}(tjänst|jobb|befattning)",
+    3.5
+   ]
+  ],
+  "rejected": [
+   [
+    "(ledsna|tråkigt|synd) (att|för att) (meddela|informera|säga)[^.]{0,80}(inte|ej)[^.]{0,30}(vald|utvald|valts|(gå|går|gick) vidare)",
+    3.5
+   ],
+   [
+    "(inte|ej) (kunnat|kan) erbjuda dig (tjänsten|rollen|befattningen)",
+    3.5
+   ],
+   [
+    "(svårt|tufft) val[^.]{0,120}(kandidat|erfarenhet|sökande)|fastnat för en (annan )?kandidat",
+    3.5
+   ]
+  ],
+  "interview": [
+   [
+    "(flytta|boka om|skjuta upp) intervjun|ny tid för (din )?intervju",
+    3.5
+   ],
+   [
+    "nästa steg[^.]{0,80}(test|case|uppgift)",
+    3.5
+   ]
+  ],
+  "none": [
+   [
+    "(^|[ ,.])jag [^.]{0,40}(har|ska ha) [^.]{0,20}(anställningsintervju|jobbintervju|intervju)",
+    4.5
+   ],
+   [
+    "kostnadsfri provperiod|gratis provperiod|annonser på [0-9]+ jobbsajter",
+    4.5
+   ],
+   [
+    "(^|[^a-z])demo([^a-z]|$)|ett klick|reservlista|kursen|din anmälan till|sökbevakning|jobbtips",
+    4.5
+   ],
+   [
+    "jobbevakning|nya jobb",
+    6
+   ],
+   [
+    "syrran|håller tummarna|kul att du fick komma på intervju",
+    4.5
+   ],
+   [
+    "lägenhet|bostadsrätt|hyresvärd|leverantör|upphandling",
+    8
+   ]
+  ]
+ },
+ "extra": {},
+ "bench": {
+  "own": {
+   "n": 45,
+   "confident_wrong": 0,
+   "wrong": [],
+   "kinds": {
+    "applied": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "said": 6,
+     "real": 8,
+     "hits": [
+      "sv01",
+      "svb01",
+      "svb02",
+      "svb03",
+      "svb05",
+      "svb06"
+     ],
+     "missed": []
+    },
+    "rejected": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "said": 11,
+     "real": 12,
+     "hits": [
+      "sv02",
+      "sv03",
+      "sv07",
+      "hn11",
+      "of11",
+      "advsv10",
+      "svb07",
+      "svb08",
+      "svb09",
+      "svb10",
+      "svb12"
+     ],
+     "missed": []
+    },
+    "interview": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "said": 6,
+     "real": 9,
+     "hits": [
+      "sv04",
+      "of15",
+      "svb13",
+      "svb15",
+      "svb16",
+      "svb17"
+     ],
+     "missed": []
+    }
+   }
+  },
+  "tuned": {
+   "n": 110,
+   "confident_wrong": 0,
+   "wrong": [],
+   "kinds": {
+    "applied": {
+     "precision": 1.0,
+     "recall": 0.875,
+     "said": 18,
+     "real": 24,
+     "hits": [
+      "bl03",
+      "bl04",
+      "blind312",
+      "blind313",
+      "blind4_02",
+      "blind5_31",
+      "s312",
+      "blsv01",
+      "blsv02",
+      "blsv03",
+      "hxsv01",
+      "hxsv07",
+      "hxsv20",
+      "hysv01",
+      "hysv04",
+      "hosv01",
+      "hosv02",
+      "hosv03"
+     ],
+     "missed": [
+      "blsv04",
+      "hysv03",
+      "hosv04"
+     ]
+    },
+    "rejected": {
+     "precision": 1.0,
+     "recall": 0.778,
+     "said": 21,
+     "real": 27,
+     "hits": [
+      "bl14",
+      "blind202",
+      "blind210",
+      "blind304",
+      "blind305",
+      "blind4_10",
+      "h215",
+      "s317",
+      "blsv05",
+      "blsv06",
+      "blsv07",
+      "blsv08",
+      "hxsv03",
+      "hxsv06",
+      "hxsv13",
+      "hxsv16",
+      "hysv05",
+      "hysv06",
+      "hysv08",
+      "hosv05",
+      "hosv08"
+     ],
+     "missed": [
+      "hxsv10",
+      "hysv07",
+      "hysv09",
+      "hosv06",
+      "hosv07",
+      "hosv09"
+     ]
+    },
+    "interview": {
+     "precision": 1.0,
+     "recall": 0.955,
+     "said": 19,
+     "real": 22,
+     "hits": [
+      "bl24",
+      "blind221",
+      "blind318",
+      "blind319",
+      "blind4_18",
+      "blind5_42",
+      "h217",
+      "blsv09",
+      "blsv11",
+      "hxsv04",
+      "hxsv09",
+      "hxsv12",
+      "hxsv18",
+      "hysv11",
+      "hysv13",
+      "hysv14",
+      "hosv10",
+      "hosv12",
+      "hosv13"
+     ],
+     "missed": [
+      "blsv10"
+     ]
+    }
+   }
+  },
+  "heldout": {
+   "n": 0,
+   "confident_wrong": 0,
+   "wrong": [],
+   "kinds": {
+    "applied": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "said": 0,
+     "real": 0,
+     "hits": [],
+     "missed": []
+    },
+    "rejected": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "said": 0,
+     "real": 0,
+     "hits": [],
+     "missed": []
+    },
+    "interview": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "said": 0,
+     "real": 0,
+     "hits": [],
+     "missed": []
+    }
+   }
+  }
+ }
+}

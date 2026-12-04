@@ -1,0 +1,20 @@
+{
+ "_about": "One Swedish word per idea (audit 19, S19-01). Each entry: avoid = a regular expression for the word that must not appear in a Swedish row, use = the word to write instead, note = why. tests/test_swedish_words.py fails when a Swedish row holds an avoid word.",
+ "words": [
+  {"avoid": "\\bBesluta\\b|\\bbesluta\\b", "use": "Bestäm (the tab); ta ställning till (in text)", "note": "Besluta is what a board does"},
+  {"avoid": "Gjort för jobb|Gjorda för jobb", "use": "Anpassade CV och brev", "note": "word for word from Made for jobs, means nothing"},
+  {"avoid": "\\bStäll in Job Finder|\\bStäll in betalda", "use": "Kom igång med Job Finder; Konfigurera", "note": "ställa in also means cancel"},
+  {"avoid": "\\bUtelämna\\b|\\bUtelämnat\\b|\\butelämnas\\b|\\butelämnar\\b|\\butelämnade\\b|\\butelämnades\\b", "use": "Uteslut, Uteslutna", "note": "utelämna is for leaving words out of a text"},
+  {"avoid": "för gott", "use": "permanent", "note": "the usual word on a button that destroys"},
+  {"avoid": "en nyare Job Finder", "use": "en nyare version av Job Finder", "note": "English article logic"},
+  {"avoid": "tillgodohavande", "use": "saldo, fyll på saldot", "note": "bank language"},
+  {"avoid": "[Jj]obb-e-post", "use": "jobbmejl", "note": "clumsy"},
+  {"avoid": "[Jj]oblist", "use": "jobblista, jobblistor", "note": "typo: jobb + lista keeps the double b"},
+  {"avoid": "passform", "use": "hur väl du passar", "note": "passform is how clothes fit"},
+  {"avoid": "CV:n\\b|CV:na\\b", "use": "CV (flera CV, dina CV)", "note": "one plural"},
+  {"avoid": "förfaller", "use": "dags att följa upp, senast {d}", "note": "förfaller is for invoices"},
+  {"avoid": "[Aa]vgjord|\\bAvgjorda", "use": "Beslutade, utan beslut", "note": "you do not avgöra a job"},
+  {"avoid": "(?<![A-Za-zåäöÅÄÖ])[Pp]latser\\b", "use": "orter (the places the person lists: the tab, the rows, the pointers)", "note": "plats is a spot, a Swede says ort; webbplatser (websites) is another word"},
+  {"avoid": "Avvisat av mig", "use": "Avvisade av mig", "note": "one list, one name"}
+ ]
+}

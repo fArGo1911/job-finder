@@ -1,0 +1,11 @@
+{
+  "_about": "The official or widely used working languages of a country (ISO 639-1; Norwegian Bokmål is nb), for the countries that have no country pack of their own (packs/countries/<cc>.json says 'languages' there). Read by jf/profile/countries.py languages_of(): a search in a country also uses the job names of these languages (jf/esco_roles.py market_titles). Only a language that packs/esco_role_names.json carries adds words. Source: the official languages listed by the EU (european-union.europa.eu, 'EU languages'), the Swiss Confederation (admin.ch) and the national constitutions of the other countries; a country with several widely used languages lists them all, the most used first. Data, not code: a new country is a new line.",
+  "languages": {
+    "at": ["de"], "be": ["nl", "fr", "de"], "bg": ["bg"], "ch": ["de", "fr", "it"], "cy": ["el"], "cz": ["cs"], "dk": ["da"], "ee": ["et"],
+    "es": ["es"], "fi": ["fi", "sv"], "fr": ["fr"], "gr": ["el"], "hr": ["hr"], "hu": ["hu"], "ie": ["en"], "is": ["is"], "it": ["it"],
+    "li": ["de"], "lt": ["lt"], "lu": ["fr", "de"], "lv": ["lv"], "mt": ["en", "mt"], "nl": ["nl"], "no": ["nb"], "pl": ["pl"], "pt": ["pt"],
+    "ro": ["ro"], "si": ["sl"], "sk": ["sk"],
+    "us": ["en"], "ca": ["en", "fr"], "au": ["en"], "nz": ["en"], "sg": ["en"], "in": ["en"], "za": ["en"],
+    "mx": ["es"], "ar": ["es"], "co": ["es"], "cl": ["es"], "pe": ["es"], "br": ["pt"]
+  }
+}

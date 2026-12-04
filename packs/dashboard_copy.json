@@ -1,0 +1,5 @@
+{
+ "_about": "Hover words of the dashboard's paid-search cost buttons (More menu), put on the buttons by jf/web/server.py when the page is served. One sentence each, at most 25 words (standard 6). {site} is the name of the site.",
+ "cost_tip": "See what the paid {site} searches (Apify) would cost; nothing is spent until you confirm",
+ "sites": {"in-check": "Indeed", "gd-check": "Glassdoor"}
+}

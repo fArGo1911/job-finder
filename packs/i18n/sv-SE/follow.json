@@ -1,0 +1,19 @@
+{
+ "follow.source": "hittad på {name}, läst av den lokala AI:n",
+ "follow.msg.proposal": "Den lokala AI:n hittade {n} annonser på sidan. Kryssa för dem som stämmer. Därefter hämtas nya annonser av sig själva.",
+ "follow.msg.proposal_one": "Den lokala AI:n hittade 1 annons på sidan. Kryssa för den om den stämmer. Därefter hämtas nya annonser av sig själva.",
+ "follow.msg.new": "{n} nya annonser från sidan.",
+ "follow.msg.new_one": "1 ny annons från sidan.",
+ "follow.msg.no_new": "Inga nya annonser på sidan sedan förra läsningen.",
+ "follow.msg.nothing": "Den lokala AI:n hittade inga annonser på sidan. Den ligger kvar på din lista att öppna själv.",
+ "follow.msg.ai_off": "Den lokala AI:n är avstängd, så sidan ligger kvar på din lista att öppna själv.",
+ "follow.msg.robots": "Sajten ber program att inte läsa sidorna, så sidan ligger kvar på din lista att öppna själv.",
+ "follow.msg.signin": "Sidan kräver inloggning. Job Finder loggar aldrig in, så den ligger kvar på din lista att öppna själv.",
+ "follow.msg.failed": "Job Finder kunde inte läsa sidan just nu. Nästa kontroll försöker igen.",
+ "follow.msg.ai_error": "Den lokala AI:n svarade inte. Nästa kontroll försöker igen.",
+ "follow.msg.not_read": "Inte läst ännu.",
+ "follow.msg.bad_address": "Den adressen går inte att följa. Klistra in en adress som börjar med https://.",
+ "follow.msg.bad_schedule": "Den tiden går inte att använda. Skriv den som timmar och minuter, till exempel 02:00.",
+ "follow.msg.already": "Du följer redan den sidan.",
+ "follow.msg.gone": "Den sidan finns inte på din lista längre."
+}

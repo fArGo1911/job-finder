@@ -1,0 +1,11 @@
+{
+  "_about": "An EXAMPLE of employers.json, with invented names. Copy it to employers.json in your own folder and edit it: 'excluded' employers are never shown, 'preferred' employers are tagged and get +5, 'career_sites' is an optional watch list of employer career sites, {platform: [site id]}. Nothing here is a real employer; a real list belongs in your own employers.json, which is never part of the shipped program.",
+  "excluded": [],
+  "preferred": [],
+  "career_sites": {
+    "greenhouse": ["example-board-one", "example-board-two"],
+    "lever": ["example-board-three"],
+    "ashby": ["example-board-four"],
+    "teamtailor": ["example-board-five"]
+  }
+}

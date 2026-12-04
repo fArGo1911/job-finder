@@ -1,0 +1,15 @@
+requests==2.34.2
+pypdf==7.1.0
+reportlab==5.1.3            # BSD-3-Clause: standalone PDF generation for CV exports
+playwright==1.65.2   # recruiters of kind 'browser' only; drives the installed Brave, no 'playwright install' needed
+openai==3.54.0              # Apache-2.0: one OpenAI-compatible client with base_url (jf/ai_providers.py)
+anthropic==2.10.0           # Apache-2.0: Claude
+genai-prices==0.2.4         # MIT: the cost line
+
+imap-tools==1.16.0           # Apache-2.0: reading mail over IMAP, read-only (jf/mail/imap.py)
+keyring==25.7.0             # MIT: Windows Credential Manager (jf/secrets_store.py)
+msal==1.39.0                # MIT: Outlook / Microsoft 365 sign-in by device code (jf/mail/oauth_device.py)
+msal-extensions==1.3.1      # MIT: encrypted (DPAPI) Microsoft token cache
+beautifulsoup4==4.15.0   # MIT: reading career pages as a tree; the ATS readers copied from ats-scrapers that need it (Jobvite, Wintalent, Talentio)
+cryptography==50.0.2   # Apache-2.0 OR BSD-3-Clause: the AES step of the Moka reader (jf/vendor/ats_scrapers/scrapers/moka.py), imported only when an encrypted list comes
+curl_cffi==0.17.0   # D-33: browser-like connection, used only after a source answered 403/406 (jf/sources/impersonation.py)

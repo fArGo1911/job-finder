@@ -1,0 +1,17 @@
+{
+  "code": "de",
+  "names": ["Germany", "Deutschland"],
+  "names_in": {"sv-SE": "Tyskland"},
+  "languages": ["de"],
+  "scope_words": ["germany", "tyskland", "deutschland"],
+  "noise": ["weit", "bundesweit", "deutschlandweit"],
+  "company_info": {"label": "Company info", "tip": "Handelsregister: company register entries", "url_template": "https://www.handelsregister.de/rp_web/search?q={q}"},
+  "sources": ["arbeitnow", "eures", "adzuna"],
+  "adzuna": "de",
+  "employment_service": {},
+  "search": {
+    "location": "{city}, Germany",
+    "focused": ["DACH", "Europe", "international", "expansion", "market entry"],
+    "about": "{city} roles with DACH, European or international responsibility."
+  }
+}

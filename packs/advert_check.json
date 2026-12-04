@@ -1,0 +1,43 @@
+{
+ "_about": "Word lists for jf/advert_check.py (the 'advert still open' check, BM.10). Data only; change a list here, not in the code (D-24). closed_phrases: a notice that says the job is closed, searched only in the advert's own text. signin_phrases: a short page that only asks the visitor to sign in. title_stopwords: words of a job title that say nothing about which job it is (the page must show the other words). shared_hosts: hosts that many employers share, where the whole host name, not only its main domain, names the employer.",
+ "closed_phrases": [
+  "no longer available",
+  "no longer accepting applications",
+  "no longer open",
+  "this job has expired",
+  "this advert has expired",
+  "this posting has expired",
+  "this vacancy has expired",
+  "has been filled",
+  "position has been filled",
+  "vacancy has closed",
+  "this job is closed",
+  "this position is closed",
+  "job posting has been removed",
+  "the advert has closed",
+  "applications have closed",
+  "this vacancy is no longer"
+ ],
+ "signin_phrases": [
+  "sign in to",
+  "log in to",
+  "login to",
+  "please sign in",
+  "please log in",
+  "create an account to",
+  "register to view",
+  "sign in or"
+ ],
+ "title_stopwords": [
+  "the", "and", "for", "with", "of", "in", "at", "to", "an",
+  "senior", "junior", "lead", "principal", "chief", "head", "assistant", "associate", "trainee", "graduate", "intern",
+  "manager", "officer", "executive", "specialist", "coordinator", "advisor", "adviser", "analyst",
+  "full", "part", "time", "temporary", "permanent", "contract", "remote", "hybrid", "fixed", "term", "job", "role"
+ ],
+ "shared_hosts": [
+  "myworkdayjobs.com", "greenhouse.io", "lever.co", "smartrecruiters.com", "workable.com", "ashbyhq.com", "recruitee.com",
+  "personio.de", "personio.com", "teamtailor.com", "jobvite.com", "bamboohr.com", "breezy.hr", "pageuppeople.com", "taleo.net",
+  "icims.com", "oraclecloud.com", "softgarden.de", "varbi.com", "eightfold.ai", "successfactors.com", "successfactors.eu",
+  "github.io", "netlify.app", "pages.dev"
+ ]
+}

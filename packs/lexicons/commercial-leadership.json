@@ -1,0 +1,435 @@
+{
+ "_about": "Built-in lexicon: the commercial-leadership pack. These are the values that were constants in jf/matching.py until stage C0 (18 Nov 2026). A profile's own lexicon.json replaces any key.",
+ "id": "commercial-leadership",
+ "schema": 1,
+ "skills": [
+  "a2p",
+  "sms",
+  "rcs",
+  "cpaas",
+  "messaging",
+  "interconnect",
+  "roaming",
+  "wholesale",
+  "carrier",
+  "carrier relations",
+  "carrier services",
+  "operator",
+  "operators",
+  "mno",
+  "mnos",
+  "routing",
+  "procurement",
+  "p&l",
+  "go-to-market",
+  "exclusivity",
+  "partnerships",
+  "emea",
+  "nordics",
+  "nordic",
+  "baltic",
+  "middle east",
+  "africa",
+  "latam",
+  "asia",
+  "due diligence",
+  "acquisition",
+  "acquisitions",
+  "oss/bss",
+  "billing",
+  "iot",
+  "ott",
+  "enterprise",
+  "reseller",
+  "key account",
+  "negotiation",
+  "emerging markets",
+  "telecom",
+  "tier-1",
+  "aggregator",
+  "margin",
+  "trading",
+  "channel",
+  "saas",
+  "fintech",
+  "payments",
+  "cloud",
+  "network security",
+  "market expansion",
+  "budget",
+  "revenue growth",
+  "distributed team",
+  "commercial strategy",
+  "transformation",
+  "strategic partnerships",
+  "business development",
+  "sales team",
+  "regional",
+  "global",
+  "international"
+ ],
+ "sv_synonyms": {
+  "business development": [
+   "affärsutveckling",
+   "affärsutvecklare",
+   "affärsutveckla"
+  ],
+  "partnerships": [
+   "partnerskap",
+   "samarbetspartner",
+   "samarbetspartners",
+   "partnersamarbeten"
+  ],
+  "strategic partnerships": [
+   "strategiska partnerskap",
+   "strategiska samarbeten"
+  ],
+  "sales team": [
+   "säljteam",
+   "säljteamet",
+   "säljorganisation",
+   "säljorganisationen",
+   "försäljningsteam"
+  ],
+  "commercial strategy": [
+   "kommersiell strategi",
+   "affärsstrategi",
+   "försäljningsstrategi",
+   "säljstrategi"
+  ],
+  "revenue growth": [
+   "intäktstillväxt",
+   "omsättningstillväxt",
+   "lönsam tillväxt",
+   "öka försäljningen",
+   "ökad försäljning"
+  ],
+  "transformation": [
+   "förändringsarbete",
+   "förändringsresa",
+   "omställning"
+  ],
+  "negotiation": [
+   "förhandling",
+   "förhandlingar",
+   "förhandla"
+  ],
+  "procurement": [
+   "inköp",
+   "upphandling",
+   "upphandlingar"
+  ],
+  "international": [
+   "internationell",
+   "internationellt",
+   "internationella"
+  ],
+  "global": [
+   "globalt",
+   "globala"
+  ],
+  "regional": [
+   "regionalt",
+   "regionala"
+  ],
+  "nordic": [
+   "nordisk",
+   "nordiska",
+   "norden"
+  ],
+  "nordics": [
+   "norden",
+   "nordiska marknaden",
+   "nordiska länderna"
+  ],
+  "key account": [
+   "nyckelkund",
+   "nyckelkunder",
+   "nyckelkundsansvar"
+  ],
+  "channel": [
+   "kanalförsäljning",
+   "partnerkanal",
+   "återförsäljarkanal"
+  ],
+  "reseller": [
+   "återförsäljare",
+   "återförsäljarnätverk"
+  ],
+  "enterprise": [
+   "storföretag",
+   "storkunder",
+   "företagskunder"
+  ],
+  "telecom": [
+   "telekom",
+   "telekommunikation",
+   "telekomoperatör"
+  ],
+  "operator": [
+   "operatör",
+   "nätoperatör"
+  ],
+  "operators": [
+   "operatörer"
+  ],
+  "messaging": [
+   "meddelandetjänster"
+  ],
+  "payments": [
+   "betalningar",
+   "betaltjänster",
+   "betallösningar"
+  ],
+  "cloud": [
+   "molntjänster",
+   "molnbaserad",
+   "molnet"
+  ],
+  "acquisition": [
+   "förvärv"
+  ],
+  "acquisitions": [
+   "förvärv",
+   "uppköp"
+  ],
+  "margin": [
+   "marginal",
+   "marginaler",
+   "bruttomarginal"
+  ],
+  "market expansion": [
+   "marknadsexpansion",
+   "nya marknader",
+   "etablering på nya marknader"
+  ],
+  "emerging markets": [
+   "tillväxtmarknader"
+  ],
+  "budget": [
+   "budgetansvar"
+  ],
+  "p&l": [
+   "resultatansvar",
+   "resultat- och budgetansvar"
+  ],
+  "go-to-market": [
+   "marknadsstrategi",
+   "go to market"
+  ],
+  "billing": [
+   "fakturering"
+  ]
+ },
+ "sector_only_skills": [
+  "aggregator",
+  "billing",
+  "carrier",
+  "exclusivity",
+  "margin",
+  "operator",
+  "operators",
+  "procurement",
+  "roaming",
+  "routing",
+  "trading",
+  "wholesale"
+ ],
+ "commercial_text": [
+  "commercial strategy",
+  "go-to-market",
+  "go to market",
+  "revenue growth",
+  "sales strategy",
+  "commercial leadership",
+  "commercial team",
+  "sales organisation",
+  "sales organization",
+  "sales team",
+  "pricing",
+  "revenue targets",
+  "new business",
+  "margin",
+  "kommersiell",
+  "försäljningsstrategi",
+  "säljorganisation",
+  "tillväxt",
+  "nykundsförsäljning",
+  "lönsamhet",
+  "affärsmål",
+  "försäljningsmål",
+  "säljmål",
+  "säljstrategi",
+  "kommersiellt ansvar",
+  "affärsansvar",
+  "prissättning",
+  "nya affärer",
+  "säljteam",
+  "säljteamet",
+  "kundstrategi"
+ ],
+ "strategic_text": [
+  "strategy",
+  "strategic",
+  "board",
+  "executive team",
+  "leadership team",
+  "transformation",
+  "m&a",
+  "acquisition",
+  "acquisitions",
+  "market entry",
+  "expansion",
+  "new markets",
+  "business development",
+  "strategic partnerships",
+  "long-term",
+  "strategi",
+  "strategisk",
+  "strategiska",
+  "strategiskt",
+  "affärsplan",
+  "ledningsgrupp",
+  "ledningsgruppen",
+  "styrelse",
+  "styrelsen",
+  "affärsutveckling",
+  "förvärv",
+  "långsiktig",
+  "långsiktigt",
+  "affärsstrategi",
+  "tillväxtstrategi",
+  "nya marknader",
+  "marknadsetablering"
+ ],
+ "pnl_strong": [
+  "p&l",
+  "p & l",
+  "profit and loss",
+  "profit & loss",
+  "resultatansvar",
+  "resultat- och budgetansvar",
+  "budget- och resultatansvar",
+  "totalansvar",
+  "ekonomiskt ansvar för"
+ ],
+ "pnl_weak": [
+  "budgetansvar",
+  "budget responsibility",
+  "full budget",
+  "revenue target",
+  "revenue targets",
+  "budget ownership",
+  "omsättningsansvar",
+  "affärsansvar",
+  "ekonomiskt ansvar"
+ ],
+ "intl_strong": [
+  "emea",
+  "apac",
+  "dach",
+  "benelux",
+  "nordics",
+  "mena",
+  "mea",
+  "latam",
+  "cee",
+  "middle east",
+  "multi-country",
+  "multiple countries",
+  "multiple markets",
+  "cross-border",
+  "international markets",
+  "global markets",
+  "across europe",
+  "european markets",
+  "pan-european",
+  "international expansion",
+  "baltics",
+  "norden",
+  "nordic region",
+  "nordic markets",
+  "nordic countries",
+  "nordiska marknaden",
+  "nordiska länderna",
+  "internationella marknader",
+  "southern europe",
+  "northern europe",
+  "western europe",
+  "eastern europe",
+  "international sales",
+  "global sales",
+  "international business",
+  "global accounts",
+  "international growth",
+  "international team",
+  "international teams",
+  "several countries",
+  "several markets",
+  "flera länder",
+  "flera marknader",
+  "skandinavien",
+  "hela norden",
+  "norden och baltikum",
+  "europeiska marknaden",
+  "internationell försäljning",
+  "internationell expansion",
+  "internationella kunder",
+  "globala kunder"
+ ],
+ "intl_weak": [
+  "international",
+  "global",
+  "globally",
+  "worldwide",
+  "europe",
+  "european",
+  "regional",
+  "region",
+  "nordic",
+  "nordisk",
+  "nordiska",
+  "internationell",
+  "internationellt",
+  "internationella",
+  "globalt",
+  "globala",
+  "europa"
+ ],
+ "generic_industry": [
+  "platform",
+  "plattform",
+  "api",
+  "apis",
+  "cloud",
+  "software",
+  "b2b",
+  "messaging",
+  "payment",
+  "payments",
+  "connectivity",
+  "fiber",
+  "satellite",
+  "consulting",
+  "consultancy",
+  "marketplace",
+  "banking",
+  "hosting",
+  "iot",
+  "sms",
+  "broadband",
+  "scale-up",
+  "scaleup",
+  "professional services",
+  "operator",
+  "operatör",
+  "operatörer",
+  "uppkoppling",
+  "enterprise software",
+  "artificial intelligence",
+  "5g",
+  "e-handel",
+  "e-commerce",
+  "affärssystem"
+ ]
+}

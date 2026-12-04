@@ -1,0 +1,1084 @@
+{
+  "_about": "Rules that clean the facts the local AI read from an advert (devtools/local_crunch.py and the domain crunch: industry, sector, seniority, scope), read by jf/advert_facts.py. Data only: change a rule here, never in code. Generic for every user: no person's own industries. Keywords are lower case and match whole words; a trailing * matches any word that starts with it ('insur*' matches insurance, insurtech). A phrase matches its words in a row.",
+  "sectors": [
+    "software and SaaS",
+    "IT services and consulting",
+    "telecommunications",
+    "cybersecurity",
+    "fintech and payments",
+    "banking and financial services",
+    "insurance",
+    "healthcare and life sciences",
+    "public sector and education",
+    "retail and consumer goods",
+    "manufacturing and industrial",
+    "energy and utilities",
+    "construction and real estate",
+    "transport and logistics",
+    "media, marketing and advertising",
+    "professional services (legal, accounting, management consulting)",
+    "hospitality, food and tourism",
+    "sports, fitness and leisure",
+    "automotive and mobility",
+    "aerospace and defence",
+    "recruitment and staffing",
+    "non-profit",
+    "other",
+    "not_stated"
+  ],
+  "industry_exact": {
+    "_about": "Whole industry labels that the ordered rules below would place wrongly. Checked first.",
+    "food delivery": "transport and logistics",
+    "not_stated": "not_stated",
+    "": "not_stated",
+    "unknown": "not_stated"
+  },
+  "industry_rules": [
+    [
+      "recruitment and staffing",
+      [
+        "recruit*",
+        "staffing",
+        "executive search",
+        "headhunt*",
+        "personnel services",
+        "temporary work",
+        "bemanning*",
+        "talent acquisition",
+        "employment agency"
+      ]
+    ],
+    [
+      "cybersecurity",
+      [
+        "cyber*",
+        "information security",
+        "it security",
+        "identity security",
+        "identity management",
+        "security software",
+        "network security",
+        "data security"
+      ]
+    ],
+    [
+      "fintech and payments",
+      [
+        "fintech*",
+        "payment*",
+        "payments",
+        "financial technology",
+        "crypto*",
+        "blockchain",
+        "neobank*",
+        "regtech",
+        "wealthtech",
+        "open banking"
+      ]
+    ],
+    [
+      "insurance",
+      [
+        "insur*",
+        "reinsur*"
+      ]
+    ],
+    [
+      "software and SaaS",
+      [
+        "legal tech",
+        "legaltech",
+        "hrtech",
+        "hr tech",
+        "hr-tech",
+        "hr technology",
+        "proptech",
+        "real estate tech",
+        "edtech",
+        "education technology",
+        "adtech",
+        "ad tech",
+        "advertising technology",
+        "martech",
+        "marketing technology",
+        "travel tech",
+        "travel technology",
+        "hospitality tech",
+        "retail technology",
+        "ad-tech",
+        "software",
+        "accounting software",
+        "erp software",
+        "compliance software",
+        "industrial software",
+        "saas",
+        "ai infrastructure",
+        "cloud infrastructure",
+        "cloud services"
+      ]
+    ],
+    [
+      "healthcare and life sciences",
+      [
+        "health*",
+        "medical",
+        "medic*",
+        "medtech",
+        "medizin*",
+        "pharma*",
+        "biopharma*",
+        "biotech*",
+        "life science",
+        "life sciences",
+        "clinic*",
+        "care services",
+        "elderly care",
+        "home care",
+        "care home",
+        "nursing",
+        "dental",
+        "veterinary",
+        "personal assistance",
+        "diagnostic*",
+        "laborator*",
+        "mental health",
+        "disability services",
+        "social care",
+        "sjukvård*",
+        "vård*",
+        "omsorg*",
+        "hospital",
+        "hospitals",
+        "oncology"
+      ]
+    ],
+    [
+      "telecommunications",
+      [
+        "telecom*",
+        "telco",
+        "mobile network",
+        "network operator",
+        "wireless",
+        "broadband",
+        "fibre",
+        "fiber",
+        "internet service provider",
+        "satellite communications",
+        "networking"
+      ]
+    ],
+    [
+      "aerospace and defence",
+      [
+        "aerospace",
+        "defen*",
+        "defence",
+        "defense",
+        "space",
+        "space technology",
+        "military",
+        "drone*",
+        "spacecraft"
+      ]
+    ],
+    [
+      "automotive and mobility",
+      [
+        "automotive",
+        "car",
+        "cars",
+        "vehicle*",
+        "electric vehicles",
+        "ev charging",
+        "e-mobility",
+        "micromobility",
+        "mobility",
+        "mobility services",
+        "urban mobility",
+        "motorcycle*",
+        "car rental",
+        "autonomous vehicles",
+        "dealership",
+        "tyre*",
+        "tire*"
+      ]
+    ],
+    [
+      "energy and utilities",
+      [
+        "energy",
+        "renewable*",
+        "solar",
+        "wind",
+        "utilit*",
+        "power",
+        "nuclear",
+        "oil",
+        "gas",
+        "petroleum",
+        "water utilities",
+        "water services",
+        "water management",
+        "water treatment",
+        "water technology",
+        "electricity",
+        "grid",
+        "fusion energy",
+        "hydrogen",
+        "energy storage",
+        "cleantech",
+        "greentech",
+        "climate tech",
+        "waste*",
+        "recycling",
+        "circular economy",
+        "environmental services"
+      ]
+    ],
+    [
+      "IT services and consulting",
+      [
+        "it services",
+        "it service",
+        "it consulting",
+        "it consultancy",
+        "it solutions",
+        "it infrastructure",
+        "it and technology",
+        "information technology",
+        "technology consulting",
+        "technology consultancy",
+        "technology services",
+        "digital transformation",
+        "digital services",
+        "managed services",
+        "systems integration",
+        "data services",
+        "data analytics",
+        "data center",
+        "data centers",
+        "data centre",
+        "data centres",
+        "datacenter",
+        "hosting",
+        "outsourcing",
+        "ict services",
+        "ict"
+      ]
+    ],
+    [
+      "banking and financial services",
+      [
+        "bank",
+        "banks",
+        "banking",
+        "financial services",
+        "finance",
+        "asset management",
+        "investment*",
+        "wealth management",
+        "private equity",
+        "venture capital",
+        "capital markets",
+        "credit",
+        "lending",
+        "financial data",
+        "commodities",
+        "trading",
+        "alternative investment",
+        "fund",
+        "funds",
+        "quantitative finance",
+        "investment banking"
+      ]
+    ],
+    [
+      "professional services (legal, accounting, management consulting)",
+      [
+        "legal",
+        "law",
+        "law firm",
+        "lawyer*",
+        "accounting",
+        "accountancy",
+        "audit*",
+        "tax",
+        "consulting",
+        "consultancy",
+        "advisory",
+        "management consulting",
+        "business consulting",
+        "business services",
+        "market research",
+        "architecture",
+        "engineering consultancy",
+        "engineering services",
+        "certification",
+        "testing and certification",
+        "translation",
+        "project management",
+        "professional services",
+        "risk management",
+        "hr services"
+      ]
+    ],
+    [
+      "public sector and education",
+      [
+        "public sector",
+        "government",
+        "municipal*",
+        "municipality",
+        "kommun*",
+        "regional government",
+        "council",
+        "public administration",
+        "education",
+        "school*",
+        "university",
+        "universities",
+        "higher education",
+        "academ*",
+        "teaching",
+        "childcare",
+        "preschool",
+        "library",
+        "police",
+        "public safety",
+        "religious",
+        "church",
+        "cultural heritage",
+        "museum*",
+        "research institute",
+        "scientific research",
+        "social services"
+      ]
+    ],
+    [
+      "manufacturing and industrial",
+      [
+        "food production",
+        "food manufacturing",
+        "food processing",
+        "food industry",
+        "food ingredients",
+        "dairy*",
+        "brew*",
+        "agroalimentaire",
+        "seafood processing"
+      ]
+    ],
+    [
+      "retail and consumer goods",
+      [
+        "retail*",
+        "e-commerce",
+        "ecommerce",
+        "online retail",
+        "consumer goods",
+        "consumer products",
+        "fmcg",
+        "fashion*",
+        "apparel",
+        "clothing",
+        "footwear",
+        "sportswear",
+        "luxury*",
+        "cosmetics",
+        "beauty*",
+        "personal care",
+        "furniture*",
+        "home improvement",
+        "toys",
+        "consumer electronics",
+        "grocery",
+        "supermarket*",
+        "wholesale",
+        "optical*",
+        "jewel*",
+        "pet*",
+        "zoobutik*",
+        "florist*",
+        "floristry",
+        "tobacco",
+        "department store",
+        "online marketplaces",
+        "digital marketplace"
+      ]
+    ],
+    [
+      "hospitality, food and tourism",
+      [
+        "hospitality",
+        "hotel*",
+        "restaurant*",
+        "food service",
+        "food services",
+        "foodservice",
+        "catering",
+        "fast food",
+        "cafe",
+        "café",
+        "gastronomy",
+        "tourism",
+        "travel",
+        "food and beverage",
+        "food & beverage",
+        "beverage*",
+        "food",
+        "bakery",
+        "air travel"
+      ]
+    ],
+    [
+      "construction and real estate",
+      [
+        "construction*",
+        "real estate",
+        "property",
+        "property management",
+        "commercial real estate",
+        "building*",
+        "housing",
+        "installation",
+        "plumbing",
+        "electrical services",
+        "electrical installation",
+        "ventilation",
+        "hvac",
+        "civil engineering",
+        "infrastructure",
+        "rail infrastructure",
+        "facility management",
+        "facilities management",
+        "facility services",
+        "elevator*",
+        "roofing",
+        "interior design",
+        "retirement living",
+        "flexible workspace",
+        "hantverk",
+        "bygg*",
+        "handwerk"
+      ]
+    ],
+    [
+      "manufacturing and industrial",
+      [
+        "manufactur*",
+        "industrial*",
+        "industry",
+        "industrie",
+        "machinery",
+        "equipment",
+        "engineering",
+        "electrical engineering",
+        "electronics*",
+        "semiconductor*",
+        "chemical*",
+        "plastics",
+        "packaging",
+        "paper",
+        "steel",
+        "metal*",
+        "metallurg*",
+        "metalmechanical",
+        "robotics",
+        "automation*",
+        "textile*",
+        "paints",
+        "coatings",
+        "mining*",
+        "advanced materials",
+        "optics",
+        "printing",
+        "shipbuilding",
+        "lighting",
+        "material handling",
+        "materials"
+      ]
+    ],
+    [
+      "transport and logistics",
+      [
+        "logistic*",
+        "transport*",
+        "shipping",
+        "freight",
+        "maritime",
+        "marine",
+        "rail",
+        "airline*",
+        "aviation",
+        "airport*",
+        "courier*",
+        "delivery",
+        "postal",
+        "warehous*",
+        "supply chain",
+        "moving services",
+        "distribution",
+        "trucking",
+        "bus",
+        "taxi",
+        "railway*",
+        "air cargo",
+        "cargo",
+        "intralogistics"
+      ]
+    ],
+    [
+      "media, marketing and advertising",
+      [
+        "media",
+        "marketing",
+        "advertising",
+        "agency",
+        "digital agency",
+        "creative agency",
+        "creative",
+        "public relations",
+        "publishing",
+        "entertainment",
+        "gaming",
+        "music*",
+        "film",
+        "broadcasting",
+        "streaming*",
+        "events",
+        "event services",
+        "conference*",
+        "influencer marketing",
+        "social media",
+        "communications agency",
+        "design",
+        "photography",
+        "journalism",
+        "news"
+      ]
+    ],
+    [
+      "sports, fitness and leisure",
+      [
+        "sport*",
+        "fitness*",
+        "gym*",
+        "leisure",
+        "golf",
+        "cycling",
+        "equestrian*",
+        "outdoor recreation",
+        "gambling",
+        "igaming",
+        "casino*",
+        "wellness",
+        "recreation",
+        "ski*"
+      ]
+    ],
+    [
+      "non-profit",
+      [
+        "non-profit",
+        "nonprofit",
+        "charity",
+        "charities",
+        "ngo",
+        "foundation",
+        "social enterprise",
+        "nature conservation",
+        "humanitarian"
+      ]
+    ],
+    [
+      "software and SaaS",
+      [
+        "software*",
+        "saas",
+        "b2b saas",
+        "cloud*",
+        "ai",
+        "artificial intelligence",
+        "machine learning",
+        "platform*",
+        "app",
+        "apps",
+        "mobile apps",
+        "data platform",
+        "data and ai",
+        "data infrastructure",
+        "data technology",
+        "data storage",
+        "internet",
+        "quantum*",
+        "deep tech",
+        "deep-tech",
+        "tech",
+        "technology",
+        "high-tech",
+        "startup*",
+        "start-up",
+        "iot",
+        "embedded systems"
+      ]
+    ],
+    [
+      "other",
+      [
+        "agricultur*",
+        "agri*",
+        "farming",
+        "horticulture",
+        "forestry",
+        "cleaning*",
+        "security services",
+        "security",
+        "home services",
+        "funeral services",
+        "landscaping",
+        "gardening",
+        "tree care"
+      ]
+    ]
+  ],
+  "seniority_levels": [
+    "junior",
+    "mid",
+    "senior",
+    "manager",
+    "director",
+    "executive",
+    "not_stated"
+  ],
+  "seniority_rung": {
+    "_about": "Each fixed level on the one ladder of jf/levels.py (1 junior, 2 mid, 3 senior, 4 lead or head, 5 the top rung: director, vp, chief), so the advert's level can be set against the person's. A manager leads people but is not yet the head of a function: rung 3, like senior. director is 5 as the word is on the ladder (packs/role_words.json), so a director advert is never below a director. not_stated has no rung (unknown is never a level).",
+    "junior": 1,
+    "mid": 2,
+    "senior": 3,
+    "manager": 3,
+    "director": 5,
+    "executive": 5
+  },
+  "seniority_map": {
+    "_about": "Words the AI invented (or wrote in another case) mapped to the fixed levels. Anything else unknown becomes not_stated.",
+    "principal": "senior",
+    "staff": "senior",
+    "expert": "senior",
+    "specialist": "senior",
+    "lead": "senior",
+    "graduate": "junior",
+    "entry": "junior",
+    "entry level": "junior",
+    "intern": "junior",
+    "trainee": "junior",
+    "apprentice": "junior",
+    "intermediate": "mid",
+    "middle": "mid",
+    "mid-level": "mid",
+    "associate": "mid",
+    "head": "director",
+    "vp": "executive",
+    "vice president": "executive",
+    "partner": "executive",
+    "co-founder": "executive",
+    "founder": "executive",
+    "c-level": "executive",
+    "chief": "executive"
+  },
+  "scope_levels": [
+    "local",
+    "national",
+    "regional (several countries)",
+    "global",
+    "not_stated"
+  ],
+  "scope_map": {
+    "_about": "Scope words the AI invented mapped to the fixed levels. 'regional' and every multi-country area still need evidence (scope_rule below).",
+    "international": "global",
+    "worldwide": "global",
+    "regional": "regional (several countries)",
+    "emea": "regional (several countries)",
+    "eu remote": "regional (several countries)",
+    "europe": "regional (several countries)",
+    "state": "local",
+    "province": "local",
+    "county": "local",
+    "city": "local"
+  },
+  "scope_rule": "'regional (several countries)' stands only when the quote or the title names a multi-country area or at least two countries, or says how many countries or markets. Otherwise a place inside one country (a 'Region X' employer, a county, a province) makes it local; with neither it is not_stated.",
+  "multi_country_areas": [
+    "emea",
+    "apac",
+    "latam",
+    "nordic",
+    "nordics",
+    "nordic region",
+    "nordic countries",
+    "norden",
+    "scandinavia",
+    "scandinavian",
+    "skandinavien",
+    "dach",
+    "benelux",
+    "europe",
+    "european",
+    "europa",
+    "europe-wide",
+    "pan-european",
+    "eu",
+    "cee",
+    "mena",
+    "middle east",
+    "asia",
+    "asia pacific",
+    "asia-pacific",
+    "americas",
+    "north america",
+    "south america",
+    "latin america",
+    "africa",
+    "baltics",
+    "baltic states",
+    "iberia",
+    "uki",
+    "uk&i",
+    "oceania",
+    "anz",
+    "dach-region",
+    "nordeuropa",
+    "europaweit",
+    "l'europe",
+    "europeo",
+    "europea"
+  ],
+  "count_words": [
+    "countries",
+    "country markets",
+    "markets",
+    "länder",
+    "lander",
+    "ländern",
+    "pays",
+    "países",
+    "paesi",
+    "landen",
+    "kraje",
+    "krajów",
+    "märkten",
+    "märkte",
+    "marchés",
+    "mercados",
+    "mercati",
+    "marknader"
+  ],
+  "country_names": {
+    "_about": "Each country once, with the ways adverts write it; names of one country count as one country.",
+    "gb": [
+      "united kingdom",
+      "uk",
+      "england",
+      "great britain",
+      "britain",
+      "royaume-uni",
+      "reino unido",
+      "storbritannien",
+      "grossbritannien",
+      "großbritannien"
+    ],
+    "ie": [
+      "ireland"
+    ],
+    "de": [
+      "germany",
+      "deutschland",
+      "allemagne",
+      "alemania",
+      "tyskland"
+    ],
+    "fr": [
+      "france",
+      "francia",
+      "frankrike",
+      "frankreich"
+    ],
+    "es": [
+      "spain",
+      "españa",
+      "espagne",
+      "spanien"
+    ],
+    "it": [
+      "italy",
+      "italia",
+      "italie",
+      "italien"
+    ],
+    "nl": [
+      "netherlands",
+      "nederland",
+      "pays-bas",
+      "países bajos",
+      "nederländerna",
+      "niederlande"
+    ],
+    "be": [
+      "belgium",
+      "belgique",
+      "belgië"
+    ],
+    "lu": [
+      "luxembourg"
+    ],
+    "ch": [
+      "switzerland",
+      "schweiz",
+      "suisse"
+    ],
+    "at": [
+      "austria",
+      "österreich",
+      "autriche"
+    ],
+    "se": [
+      "sweden",
+      "sverige",
+      "suède",
+      "schweden"
+    ],
+    "no": [
+      "norway",
+      "norge",
+      "norvège"
+    ],
+    "dk": [
+      "denmark",
+      "danmark",
+      "danemark"
+    ],
+    "fi": [
+      "finland",
+      "suomi",
+      "finnland"
+    ],
+    "is": [
+      "iceland"
+    ],
+    "pl": [
+      "poland",
+      "polska",
+      "polen"
+    ],
+    "pt": [
+      "portugal"
+    ],
+    "cz": [
+      "czech republic",
+      "czechia"
+    ],
+    "sk": [
+      "slovakia"
+    ],
+    "hu": [
+      "hungary"
+    ],
+    "ro": [
+      "romania"
+    ],
+    "bg": [
+      "bulgaria"
+    ],
+    "gr": [
+      "greece"
+    ],
+    "hr": [
+      "croatia"
+    ],
+    "si": [
+      "slovenia"
+    ],
+    "ee": [
+      "estonia"
+    ],
+    "lv": [
+      "latvia"
+    ],
+    "lt": [
+      "lithuania"
+    ],
+    "us": [
+      "united states",
+      "usa"
+    ],
+    "ca": [
+      "canada"
+    ],
+    "mx": [
+      "mexico"
+    ],
+    "br": [
+      "brazil"
+    ],
+    "au": [
+      "australia"
+    ],
+    "nz": [
+      "new zealand"
+    ],
+    "sg": [
+      "singapore"
+    ],
+    "in": [
+      "india"
+    ],
+    "cn": [
+      "china"
+    ],
+    "jp": [
+      "japan"
+    ],
+    "za": [
+      "south africa"
+    ],
+    "il": [
+      "israel"
+    ],
+    "tr": [
+      "turkey"
+    ],
+    "ae": [
+      "uae"
+    ],
+    "sa": [
+      "saudi arabia"
+    ]
+  },
+  "one_country_areas": [
+    "region",
+    "regionen",
+    "county",
+    "län",
+    "landkreis",
+    "kreis",
+    "province",
+    "provincia",
+    "provinz",
+    "département",
+    "departement",
+    "kommun",
+    "municipality",
+    "council",
+    "regional council",
+    "landsting",
+    "england",
+    "scotland",
+    "wales",
+    "northern ireland",
+    "state of"
+  ],
+  "employer_legal_words": [
+    "ab",
+    "publ",
+    "gmbh",
+    "ag",
+    "se",
+    "ltd",
+    "limited",
+    "plc",
+    "inc",
+    "llc",
+    "corp",
+    "corporation",
+    "bv",
+    "b.v",
+    "nv",
+    "sa",
+    "sas",
+    "sarl",
+    "srl",
+    "spa",
+    "oy",
+    "as",
+    "a/s",
+    "aps",
+    "sp",
+    "z",
+    "o.o",
+    "co",
+    "kg",
+    "company"
+  ],
+  "seniority_from_advert": {
+    "_about": "Fills a seniority the reader left not_stated, never overrides one it found. Only plain signals: a title word that names a people-leading grade or a trainee grade, and a sentence saying no experience is needed. Spot check of 30 Nov 2026 (50 Swedish and 50 Spanish not_stated adverts): about half stated a level, mostly weak hints (a licence asked) left out here on purpose. Words that are occupation names or adjectives (auxiliar, assistent, responsable, ledare, chef as a contact person, especialista) are NOT listed. Left out after a precision check on the bank: 'intern' (internal in Swedish and German), 'extrajobb' (a side job is a contract, not a level), 'nyexaminerad' (new graduates welcome, the job is open to all).",
+    "title_words": {
+      "manager": [
+        "encargado*",
+        "encargada*",
+        "capataz",
+        "capataces",
+        "arbetsledare",
+        "teamleader",
+        "team leader",
+        "teamledare",
+        "gruppledare",
+        "schichtleiter*",
+        "vorarbeiter*",
+        "chef d'équipe",
+        "chef d'equipe",
+        "kierownik*",
+        "brygadzista",
+        "ploegleider",
+        "jefe de equipo",
+        "jefa de equipo",
+        "capo squadra",
+        "caposquadra"
+      ],
+      "junior": [
+        "aprendiz*",
+        "becari*",
+        "trainee*",
+        "praktikant*",
+        "internship",
+        "stagiaire",
+        "stagiair*",
+        "stażyst*",
+        "werkstudent*",
+        "auszubildend*",
+        "tirocinante",
+        "apprendista",
+        "apprentice*"
+      ]
+    },
+    "text_phrases": {
+      "junior": [
+        "inget krav på erfarenhet",
+        "ingen erfarenhet krävs",
+        "ingen tidigare erfarenhet krävs",
+        "erfarenhet är inget krav",
+        "tidigare erfarenhet är inget krav",
+        "sin experiencia",
+        "no se requiere experiencia",
+        "no es necesaria experiencia",
+        "no necesitas experiencia",
+        "no hace falta experiencia",
+        "no experience needed",
+        "no experience required",
+        "no previous experience",
+        "no prior experience",
+        "keine erfahrung erforderlich",
+        "keine berufserfahrung erforderlich",
+        "ohne berufserfahrung",
+        "sans expérience",
+        "aucune expérience requise",
+        "débutant accepté",
+        "débutants acceptés",
+        "geen ervaring nodig",
+        "geen ervaring vereist",
+        "bez doświadczenia",
+        "nessuna esperienza richiesta",
+        "anche senza esperienza",
+        "sem experiência"
+      ]
+    }
+  }
+}

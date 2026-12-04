@@ -1,0 +1,274 @@
+{
+ "lang": "en",
+ "name": "English",
+ "about": "Extra English rows found by the MAIL-LANG-01 bench (the base pack already reads English). Short phrases in the style of the published templates below, not copied text.",
+ "status": "check_only",
+ "sources": [
+  {
+   "url": "https://support.greenhouse.io/hc/en-us/articles/360025603151-Rejection-emails",
+   "note": "Greenhouse default candidate rejection e-mail"
+  },
+  {
+   "url": "https://support.greenhouse.io/hc/en-us/articles/115002573326-Email-template-types",
+   "note": "Greenhouse e-mail template types (received, interview, rejection)"
+  },
+  {
+   "url": "https://www.personio.com/hr-lexicon/job-rejection-letter/",
+   "note": "English rejection letter guide"
+  }
+ ],
+ "signals": {
+  "applied": [
+   [
+    "got your application",
+    3.5
+   ]
+  ],
+  "rejected": [
+   [
+    "(we have|we.ve) (made|extended) an offer of employment to (another|a different|someone)|(we have|we.ve) (made|extended) an offer to (another|a different) (candidate|applicant)[^.]{0,40}(for|to fill) (the|this) (role|position)",
+    3.5
+   ],
+   [
+    "(position|role|vacancy)[^.]{0,40}(has|have) (now |already )?(been )?(filled|closed)",
+    3.5
+   ]
+  ],
+  "interview": [
+   [
+    "(we.d|we would) love to (arrange|set up|schedule|book) (a|an) (short |quick |first )?([a-z]+ )?(screen|screening call|interview)[^.]{0,80}(role|position|application)",
+    3.5
+   ],
+   [
+    "(move|reschedule|rearrange) your interview",
+    3.5
+   ],
+   [
+    "next (stage|step) is (a|an)[^.]{0,50}(assessment|test)",
+    3.5
+   ],
+   [
+    "(next step|as the next step)[^.]{0,80}(test|assessment)",
+    3.5
+   ],
+   [
+    "(phone|video) screen",
+    3.5
+   ]
+  ],
+  "none": [
+   [
+    "free trial|post your job|publish a vacancy to|screen cvs automatically",
+    4.5
+   ],
+   [
+    "podcast|our (show|blog|magazine|newsletter)",
+    4.5
+   ],
+   [
+    "(^|[^a-z])demo([^a-z]|$)|walkthrough|applicant tracking system|waiting list",
+    4.5
+   ],
+   [
+    "supplier|tender|procurement|vendor|your proposal",
+    8
+   ],
+   [
+    "apartment|tenant|landlord|letting",
+    8
+   ]
+  ]
+ },
+ "extra": {},
+ "bench": {
+  "own": {
+   "n": 60,
+   "confident_wrong": 0,
+   "wrong": [],
+   "kinds": {
+    "applied": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "said": 5,
+     "real": 9,
+     "hits": [
+      "en01",
+      "en02",
+      "en04",
+      "en05",
+      "hn14"
+     ],
+     "missed": []
+    },
+    "rejected": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "said": 12,
+     "real": 14,
+     "hits": [
+      "en06",
+      "en07",
+      "en09",
+      "en10",
+      "en11",
+      "en30",
+      "en32",
+      "hn01",
+      "hn04",
+      "hn08",
+      "of10",
+      "of18"
+     ],
+     "missed": []
+    },
+    "interview": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "said": 7,
+     "real": 8,
+     "hits": [
+      "en13",
+      "en14",
+      "en15",
+      "en16",
+      "en28",
+      "hn09",
+      "of14"
+     ],
+     "missed": []
+    }
+   }
+  },
+  "tuned": {
+   "n": 129,
+   "confident_wrong": 0,
+   "wrong": [],
+   "kinds": {
+    "applied": {
+     "precision": 1.0,
+     "recall": 0.857,
+     "said": 15,
+     "real": 21,
+     "hits": [
+      "bl01",
+      "bl02",
+      "bl11",
+      "blind211",
+      "blind4_01",
+      "blind5_27",
+      "h204",
+      "h205",
+      "s311",
+      "hoen01",
+      "hoen02",
+      "hoen03",
+      "hxen19",
+      "hyen01",
+      "hyen02"
+     ],
+     "missed": [
+      "hxen07",
+      "hxen15",
+      "hyen03"
+     ]
+    },
+    "rejected": {
+     "precision": 1.0,
+     "recall": 0.923,
+     "said": 22,
+     "real": 26,
+     "hits": [
+      "bl12",
+      "bl13",
+      "bl21",
+      "blind201",
+      "blind209",
+      "blind4_09",
+      "blind5_32",
+      "h201",
+      "h202",
+      "s325",
+      "hoen05",
+      "hoen06",
+      "hoen07",
+      "hoen08",
+      "hoen09",
+      "hxen03",
+      "hxen06",
+      "hxen13",
+      "hyen05",
+      "hyen06",
+      "hyen07",
+      "hyen09"
+     ],
+     "missed": [
+      "hxen10",
+      "hyen08"
+     ]
+    },
+    "interview": {
+     "precision": 1.0,
+     "recall": 0.857,
+     "said": 18,
+     "real": 21,
+     "hits": [
+      "bl22",
+      "bl23",
+      "blind219",
+      "blind220",
+      "blind4_17",
+      "blind5_43",
+      "h206",
+      "h207",
+      "s314",
+      "hoen10",
+      "hoen11",
+      "hoen13",
+      "hxen04",
+      "hxen09",
+      "hxen12",
+      "hxen18",
+      "hyen11",
+      "hyen14"
+     ],
+     "missed": [
+      "hoen12",
+      "hyen12",
+      "hyen13"
+     ]
+    }
+   }
+  },
+  "heldout": {
+   "n": 0,
+   "confident_wrong": 0,
+   "wrong": [],
+   "kinds": {
+    "applied": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "said": 0,
+     "real": 0,
+     "hits": [],
+     "missed": []
+    },
+    "rejected": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "said": 0,
+     "real": 0,
+     "hits": [],
+     "missed": []
+    },
+    "interview": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "said": 0,
+     "real": 0,
+     "hits": [],
+     "missed": []
+    }
+   }
+  }
+ }
+}

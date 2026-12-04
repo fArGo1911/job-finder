@@ -1,0 +1,610 @@
+
+/* Colours: Job Finder's own tokens (dark navy, gold accent; the values below are the source): AppBackground #0A1020,
+   Surface #111E30, ControlSurface #17263A, Border #293D55, TextPrimary #EAF2F8, TextSecondary #A2B8CE, Accent #E8BC57,
+   AccentBright #F5CC69, AccentText #0D1723, StateGood #3F9E5A, StateLimited #D9A21B, StateAttention #E56053. */
+:root{color-scheme:dark;--edge:#6f86a6;--bg:#0a1020;--panel:#111e30;--panel2:#17263a;--line:#293d55;--text:#eaf2f8;--muted:#a2b8ce;
+--faint:#9fb0c2;--accent:#e8bc57;--orange:#e8bc57;--yellow:#f5cc69;--on-accent:#0d1723;--green:#3f9e5a;--green-bg:#12241a;--amber:#d9a21b;--amber-bg:#2a2416;--red:#e56053;
+--red-bg:#2a1618;--grey-bg:#17263a;--header:#0d1727;--line2:#1e2e42;--line3:#3e5a7d;--link:#a9c8ec;--sunk:#0a1322;--deep:#070c17;--text2:#cbdbee;--ok-text:#79d894;--bad-text:#ff9d94;--warn-text:#f0c353;
+--selection:var(--amber-bg);--on-accent-badge:var(--sunk);
+--nav-count-bg:#17263a;--nav-count-ink:#eaf2f8;--nav-count-active-bg:#352c1c;--nav-count-active-ink:#e8bc57}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 "Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+/* Layout after Google Stitch v3 (16 Nov 2026): header, Run bar and tabs as full-width bars; the page itself up to
+   1440 px wide, as in Stitch. --side keeps the bars' content in line with the page at every width. */
+body{--side:max(20px,calc((100% - 1400px) / 2))}
+.wrap{max-width:1440px;margin:0 auto;padding:14px 20px 80px}
+header.top{background:var(--deep);border-bottom:1px solid var(--line);padding:10px var(--side)}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap;min-width:0}
+h1{font-size:20px;font-weight:700;letter-spacing:-.01em;margin:0;color:#fff;white-space:nowrap}
+.when{color:var(--muted);font-size:13px} .when b{color:var(--text);font-weight:600}
+.next{margin:0;color:var(--muted);font-size:14px}
+#next a.due{color:var(--bad-text);font-weight:600;background:rgba(229,96,83,.18);padding:1px 8px;border-radius:4px;white-space:nowrap}
+.hdr-right{display:flex;align-items:center;gap:8px;margin-left:auto} .hdr-right .when{margin-right:4px;white-space:nowrap}
+.hdr-right .btn{padding:5px 11px} .hdr-right[hidden]{display:none}
+.toprow>#ctl{flex:0 1 auto;min-width:0} .toprow>.brand{flex:1 1 300px;flex-wrap:nowrap} .toprow .next{min-width:0}
+/* workflow stage 2: New matches in level groups, the other lists as one line at the foot, 'Showing only' */
+.lvlhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 0 6px;padding-bottom:5px;border-bottom:1px solid var(--line2)}
+.lvlhead h4.grp{margin:0} .lvlbtns{display:flex;gap:6px;align-items:center} .lvlbtns a{cursor:pointer;color:var(--muted);font-size:13px;margin-right:6px}
+h5.grp{margin:12px 0 4px;color:var(--muted);font-size:14px;font-weight:600}
+.showmore{display:flex;width:100%;justify-content:center;padding:10px;font-size:14px}
+.otherline{margin:22px 0 4px;padding-top:12px;border-top:1px solid var(--line2);color:var(--muted);font-size:14px;line-height:1.7}
+.otherline a{cursor:pointer;color:var(--accent);white-space:nowrap} .otherline b{color:var(--text);white-space:nowrap}
+.onlyline{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0;padding:7px 12px;border:1px solid var(--accent);border-radius:8px;background:color-mix(in srgb,var(--accent) 8%,transparent);font-size:14px}
+.onlyline[hidden]{display:none} .onlyline a{cursor:pointer;color:var(--accent);font-weight:600}
+/* workflow stage 3: apply tools in the open on Saved; Needs you; e-mails already dealt with folded */
+.actions.tools{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line2)} .card>.research{margin:6px 0 0}
+details.mdone{margin-top:10px} details.mdone>summary{cursor:pointer;color:var(--muted);font-size:14px;margin-bottom:8px}
+.mrow .mailacts label{display:inline-flex;gap:5px;align-items:center} .mrow .mailacts input[type=date]{padding:3px 6px;border-radius:6px;border:1px solid var(--edge);background:var(--sunk);color:var(--text)}
+#advn:not(:empty){margin-left:4px;color:var(--accent);font-weight:650}
+/* workflow stage 1: five tabs, Statistics, Find any job; New jobs' sub-tabs at the top of the filter panel */
+.tabsin{display:flex;flex:1;justify-content:space-between;align-items:stretch;gap:0 4px;min-width:0}
+.tab.quiet svg{width:14px;height:14px;margin-right:6px}
+/* version 3: the three daily steps numbered, a tick when a step is done, Recruiters set apart, one guidance line */
+.tab .stepno{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-right:7px;border-radius:50%;border:1px solid var(--line3);font-size:12px;font-weight:700;color:var(--text)}
+.tab.on .stepno{background:var(--accent);border-color:var(--accent);color:var(--on-accent-badge)}
+.tab .tick{margin-left:6px;color:var(--green);font-weight:700}
+.skiplink{position:absolute;left:8px;top:-80px;z-index:200;padding:10px 16px;border-radius:8px;background:var(--panel2);color:var(--text);border:2px solid var(--accent);font-weight:600;text-decoration:none}.skiplink:focus{top:8px}
+.tgroup .opt{align-self:center;background:none;border:0;border-radius:6px;margin:0 6px 0 -2px;padding:4px 6px;min-height:28px;color:var(--muted);font:inherit;font-size:12px;font-weight:400;cursor:pointer;text-decoration:underline}
+.tab.sep{margin-left:14px;padding-left:14px;border-left:1px solid var(--line)}
+.guide{display:flex;align-items:flex-start;gap:8px;margin:0 0 10px;padding:9px 6px 9px 14px;border-radius:8px;background:var(--sunk);border:1px solid var(--line2);font-size:15px;color:var(--text)}
+.guide:empty{display:none} .guide b{color:var(--accent)} .guide .tiptext{flex:1;min-width:0}
+.guide .tipx{flex:none;min-width:44px;min-height:44px;margin:-9px 0;background:none;border:0;color:var(--muted,var(--text));font-size:22px;line-height:1;cursor:pointer;border-radius:8px} .guide .tipx:hover,.guide .tipx:focus-visible{background:var(--line2);color:var(--text)}
+.stepdone{margin:16px 0 4px;padding:10px 14px;border-radius:8px;background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.3);color:var(--text);font-size:15px}
+.stepdone a{cursor:pointer;color:var(--accent);font-weight:600}
+/* version 3 stage B: the Next line, the hint on an Apply card */
+.next b{color:var(--text)} .next .nextgo{margin:0 2px 0 6px;padding:2px 10px;font-size:13px;vertical-align:baseline}
+/* the notification bell: a count (red while something is due or wrong) and a list with a button per row */
+.bellwrap{position:relative;display:inline-flex} .bell{position:relative;padding:6px 9px}
+.bell svg{width:18px;height:18px;margin:0} #belln:not(:empty){position:absolute;top:-6px;right:-7px;min-width:18px;padding:0 5px;border-radius:9px;background:var(--accent);color:var(--on-accent-badge);font-size:11.5px;font-weight:700;line-height:18px;text-align:center}
+#belln.urgent{background:var(--red);color:var(--on-accent)}
+.bellpanel{position:absolute;right:0;top:calc(100% + 8px);width:500px;max-height:480px;overflow:auto;z-index:50;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 26px rgba(0,0,0,.6)}
+.bellpanel[hidden]{display:none} .bellhead{padding:6px 10px 8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line2)}
+.bellrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;border-bottom:1px solid var(--line2);font-size:14px}
+.bellrow:last-child{border-bottom:0} .bellrow.urgent{border-left:3px solid var(--red);padding-left:9px} .bellrow b{color:var(--text)}
+.bellacts{display:flex;gap:6px;flex:none} .bellpanel .when{padding:10px}
+.applyhint{margin:8px 0 0;padding:7px 12px;border-radius:6px;background:color-mix(in srgb,var(--accent) 8%,transparent);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);font-size:14px}
+.applyhint .btn{margin-left:8px}
+.conn b.ok{color:var(--ok-text)} .conn b.bad{color:var(--bad-text)} .conn .words-add input{flex:1;max-width:340px}
+.connout{white-space:pre-wrap;font-size:13px;margin:8px 0 0;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--sunk);max-height:220px;overflow:auto}
+.connout.ok{border-color:rgba(63,158,90,.45)} .connout.bad{border-color:rgba(229,96,83,.45);color:var(--bad-text)}
+input.repday{width:64px;padding:3px 6px;margin:0 4px;border-radius:6px;border:1px solid var(--edge);background:var(--sunk);color:var(--text)}
+.subtabs{display:flex;align-items:stretch;gap:2px;border-bottom:1px solid var(--line2);margin:-4px 0 2px} .subtabs:empty{display:none}
+.subtabs .tab{padding:6px 8px 7px;font-size:13.5px}
+.findwrap{position:relative;display:flex;align-items:center;margin:0 0 0 12px}
+.findwrap svg{position:absolute;left:10px;width:14px;height:14px;color:var(--muted);pointer-events:none}
+.findwrap input#find{width:230px;padding:5px 10px 5px 30px;font-size:13.5px}
+.findres{position:absolute;right:0;top:calc(100% + 4px);width:480px;max-height:440px;overflow:auto;z-index:40;padding:4px;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 22px rgba(0,0,0,.55)}
+.findres a{display:block;padding:7px 10px;border-radius:6px;color:var(--text);cursor:pointer;text-decoration:none} .findres a:hover,.findres a.sel{background:var(--panel2)}
+.findres a span{display:block;color:var(--muted);font-size:12.5px} .findres p{margin:6px 10px;color:var(--muted);font-size:13px}
+.findres .ffoot{border-top:1px solid var(--line2);margin-top:4px;padding-top:4px} .findres .ffoot a{color:var(--accent)}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px;align-items:stretch}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 12px;cursor:pointer;text-align:left;color:inherit;font:inherit;display:flex;align-items:baseline;gap:7px}
+.tile:hover{border-color:var(--accent)}
+.tile b{font-size:19px;font-weight:650;line-height:1.1}
+.tile span{color:var(--muted);font-size:13px}
+.tile.cov{cursor:default;flex:1;flex-wrap:wrap;gap:4px 14px} .tile.cov b{font-size:13px;font-weight:600} .tile.cov .cov{display:flex;flex-wrap:wrap;gap:2px 14px}
+.actions.sub{margin-top:6px;flex-wrap:wrap}
+.cov i{display:inline-block;font-style:normal;font-size:12px;color:var(--muted);margin:0 10px 2px 0;white-space:nowrap}
+.cov i em{font-style:normal;color:var(--text);font-weight:600}
+nav.tabs{display:flex;justify-content:space-between;align-items:stretch;gap:0 4px;flex-wrap:wrap;background:var(--deep);border-bottom:1px solid var(--line);padding:0 calc(var(--side) - 8px)}
+.tgroup{display:flex;align-items:stretch;gap:1px;flex-wrap:wrap;min-width:0} .tgroup.pages{border-left:1px solid var(--line);padding-left:6px;gap:2px;margin-left:auto}
+.tab{background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);font:inherit;font-size:14px;font-weight:500;padding:10px 4px 9px;cursor:pointer;margin-bottom:-1px;white-space:nowrap;display:inline-flex;align-items:center}
+.tab:hover{color:var(--text);background:color-mix(in srgb,var(--panel2) 50%,transparent)} .tab.on{color:var(--accent);border-bottom-color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,transparent);font-weight:600}
+.tab .n{display:inline-block;min-width:22px;margin-left:5px;padding:0 5px;border-radius:10px;background:var(--nav-count-bg);border:1px solid var(--line);color:var(--nav-count-ink);font-size:12px;font-weight:500;text-align:center;line-height:18px}
+.tab.on .n{background:var(--nav-count-active-bg);border-color:color-mix(in srgb,var(--accent) 40%,transparent);color:var(--nav-count-active-ink)}
+.fpanel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin:12px 0;display:flex;flex-direction:column;gap:8px}
+.fpanel.bare{background:none;border:0;padding:0} .fpanel.bare .sortlbl{display:none} .fpanel.bare .status:has(#showing:empty){display:none}
+.fpanel select,.fpanel input[type=search],.fpanel .btn{padding:6px 10px} .filters select{max-width:185px} .filters #f-intl{max-width:205px} .fpanel .btn.small{font-size:14px;padding:3px 10px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.qwrap{flex:1 1 190px;min-width:190px;position:relative;display:flex} .qwrap input{flex:1;min-width:0;padding-left:32px!important}
+.qwrap svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--muted);pointer-events:none}
+select,input[type=search],.btn{font:inherit;font-size:14px;color:var(--text);background:var(--panel);border:1px solid var(--edge);border-radius:8px;padding:8px 11px}
+:where(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=color]):not([type=button]):not([type=submit]):not([type=hidden]),textarea){font:inherit;font-size:14px;color:var(--text);background:var(--panel);border:1px solid var(--edge);border-radius:8px;padding:7px 10px}
+:where(input,textarea)::placeholder{color:var(--faint)}
+select:focus,input:focus,.btn:focus-visible,.tab:focus-visible,.tile:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+/* V5-21: one focus ring for every control: 2 px in the accent colour, 2 px outside it so it shows on a gold fill too; no rule switches it off */
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* V5-16: no clickable control is under 24 x 24 px (the number buttons and the tick boxes have their own larger rules) */
+button,[role=button],summary,.chip a,.chip button{min-width:24px;min-height:24px}
+/* R128-1: the same 24 px rule for every list or filter link, link made a button, and tick box (one rule, not one per element): a link stays in its line but is 24 px high and centred; a tick box is drawn 24 x 24 */
+a[href],a[role=button],a[data-tab],a[data-stab],a[data-act],a:not([href]),span[tabindex="0"]{display:inline-flex;align-items:center;min-height:24px;min-width:24px}
+input[type=checkbox],input[type=radio]{width:24px;height:24px;min-width:24px;min-height:24px}
+.chip a[role=button],.chip a[data-lkdel],.chip a[data-pdel],.chip a[data-unword]{display:inline-flex;align-items:center;justify-content:center}
+/* V5-19: the match word under the score */
+.scwrap{flex:none;display:grid;justify-items:center;align-content:start;gap:3px;width:68px}.scword{font-size:12px;line-height:1.2;color:var(--muted);text-align:center;overflow-wrap:anywhere}
+/* V5-17: the label above each field of Add a job */
+.ajl{display:block;margin:10px 0 3px;font-size:13px;font-weight:600;color:var(--text)}
+.btn{cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap} .btn:hover{border-color:var(--accent);text-decoration:none}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:650} .btn.primary:hover{background:var(--yellow)}
+.btn.ghost{background:var(--panel2);border-color:var(--line);color:var(--text)} .btn.ghost:hover{border-color:var(--accent);background:var(--panel)}
+.btn.small.rlink{background:transparent;border-color:transparent} .btn.small.rlink:hover{background:var(--panel2);border-color:var(--line)}
+.btn.small{font-size:14px;padding:3px 10px}
+.mailacts{display:flex;flex-direction:column;gap:6px;align-items:flex-start} .mailacts .btn{white-space:normal;text-align:left;max-width:260px}
+.btn.primary .when,.btn.on.primary .when,.btn.primary small{color:var(--on-accent)} .btn.on{background:var(--selection);border-color:var(--accent);color:var(--yellow)} .btn.on.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn svg{width:15px;height:15px;flex:none}
+.adv{display:none;gap:10px;flex-wrap:wrap;align-items:center;padding-top:8px;border-top:1px solid var(--line2)}
+.adv.open{display:flex} .adv label{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.status{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:13px;min-height:22px}
+.status #showing{font-size:14px} .sortlbl{font-size:13px;color:var(--muted);margin-right:-6px}
+.status a{cursor:pointer}
+/* Job cards after Google Stitch v3 (stage 2, 16 Nov 2026): score ring, 18 px title, 16 px employer, chips on one line,
+   summary bar, Why it fits / Check before applying panel, coloured I applied / Reject, Full assessment in two columns */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:0 0 12px;transition:border-color .15s}
+.card:hover{border-color:var(--line3)}
+.card .head{display:flex;gap:12px;align-items:flex-start} .hinfo{flex:1;min-width:0}
+.score{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:17px;border:2px solid var(--line3);color:var(--muted);background:color-mix(in srgb,var(--panel2) 25%,transparent)}
+.q-E .score,.q-G .score{border-color:var(--green);color:var(--ok-text);background:rgba(63,158,90,.12)}
+.q-P .score{border-color:var(--amber);color:var(--warn-text);background:rgba(217,162,27,.12)} .q-M .score{border-style:dashed}
+.card h3{margin:0;font-size:18px;font-weight:600;line-height:1.35;overflow-wrap:anywhere} .card h3 a{color:var(--text)}
+.emp{display:flex;align-items:baseline;gap:2px 10px;flex-wrap:wrap;margin-top:3px;line-height:1.35}
+.ename{font-size:16px;font-weight:600;color:var(--text2);overflow-wrap:anywhere}
+.emp .know{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:500;color:var(--ok-text);white-space:nowrap} .emp .know svg{width:14px;height:14px;align-self:center}
+.meta{color:var(--muted);font-size:13px;margin-top:4px} .meta b{color:var(--text);font-weight:550}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.chip{display:inline-flex;align-items:center;font-size:13px;font-weight:500;line-height:1.5;padding:0 8px;border-radius:4px;background:var(--panel2);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.tailor{position:fixed;top:0;right:0;bottom:0;width:min(560px,100vw);background:var(--panel,var(--panel));border-left:1px solid var(--line,var(--line));box-shadow:-8px 0 30px rgba(0,0,0,.5);z-index:60;overflow:auto;padding:16px 20px}
+.tailor[hidden]{display:none}@media(max-width:600px){.sortbox{flex-wrap:wrap;max-width:100%}.chip{white-space:normal;max-width:100%}.tailor{left:0;width:auto;padding:12px 14px}.tlbtns .btn{flex:1 1 auto}}.tlhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.stabs{display:flex;gap:6px 18px;flex-wrap:wrap;margin:10px 0}.sgroup{display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center}.sgh{font-size:.85em;opacity:.9;margin-right:2px}.slevel{display:inline-flex;gap:6px;margin-top:6px}#s-next{margin:8px 0;padding:8px 12px;border:1px solid var(--line,var(--line));border-radius:6px}#s-next ol{margin:6px 0 0 18px;padding:0}.lkdir{display:flex;gap:6px;margin:8px 0}.lkf{display:block;margin:10px 0}.lkf input{width:100%;box-sizing:border-box}
+.pastebox{display:block;width:100%;box-sizing:border-box;font:inherit}.pastesteps label{display:block;margin-bottom:4px}.tailor{max-width:100vw;box-sizing:border-box;overflow-x:hidden}@media(max-width:600px){.tlsteps{flex-wrap:wrap}.tlsteps li{flex:1 1 30%;min-width:0}.tailor textarea,.tailor input[type=text]{max-width:100%;box-sizing:border-box}}.tailor .tlbody{min-width:0;overflow-wrap:anywhere}.tlsteps{display:flex;gap:6px;list-style:none;margin:8px 0 4px;padding:0}.tlsteps li{flex:1;padding:6px 10px;border:1px solid var(--line,var(--line));border-radius:6px;font-size:14px;color:var(--muted,var(--muted))}.tlsteps li.now{border-color:var(--accent,var(--accent));color:var(--accent,var(--accent));font-weight:700}.tlsteps li.past{color:var(--text,var(--text))}.tlpromise{margin:4px 0 10px}.tailored-card{margin:6px 0;padding:8px 10px;border:1px solid var(--accent,var(--accent));border-radius:6px}
+.tlprog{font-size:13px;color:var(--muted,var(--muted))}.tlbar{height:5px;background:var(--panel2,var(--panel2));border-radius:3px;margin:6px 0 14px;overflow:hidden}.tlbar i{display:block;height:100%;background:var(--accent,var(--accent))}
+.tlq h3{font-size:22px;line-height:1.3;margin:8px 0}.tlsaved{margin:10px 0;padding:10px;border:1px solid var(--line,var(--line));border-radius:6px}
+.tailor .btn{max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:left}.tailor{overflow-x:hidden}
+.fbstoryset{min-width:0;margin:6px 0}.fbstoryset label{display:block;margin:8px 0}.fbstoryset textarea{display:block;width:100%;box-sizing:border-box;min-height:64px;margin-top:4px}
+.tlbtns{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tlbtns .btn{padding:10px 14px;font-size:15px}.tlbtns kbd{border:1px solid var(--line,var(--line));border-radius:3px;padding:0 5px;margin-right:4px;font-size:12px}
+.tlw{display:block;font-size:13px;color:var(--muted,var(--muted));margin-top:8px}.tlw input{display:block;width:100%;margin-top:4px;padding:8px}.tlnav{margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tlchanges li{margin:4px 0}.tlprev{border-left:3px solid var(--accent,var(--accent));padding:2px 12px;margin:10px 0;background:var(--panel2,var(--panel2))}.tlprev p{margin:6px 0}.tltitle{display:inline;font-size:18px;margin:0}
+.cvrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}.cvrow .btn.on{border-color:var(--accent);color:var(--accent)}
+button.chipbtn{font:inherit;font-size:13px;font-weight:500;cursor:pointer;text-decoration:underline dotted}
+.chip.good{background:rgba(63,158,90,.15);border-color:rgba(63,158,90,.35);color:var(--ok-text)}
+.chip.warn{background:rgba(217,162,27,.15);border-color:rgba(217,162,27,.35);color:var(--warn-text)}
+.chip.bad{background:rgba(229,96,83,.15);border-color:rgba(229,96,83,.35);color:var(--bad-text)}
+.chip.new{background:color-mix(in srgb,var(--accent) 12%,transparent);border-color:color-mix(in srgb,var(--accent) 35%,transparent);color:var(--accent)}
+.whyrow{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--muted)} .whyrow b{margin-right:3px}
+.whyrow .btn.on{background:rgba(229,96,83,.15);border-color:rgba(229,96,83,.5);color:var(--bad-text)} .whyrow .btn.on::after{content:"\2713"}
+#teachbox{max-width:760px} .teach-track{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:4px 0 12px} #teach-bar{height:100%;background:var(--accent);width:0} #teach-card{min-height:160px} .teach-text{white-space:pre-line;max-height:220px;overflow:auto;font-size:13px}
+.sum{margin:12px 0 0;padding:7px 12px;font-size:15px;color:var(--text2);background:color-mix(in srgb,var(--sunk) 50%,transparent);border-left:2px solid var(--accent);border-radius:4px}
+.sum.thin{border-left-color:var(--amber)} .sum .rev{color:var(--warn-text)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;margin-top:10px;padding:10px 14px;background:var(--sunk);border:1px solid var(--line2);border-radius:6px}
+.cols h4{margin:0 0 5px;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.fit h4{color:var(--ok-text)} .con h4{color:var(--warn-text)}
+.fpopen{cursor:pointer} .fitpanel{margin-top:8px;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:6px} .fitpanel .fpgroup{margin-top:8px} .fitpanel li{padding-left:0} .fitpanel li:before{display:none} .fitpanel .short{font-style:italic} .fitpanel .fpsrc{margin-left:6px;font-size:12px} .fpform{margin:6px 0} .fpform textarea{display:block;width:100%}
+.cols ul{margin:0;padding:0;list-style:none} .cols li{position:relative;padding-left:16px;margin:3px 0;font-size:15px;color:var(--text)}
+.cols li:before{content:"";position:absolute;left:2px;top:10px;width:6px;height:6px;border-radius:50%}
+.fit li:before{background:var(--green)} .con li:before{background:var(--amber)}
+.cols .none{color:var(--faint);font-size:15px}
+.actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.actions .grow{flex:1} .card .actions .btn:not(.small){padding:6px 12px}
+.btn.ok:hover{border-color:var(--green);background:rgba(63,158,90,.2)}
+/* 18 Nov 2026 (the owner): green means DONE. I applied sat green before you had applied, so it looked already pressed; it is now
+   neutral until you press it and turns green only once recorded (.on). */
+.btn.danger{color:var(--bad-text);border-color:rgba(229,96,83,.4);background:rgba(229,96,83,.08)} .btn.danger:hover{border-color:var(--red);background:rgba(229,96,83,.2)}
+.btn.ok.on{background:rgba(63,158,90,.28);border-color:var(--green);color:var(--ok-text)} .btn.danger.on{background:rgba(229,96,83,.28);border-color:var(--red);color:var(--bad-text)}
+.btn.fullbtn{background:color-mix(in srgb,var(--panel2) 70%,transparent);border-color:#2b4060;color:var(--text)} .btn.fullbtn:hover{border-color:var(--accent)}
+.fullbtn svg{transition:transform .15s} .card.open .fullbtn svg{transform:rotate(180deg)}
+.card.folded{background:var(--sunk);border-style:dashed} .card.folded h3 a{color:var(--faint);text-decoration:line-through}
+.card.folded .ename{color:var(--faint)} .card.folded .score{opacity:.7}
+.more{display:none;margin-top:12px;padding:14px 14px 4px;background:#0a111d;border:1px solid var(--line2);border-bottom:0;border-radius:6px 6px 0 0;font-size:14px;color:var(--text)}
+.card.open .more{display:block}
+.card .more.more2{margin-top:0;padding:0 14px 12px;border-top:0;border-bottom:1px solid var(--line2);border-radius:0 0 6px 6px}
+.dcols{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start} .dcol{display:flex;flex-direction:column;gap:10px;min-width:0}
+.dsec{background:var(--panel);border:1px solid var(--line2);border-radius:6px;padding:10px 12px}
+.dsec h5{margin:0 0 8px;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.dsec p{margin:0 0 6px;font-size:14px;line-height:1.55;color:var(--text2)} .dsec p:last-child{margin-bottom:0} .dsec p.when{font-size:12.5px;color:var(--muted);margin-top:6px}
+.pk{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line2)} .pk:last-child{border-bottom:0}
+.pk b{color:#fff;font-weight:600} .pk .pos{font-size:13px;color:var(--muted)} .pk .when{font-size:12px} .pk .btn{flex:none}
+.calc{background:#080d17;border:1px solid #1c2c40;border-radius:4px;padding:8px 10px;font:13px/1.6 Consolas,"Cascadia Mono",monospace;color:var(--text)}
+.calc .cstep{color:var(--warn-text)} .calc .final{color:var(--accent)}
+.dtable{width:100%;border-collapse:collapse;font-size:13.5px} .dtable td{padding:6px 8px;border-bottom:1px solid var(--line2);vertical-align:top;overflow-wrap:anywhere}
+.dtable tr:last-child td{border-bottom:0} .dtable td:first-child{color:var(--muted);width:34%}
+.more2 .actions.sub{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line2);gap:6px}
+.dlabel{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.empty{border:1px dashed var(--line);border-radius:12px;padding:38px 20px;text-align:center;color:var(--muted)}
+.empty b{display:block;color:var(--text);font-size:16px;margin-bottom:4px}
+#why a{margin-left:8px;padding:2px 8px;border:1px solid var(--line);border-radius:12px;cursor:pointer;font-size:13px} #why a:hover{border-color:var(--accent)}
+.rules td.off{opacity:.5}
+.pick{width:16px;height:16px;margin:15px 2px 0 0;accent-color:var(--accent);cursor:pointer;flex:none}
+.card.picked{border-color:var(--accent)}
+.bulk{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--header);border:1px solid var(--accent);border-radius:10px;padding:8px 12px;margin:8px 0}
+.bulk a{cursor:pointer;color:var(--accent)}
+.track{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:10px;padding:8px 10px;border-radius:8px;background:var(--panel2);font-size:13px;color:var(--muted)}
+.track select,.track input{background:var(--bg);color:var(--text);border:1px solid var(--edge);border-radius:6px;padding:4px 6px;font:inherit}
+.track .note{flex:1;display:flex;gap:6px;align-items:center;min-width:220px} .track .note input{flex:1}
+h4.grp{margin:18px 0 6px;color:var(--accent);font-size:15px}
+#next a{cursor:pointer;color:var(--accent)} #next a.due{color:var(--bad-text)}
+.pbtns{display:flex;gap:8px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:4;background:var(--bg);padding:8px 0}
+.padv{margin-top:18px;border-top:2px solid var(--line2);padding-top:10px} .padv>summary{cursor:pointer}
+.plist{border-top:1px solid var(--line2);padding:8px 0} .plist summary{cursor:pointer} .plist .words{margin-top:8px}
+
+.preview{background:var(--panel);border:1px solid var(--accent);border-radius:10px;padding:10px 14px;margin:6px 0 10px;font-size:14px}
+.preview ul{margin:4px 0;padding-left:18px;font-size:13px;color:var(--muted)}
+.prof .words-add{margin-top:6px}
+.snum{width:64px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:2px 6px;font:inherit}
+.afrep{margin:4px 0 22px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.afrep h3{margin-top:0} .repbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.repdates{margin-left:auto;font-size:14px} .repdates input{background:var(--panel2);color:var(--text);border:1px solid var(--edge);border-radius:6px;padding:3px 6px;font:inherit}
+.mailin{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:3px 6px;font:inherit;font-size:13px;width:150px}
+h2.toolstats{margin:34px 0 4px;padding-top:16px;border-top:1px solid var(--line);font-size:20px}
+@media print{body.printrep .mine>*:not(.afrep),body.printrep #techbox,body.printrep .afrep .repbar,body.printrep .afrep .mbtns,
+body.printrep header,body.printrep footer,body.printrep .status,body.printrep #runinfo,body.printrep #guide,
+body.printrep .afrep p.problem{display:none!important} body.printrep .afrep{border:0;padding:0}}
+.advert{margin:12px 0 4px;padding:14px 18px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);
+max-height:70vh;overflow:auto;font-size:15px;line-height:1.55} .advert p{margin:0 0 8px} .advert h5{margin:12px 0 4px;font-size:15px}
+.advert ul{margin:0 0 8px 20px;padding:0} .advert li{margin:2px 0} .adhead{display:flex;gap:10px;align-items:baseline;margin-bottom:8px}
+.adhead a{margin-left:auto;color:var(--accent)}
+.draft{margin:10px 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
+.draft h4{margin:0 0 6px} .draft textarea{width:100%;box-sizing:border-box;background:var(--panel);color:var(--text);border:1px solid var(--line);
+border-radius:8px;padding:8px;font:inherit;font-size:14px;line-height:1.45} a.drafta{cursor:pointer;color:var(--accent)}
+.pswitch{display:block;margin:6px 0;font-size:14px} .pswitch input{accent-color:var(--accent);margin-right:6px}
+.prof select{background:var(--panel2);color:var(--text);border:1px solid var(--edge);border-radius:6px;padding:4px 6px;font:inherit}
+.problem{margin:10px 0;padding:9px 13px;border-radius:9px;background:var(--red-bg);border:1px solid var(--red);font-size:13.5px} .problem a{color:var(--yellow)}
+.whybox{display:flex;gap:8px;margin:6px 0} .whybox input{flex:0 1 420px;background:var(--panel2);color:var(--text);border:1px solid var(--edge);border-radius:8px;padding:7px 10px;font:inherit}
+.words-add{display:flex;gap:8px;margin:6px 0 10px} .words-add input{flex:0 1 320px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit}
+.words{display:flex;flex-wrap:wrap;gap:6px} .words a{cursor:pointer;margin-left:4px;font-weight:700}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--accent);border-radius:10px;padding:10px 14px;font-size:14px;display:none;gap:12px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.45);z-index:9}
+.toast.show{display:flex} .toast a{cursor:pointer;font-weight:600}
+/* AZ3-W2: Undo comes before the reason buttons in the page (the first Tab after a Reject reaches it); the order of the line on screen stays: message, reasons, Undo */
+.toast #why{order:1} .toast #undo{order:2}
+.toast .tl{background:none;border:0;padding:2px 4px;font:inherit;font-weight:600;color:var(--accent);text-decoration:underline;cursor:pointer;border-radius:4px}
+details.diag{margin-top:44px;border-top:1px solid var(--line);padding-top:18px}
+details.diag>summary{cursor:pointer;font-weight:600;color:var(--muted);font-size:15px} details.diag[open]>summary{color:var(--text)}
+.diag h3{font-size:15px;margin:22px 0 8px} .diag ul{margin:0;padding-left:20px;color:var(--muted);font-size:13.5px} .diag li{margin:3px 0}
+.diag li.ok{color:var(--ok-text)} .diag li.warn{color:var(--warn-text)} .diag li.bad{color:var(--bad-text)}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 28px}
+.diag table{border-collapse:collapse;width:100%;font-size:13px;margin-top:6px} .diag th,.diag td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.diag th{color:var(--muted);font-weight:600} .links a{display:inline-block;margin:3px 6px 3px 0;padding:4px 10px;border:1px solid var(--line);border-radius:14px;font-size:13px}
+footer{margin-top:30px;color:var(--faint);font-size:12.5px}
+.liline{margin:4px 0 0;color:var(--muted);font-size:13.5px} .liline b{color:var(--text);font-weight:600}
+.card.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.sfbar{display:flex;flex-wrap:wrap;gap:8px 28px;margin:4px 0 12px;align-items:center}
+.fgroup{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}
+.fchip{font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer}
+.fchip:hover{border-color:var(--accent)} .fchip.on{background:var(--yellow);border-color:var(--yellow);color:var(--on-accent)}
+.reasons{margin:6px 0;padding-left:18px;color:var(--text)} .reasons li{margin:3px 0}
+button.mtile.act{font:inherit;color:inherit;text-align:left;cursor:pointer} button.mtile.act:hover{border-color:var(--yellow)}
+.backbtn{margin:0 10px 0 0;white-space:nowrap;border-color:var(--yellow);color:var(--yellow);font-weight:600} .backbtn[hidden]{display:none}
+button.bar.act{font:inherit;color:inherit;background:none;border:0;border-radius:6px;text-align:left;width:100%;cursor:pointer;padding:0} button.bar.act:hover{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.cellact,.linkbtn{font:inherit;color:var(--yellow);background:none;border:0;border-bottom:1px dotted var(--yellow);cursor:pointer;padding:0 2px;font-weight:600} .cellact:hover,.linkbtn:hover{color:var(--text)}
+.cellact{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}      /* R98-5: a number button is a 44 x 44 px target */
+.mtile .showit{display:block;font-style:normal;font-size:12px;color:var(--accent);margin-top:4px}
+.probrow{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:4px 0} .probrow .prob{flex:1;min-width:280px;border:0}
+.probacts{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding-top:6px} .probmsg{font-size:13px;color:var(--muted)}
+.mtiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0 12px} .mtiles.m5{grid-template-columns:repeat(5,1fr)} .mtiles.m7{grid-template-columns:repeat(4,1fr)} .mtiles.m6{grid-template-columns:repeat(6,1fr)}
+.mtile{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.mtile b{display:block;font-size:24px;color:var(--yellow)} .mtile span{color:var(--muted);font-size:13px}
+.mbtns{margin:4px 0 14px;display:flex;gap:8px;flex-wrap:wrap}
+.mcols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.mine h3{font-size:15px;margin:18px 0 8px;color:var(--accent)}
+.bars .bar{display:grid;grid-template-columns:150px 1fr 40px;gap:8px;align-items:center;font-size:13px;margin:3px 0}
+.bars i{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--faint),var(--yellow))} .bars b{color:var(--text)}
+table.act{width:100%;border-collapse:collapse;font-size:13.5px} table.act th{text-align:left;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);padding:5px 6px}
+table.act td{border-bottom:1px solid var(--line);padding:5px 6px}
+@media (max-width:860px){.mtiles,.mtiles.m5,.mtiles.m6,.mtiles.m7{grid-template-columns:repeat(2,minmax(0,1fr))}.mtile{min-width:0;overflow-wrap:anywhere}.mcols{grid-template-columns:1fr}}
+@media print{body{background:#fff;color:#000}.ctl,.filters,.adv,.keys,.tabs,.tiles,.liline,.hdr-right,.bellwrap,#guide,
+.card .actions,.card .btn,.research,#ctl,details,footer,.mbtns{display:none!important} .card,.card .when,.card .muted,.tile span{color:#000}
+ .mtile,table.act td,table.act th{border-color:#999;color:#000} .mtile b{color:#000} .mine h3{color:#000}}
+.tile.cov .city b{font-size:13px;margin:0}.city{margin:3px 0;font-size:13px}.city em{font-style:normal;font-weight:700}.city span{color:var(--faint)}
+.card.moved{opacity:.6}.card.moved:hover{opacity:1}
+.research{margin-top:8px;font-size:13px;color:var(--muted);display:flex;gap:4px 6px;flex-wrap:wrap;align-items:center}
+.research .btn{color:var(--muted)} .research .btn:hover{color:var(--text)}
+.covtiles{display:flex;gap:8px;margin:8px 0}
+#runinfo>summary b{color:var(--text);font-weight:650}
+.sortbox{display:flex;align-items:center;gap:12px} .status .keys{margin:0;cursor:help;text-decoration:underline dotted}
+.keys{margin:6px 0 0;color:var(--faint);font-size:12.5px} .keys kbd{background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:0 5px;font:inherit;font-size:11.5px;color:var(--muted)}
+#imports tr.bad td:first-child{box-shadow:inset 3px 0 0 var(--red)} #imports tr.warn td:first-child{box-shadow:inset 3px 0 0 var(--amber)}
+#imports tr.ok td:first-child{box-shadow:inset 3px 0 0 var(--green)}
+@media (max-width:860px){.cols{grid-template-columns:1fr}.more dl{grid-template-columns:1fr}}
+/* Recruiters after Google Stitch v3 (stage 4): three equal-height cards a row, the main action full width, the four
+   links two by two, the longer note folded behind "Notes" */
+.recs .rgroup{display:block}
+.rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rcard{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.rcard:hover{border-color:var(--line3)}
+.rhead{display:flex;gap:8px;align-items:flex-start;justify-content:space-between} .rhead b{font-size:16px;font-weight:600;overflow-wrap:anywhere}
+.rstat{font-size:14px;color:var(--muted)} .rstat b{color:var(--accent)} .rstat b.never,.rstat .old{color:var(--amber)} .rstat b.ok{color:var(--ok-text)}
+.rspec{font-size:14px;color:var(--text2);line-height:1.45}
+.rnotes>summary{cursor:pointer;font-size:13px;color:var(--accent);width:max-content} .rnotes p{margin:4px 0 0;font-size:13.5px;color:var(--muted);line-height:1.45}
+.rknown{display:flex;gap:5px;align-items:baseline;font-size:13.5px;color:var(--ok-text)} .rknown svg{width:14px;height:14px;flex:none;align-self:center} .rknown a{color:var(--ok-text);text-decoration:underline}
+.rfoot{margin-top:auto;display:flex;flex-direction:column;gap:6px;padding-top:6px}
+.rmain{justify-content:center;width:100%}
+.rlinks{display:grid;grid-template-columns:1fr 1fr;gap:6px} .rlinks .btn{justify-content:center;white-space:normal;text-align:center;padding:5px 8px;line-height:1.3}
+.recs>p.when{margin:0}
+/* What I'm looking for after Google Stitch v3 (stage 5): a sticky header with Preview / Save / Discard, grouped panels,
+   the scoring as a grid of number boxes */
+.prof .phead{position:sticky;top:0;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;
+padding:10px 0;background:var(--bg);border-bottom:1px solid var(--line)}
+.prof .phead h3{display:flex;align-items:center;gap:8px;margin:0;font-size:17px;font-weight:600;color:var(--text)} .prof .phead h3 svg{width:17px;height:17px;color:var(--muted)}
+.prof .ppart{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line);scroll-margin-top:90px}
+.prof .ppart h2{margin:0;font-size:18px;font-weight:650;color:var(--accent)} .prof .pnote{margin:0 0 10px} .prof .phead a{cursor:pointer;color:var(--accent)}
+.prof #li-search{margin-top:12px}
+.rmynote{width:100%;margin:6px 0 2px;padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:var(--sunk);color:var(--text);font:inherit;font-size:13px}
+.rmynote:placeholder-shown{border-style:dashed} .rfoot .rmynote{margin:0 0 8px}
+.words.emps .chip{display:inline-flex;align-items:center;gap:0;padding-right:0;overflow:hidden}
+.words.emps .chip a{margin-left:10px;padding:2px 9px;border-left:1px solid rgba(229,96,83,.35);color:var(--accent);cursor:pointer;font-weight:600}
+.prof .phead p.when{margin:2px 0 0} .prof .phead .pbtns{position:static;padding:0;background:none}
+.prof .mcols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.prof .pswitch{font-size:15px;margin:8px 0}
+.padv>summary,.plist>summary{cursor:pointer;padding:6px 0} .padv>summary b{font-size:16px} .padv{margin:0;border-top:0;padding-top:0}
+.plist{border-top:1px solid var(--line2);padding:4px 0} .plist>summary b{font-weight:600} .plist[open]{padding-bottom:10px}
+.plist .words .chip a{cursor:pointer;margin-left:4px;color:var(--muted)} .plist .words .chip a:hover{color:var(--bad-text)}
+.sgrid{display:grid;gap:10px;margin:0 0 6px} .sgrid.s4{grid-template-columns:repeat(4,minmax(0,1fr))} .sgrid.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sbox{display:flex;flex-direction:column;gap:6px;padding:10px 12px;background:var(--sunk);border:1px solid var(--line2);border-radius:6px;font-size:14px;color:var(--text2)}
+.sval{display:flex;align-items:center;gap:8px} .sval em{font-style:normal;color:var(--muted);font-size:13px} .sval small{margin-left:auto;color:var(--faint);font-size:12.5px}
+.sbox .snum{width:76px;padding:5px 8px;font-weight:600}
+.srule{margin:12px 0 8px;padding:10px 14px;background:var(--sunk);border:1px solid var(--line2);border-radius:6px;font-size:15px} .srule b{color:var(--accent)}
+.slevels{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:15px} .slevels .chip{gap:6px;padding:3px 8px} .slevels .snum{width:62px;padding:2px 6px}
+.spanel .pbtns{position:static;background:none;padding:6px 0}
+/* My job search after Google Stitch v3 (stage 3): sections as panels with the title left and their buttons right,
+   one line per e-mail, tables with a header band, jump buttons at the top */
+.mine{display:flex;flex-direction:column;gap:14px}
+.jumps{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.afrep,.mpanel{margin:0;padding:14px 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel);min-width:0}
+.shead{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;margin-bottom:6px}
+.mine .shead h3,.mpanel>h3,.afrep>h3{display:flex;align-items:center;gap:8px;margin:0;font-size:17px;font-weight:600;color:var(--text)}
+.mpanel>h3{margin-bottom:6px} .shead h3 svg{width:17px;height:17px;color:var(--muted);flex:none}
+#st-problems{margin-bottom:14px} .problist{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.prob{border-bottom:1px solid var(--line);padding:6px 2px} .prob summary{cursor:pointer;overflow-wrap:anywhere}
+.prob .pwhen{color:var(--muted);display:inline-block;min-width:118px} .prob .pkind{display:inline-block;min-width:64px;font-size:12px;
+ text-transform:uppercase;letter-spacing:.04em;color:var(--amber)} .prob.err .pkind{color:var(--bad-text)}
+.prob pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12.5px;margin:6px 0 2px;padding:8px 10px;background:var(--bg);
+ border:1px solid var(--line);border-radius:6px;max-height:360px;overflow:auto}
+.shead .mbtns{margin:0;display:flex;gap:6px;flex-wrap:wrap}
+.mine p.when{margin:4px 0 10px;font-size:15px}
+h4.msub{margin:16px 0 8px;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.repbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0;padding:8px 10px;background:var(--sunk);border:1px solid var(--line2);border-radius:6px}
+.repbar .btn{padding:5px 12px} .repdates{color:var(--muted)}
+.replabel{margin:10px 0 8px}
+table.act,table.rtab{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+table.act th,table.rtab th{text-align:left;background:var(--sunk);color:var(--muted);font-size:13px;font-weight:600;padding:8px 12px;border-bottom:1px solid var(--line)}
+table.act td,table.rtab td{padding:8px 12px;border-bottom:1px solid var(--line2);vertical-align:top} table.act tr:last-child td,table.rtab tr:last-child td{border-bottom:0}
+table.act tr:hover td{background:color-mix(in srgb,var(--panel2) 40%,transparent)} table.act th .when{font-weight:400}
+/* one list with thin lines and fixed columns (tidied 16 Nov 2026): date | what | the job | from | buttons */
+.rscroll{overflow-x:auto}
+.rtab{border-collapse:collapse;width:100%}
+.rprow{display:block;width:100%;text-align:left;background:var(--panel);color:var(--text);border:0;border-top:1px solid var(--line2);padding:10px 14px;font:inherit;cursor:pointer}
+.rprow:first-child{border-top:0} .rprow:hover{background:var(--panel2)} .rprow.on{background:var(--panel2);box-shadow:inset 3px 0 0 var(--accent)}
+.rprow .when{display:block;margin-top:2px}
+.rtab th,.rtab td{padding:6px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line2)}
+.rtab th{font-weight:600;color:var(--text2);white-space:nowrap}
+.mrows{display:flex;flex-direction:column;border:1px solid var(--line2);border-radius:8px;overflow:hidden;background:var(--sunk)}
+.mrow{display:grid;grid-template-columns:92px 138px minmax(220px,1.3fr) minmax(170px,1fr) 330px;gap:14px;align-items:center;
+padding:10px 14px;border-top:1px solid var(--line2)} .mrow:first-child{border-top:0} .mrow:hover{background:var(--panel)}
+.mrow .mjob b{font-weight:600} .mrow .mjob .when,.mrow .mfrom{font-size:13px;color:var(--muted)} .mrow .mfrom b{color:var(--text);font-weight:500}
+.mrow .mailacts{flex-wrap:nowrap!important;gap:6px} .mrow .mailacts .btn{white-space:nowrap;max-width:200px;overflow:hidden;text-overflow:ellipsis}
+.mrow .mailacts input[type=date]{width:128px}
+.mdate{font-size:13px;color:var(--muted);white-space:nowrap}
+.kind{justify-self:start;font-size:13px;font-weight:600;padding:2px 10px;border-radius:4px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);white-space:nowrap}
+.kind.k-applied{background:rgba(63,158,90,.15);border-color:rgba(63,158,90,.35);color:var(--ok-text)}
+.kind.k-rejected{background:rgba(229,96,83,.15);border-color:rgba(229,96,83,.35);color:var(--bad-text)}
+.kind.k-unsure{background:transparent;border-style:dashed;color:var(--muted)}
+.kind.k-interview{background:rgba(232,188,87,.12);border-color:rgba(232,188,87,.35);color:var(--accent)}
+.mfrom{min-width:0;overflow-wrap:anywhere} .mfrom b{font-weight:600} .mfrom .when{font-size:13px}
+/* Fixed ledger columns need room for the message, sender and review actions. */
+@media (max-width:1120px){
+#mj-mail .mrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 12px;align-items:start}
+#mj-mail .mrow .kind{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#mj-mail .mrow .mailin{min-width:0;max-width:100%}
+#mj-mail .mrow .mailacts{grid-column:1 / -1;justify-content:flex-start;flex-wrap:wrap!important}
+#mj-mail .mrow .mailacts .btn{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+}
+/* 3 Follow up: one compact row per application (the owner, 16 Nov 2026); the job's name opens the whole card under it */
+/* tidied as a table (the owner, 16 Nov 2026: "make that ledger pretty ... look neat"): one header row, fixed columns,
+   quiet fields that show a border on hover, the stage as a coloured badge, a red bar on a row that is due */
+.aphead,.aplabels{display:grid;grid-template-columns:minmax(0,1.5fr) 150px 122px 140px minmax(0,1fr) 200px;gap:0 16px;align-items:center}
+.aplabels{padding:8px 16px;background:var(--sunk);border-bottom:1px solid var(--line2);font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.approw{border-top:1px solid var(--line2);padding:10px 16px;transition:background .12s} .aplabels+.approw{border-top:0}
+.aplabels span:nth-child(n+3):nth-child(-n+5){padding-left:9px}   /* over the text in the date and note fields */
+.approw:hover{background:var(--panel)} .approw.due{box-shadow:inset 3px 0 0 var(--red)}
+.approw .mjob b{font-weight:600} .approw .mjob .when{font-size:12.5px;margin-top:2px}
+.aphead input,.aphead select{width:100%;min-width:0;padding:5px 8px;border-radius:6px;border:1px solid var(--edge);background:transparent;color:var(--text);font:inherit;font-size:13.5px;cursor:pointer}
+.aphead input:hover,.aphead select:hover{border-color:var(--line);background:var(--sunk)} .aphead input:focus,.aphead select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent);background:var(--sunk);cursor:text}
+.aphead input.empty{color:var(--faint)} .aphead input.fudue{color:var(--bad-text);font-weight:600}
+.aphead input[type=text]::placeholder{color:var(--faint)} .aphead input[type=text]{text-overflow:ellipsis}
+.aphead select.stage{width:auto;max-width:100%;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:600;appearance:none;-webkit-appearance:none;text-align:center}
+.aphead select.stage option{background:var(--sunk);color:var(--text);font-weight:400}
+.stage.s-applied{background:rgba(120,160,210,.14);border-color:rgba(120,160,210,.3);color:var(--link)}
+.stage.s-interview{background:rgba(232,188,87,.13);border-color:rgba(232,188,87,.35);color:var(--accent)}
+.stage.s-offer{background:rgba(63,158,90,.16);border-color:rgba(63,158,90,.4);color:var(--ok-text)}
+.stage.s-closed{background:rgba(229,96,83,.1);border-color:rgba(229,96,83,.3);color:var(--bad-text)}
+.apdone{display:flex;justify-content:flex-end;gap:6px}
+/* Follow up (walk R52): a date in words with the picker laid over it; one main action and a More menu on a row; the stage drawn as a choice; the status line; a phone gets cards */
+.dt{position:relative;display:block;padding:5px 8px;border-radius:6px;border:1px solid transparent;cursor:pointer;font-size:13.5px}
+.dt:hover{border-color:var(--line);background:var(--panel)} .dt.empty .dtv{color:var(--faint)} .dt.fudue .dtv{color:var(--bad-text);font-weight:600}
+.dtv time.when{display:block;font-size:.88em}
+.dt .dtl{display:none;color:var(--faint);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;margin-right:6px}
+.aphead .dt input{position:absolute;inset:0;width:100%;height:100%;opacity:0;padding:0;border:0;cursor:pointer}
+.apdone{display:flex;gap:6px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+#mj-cards .mrows,#mj-finished .mrows{overflow:visible}
+.rowmore{position:relative} .rowmore summary{list-style:none;cursor:pointer} .rowmore summary::-webkit-details-marker{display:none}
+.rowmore .rowmenu{position:absolute;right:0;top:calc(100% + 4px);z-index:20;width:260px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);box-shadow:0 8px 22px var(--bg)}
+.rowmenu .rowitem{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:6px 4px} .rowmenu .rowitem+.rowitem{border-top:1px solid var(--line)}
+.aphead select.stage{background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 14px) 55%,calc(100% - 9px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-right:24px;border-color:var(--line)}
+.fbstatus{margin:0;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.fbmore{margin-left:12px;color:var(--muted);font-size:13px}
+@media (max-width:860px){
+.aplabels{display:none}
+.aphead{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:start}
+.aphead .mjob{grid-column:1 / -1} .aphead input[type=text]{grid-column:1 / -1}
+.aphead .dt{grid-column:1 / -1;padding-left:0} .aphead .dt .dtl{display:inline-block;min-width:78px}
+.aphead .apdone{grid-column:1 / -1;justify-content:flex-start}
+.aphead .apdone{position:relative} .rowmore{position:static} .rowmore .rowmenu{left:0;right:auto;width:auto;max-width:100%}
+.fbmore{display:block;margin:8px 0 0}
+}
+.approw.open>.card{margin:10px 0 4px}
+.apstand{display:flex;gap:6px;flex-wrap:wrap} .apstand .stage{padding:2px 10px;border-radius:999px;border:1px solid;font-size:12.5px;font-weight:600}
+/* the job's name opens its card, the subject opens the e-mail in Gmail (the owner, 16 Nov 2026) */
+.mrow .mjob a,.approw .mjob a{cursor:pointer;color:var(--accent)} .mrow .mjob a:hover,.mrow .mfrom a:hover,.approw .mjob a:hover{text-decoration:underline}
+.approw .mjob .when a{color:var(--muted);text-decoration:underline dotted} .approw .mjob .when a{white-space:nowrap;overflow-wrap:normal}  /* R171: the one-word "advert" link is never broken letter by letter in a narrow row, so it keeps its 24 px box */
+/* the Applications ledger (the owner, 16 Nov 2026: "a main section ... You should reach that wherever you are") */
+.tab .n.due{background:var(--red);border-color:var(--red);color:var(--on-accent);font-weight:600}
+.fuask{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 2px;padding:8px 12px;border-radius:8px;background:var(--sunk);border:1px solid var(--line2);font-size:13px;color:var(--muted)}
+.fuask b{color:var(--text)} .fuask input{padding:3px 6px;border-radius:6px;border:1px solid var(--line);background:var(--sunk);color:var(--text);font:inherit;font-size:13px}
+.duehead{display:flex;align-items:center;gap:8px;margin:0 0 10px;color:var(--bad-text);font-size:13.5px;font-weight:600}
+.duehead::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--red)}
+.mrow .mfrom a{color:var(--muted);text-decoration:underline dotted;text-underline-offset:3px}
+.mjob{min-width:0;overflow-wrap:anywhere;font-size:14px} .mjob a{cursor:pointer}
+.mrow .mailacts{flex-direction:row;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.mtiles{margin:6px 0 4px} .mtile{background:var(--sunk);border-color:var(--line2);border-radius:6px} .mtile b{color:var(--accent);font-size:23px}
+.mine .mcols{gap:14px} .mine .mcols>.mpanel{margin:0}
+.mine .words{margin-top:6px} .mpanel>h3 svg{width:17px;height:17px;color:var(--muted);flex:none}
+.mrow .mailin{display:block;width:100%;margin:2px 0}
+#techbox{margin-top:14px} #techbox>p.when{margin:0 0 4px} #techbox details.diag{margin-top:10px;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+@media print{.jumps,.toast{display:none!important} .afrep,.mpanel{border:0;background:none;padding:0}
+ .mine .shead h3,.mpanel>h3,.mine h4.msub{color:#000} .shead h3 svg{color:#000} .mine p.when,.mine .when{color:#333}
+ table.act{border-color:#999} table.act th{background:#eee;color:#000;border-color:#999} table.act td{color:#000;border-color:#ccc} table.act a{color:#000}}
+#hl-problems,#hl-diag{margin-bottom:14px}
+#hl-support{margin-top:12px}
+.hl-overview{border-inline-start:4px solid var(--ok-text)} .hl-overview.hl-attention{border-inline-start-color:var(--warn-text)}
+.hl-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:12px}
+.hl-header h2{margin:0;font-size:clamp(20px,3vw,26px);line-height:1.2}
+#hl-check[aria-disabled=true]{opacity:.64;cursor:progress} #hl-sum,#hl-last{margin:12px 0 0}
+.hl-list,.hl-needs{list-style:none;padding:0;margin:0}
+.hl-list li,.hl-needs li{display:flex;justify-content:space-between;align-items:flex-start;gap:10px 20px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.hl-needs li>span:first-child,.hl-list li>div:first-child{flex:1 1 270px;min-width:0}
+.hl-list li p{margin:3px 0 0;color:var(--muted)}
+.hl-acts,.hl-check-action{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.hl-state{font-weight:600} .hl-bad .hl-state{color:var(--bad-text)} .hl-warn .hl-state{color:var(--warn-text)}
+.hl-more,.hl-passed{margin:10px 0 0} .hl-passed p{color:var(--muted);margin:7px 0 0}
+@media(max-width:540px){.hl-header{align-items:flex-start}.hl-header #hl-check{min-height:44px}.hl-acts .btn,.hl-check-action .btn{min-height:40px}}
+
+/* ---- Header, option B (26 Nov 2026): logo, Find, one gold Search, Do, How it's going, quiet Status, bell, Job Finder menu; one sheet of menu lines ---- */
+.toprow{flex-wrap:nowrap;gap:10px;min-width:0}
+.toprow>.brand{flex:0 1 auto;min-width:0} .toprow .next{display:none}
+.toprow .findwrap{flex:1 1 220px;max-width:520px;min-width:160px;margin:0 auto 0 4px} .toprow .findwrap input#find{width:100%;border-radius:9999px;height:36px}
+.hmenus{display:flex;gap:8px;flex:none}
+.menubtn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:1px solid var(--line);border-radius:9999px;background:var(--panel);color:var(--text);font:inherit;font-size:14px;white-space:nowrap;cursor:pointer;flex:none}
+.menubtn svg{width:16px;height:16px;flex:none} .menubtn.open,.menubtn[aria-expanded=true]{border-color:var(--accent);background:var(--panel2)}
+.menubtn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.toprow>.bellwrap{flex:none}
+.toprow .split{display:inline-flex;flex:none;border-radius:9999px;background:var(--accent);color:var(--on-accent)}
+.toprow .split>.btn.primary{border-radius:9999px 0 0 9999px;border-right:1px solid rgba(13,23,35,.3)}
+.toprow .split .ctlmore summary.btn.primary{border-radius:0 9999px 9999px 0;padding:6px 10px}
+.ctlproxy[hidden]{display:none}
+.hsheet{position:absolute;z-index:60;min-width:260px;max-width:calc(100vw - 16px);padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.hsheet{max-height:calc(100vh - 84px);overflow-y:auto} .hsheet[hidden]{display:none} .hsheet .mg[hidden]{display:none}
+.hsheet h4{margin:0;padding:8px 10px 2px;font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.hsheet .mi{display:flex;width:100%;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 10px;border:0;border-radius:8px;background:none;color:var(--text);font:inherit;font-size:14px;text-align:left;cursor:pointer;min-height:36px}
+.hsheet .mi:hover,.hsheet .mi:focus-visible{background:var(--panel2)} .hsheet .mi:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.hsheet .mi[aria-disabled=true]{opacity:.5;cursor:not-allowed}
+.hsheet .mi .hint{display:block;color:var(--muted);font-size:12px;line-height:16px}
+.hsheet .mi .danger{color:#ff9d94;font-weight:600} .hsheet .mi.static{cursor:default;align-items:center}
+.hsheet hr{border:0;border-top:1px solid var(--line);margin:6px 0} .hsheet .mnote{margin:4px 10px;color:var(--muted);font-size:12.5px}
+.hsheet .seg{display:inline-flex;border:1px solid var(--line);border-radius:9999px;overflow:hidden}
+.hsheet .seg button{border:0;background:none;color:var(--text);font:inherit;font-size:13px;padding:2px 12px;cursor:pointer}
+.hsheet .seg button[aria-checked=true]{background:var(--accent);color:var(--on-accent);font-weight:600}
+.hsheet .badge{background:var(--panel2);border-radius:9999px;padding:0 8px;font-size:12px;font-weight:600}
+/* R55-1 (26 Nov): the two-row header starts at 900 px, not 700: at 768-800 px Find sat over the logo and Search under Do. Between 701 and 900 px the row wraps by itself when Find has no room; at 700 px and below Find and the status word are always the second row.
+   The Run bar's wrappers dissolve so Search and the status word are items of the header row itself. */
+@media(max-width:900px){
+ .toprow{flex-wrap:wrap;gap:6px} .toprow>.ctl,.toprow>.ctl>.ctlrow{display:contents}
+ .toprow .findwrap{flex:1 1 180px;max-width:none;min-width:0;margin:0 0 0 4px}
+ #ctl-state{flex:none;padding:4px 7px}
+ .hmenus{display:none} .menubtn .mblabel{display:none} .menubtn{width:36px;padding:0;justify-content:center}
+ .hsheet{left:8px!important;right:8px!important;width:auto;max-width:calc(100vw - 16px);max-height:calc(100vh - 84px);overflow-y:auto}
+ header.top .toprow{position:relative} .toprow>.bellwrap{position:static} .bellpanel{left:0;right:0;width:auto;max-width:none}
+ #se-go #se-go-t{display:none} #se-go #se-go-s{display:inline} #se-go svg{margin-right:2px}
+}
+@media(max-width:700px){
+ .toprow>.brand{flex:1 1 auto} .toprow .findwrap{order:9;flex:1 1 200px;min-width:200px;margin:0} #ctl-state{order:10}
+ h1{font-size:16px}
+ .hsheet .mi{min-height:40px}
+ .toast{left:8px;right:8px;bottom:12px;transform:none;max-width:none;justify-content:space-between}
+ nav.tabs{padding:0;flex-wrap:nowrap;gap:0} nav.tabs .tabsin{flex:1 1 auto;min-width:0;display:block}
+ nav.tabs .tgroup{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:0;border:0;padding:0;margin:0;overflow:visible}
+ nav.tabs .tab{flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 2px 5px;font-size:12px;line-height:15px;text-align:center;white-space:normal;min-width:0}
+ nav.tabs .tab .stepno,nav.tabs .opt,nav.tabs .tab .tick{display:none} nav.tabs .tab .n{font-size:11px;padding:0 6px}
+ nav.tabs .backbtn{flex:none;padding:6px 10px} nav.tabs .backbtn span{display:none}
+}
+@media(max-width:700px){/* phone width: nothing makes the page itself scroll sideways; a table scrolls inside its own box, the sub-tabs and the add-a-word rows wrap */
+ .subtabs{flex-wrap:wrap} table.act{display:block;max-width:100%;overflow-x:auto}
+ .lkdir{flex-wrap:wrap} .words-add{flex-wrap:wrap} .words-add input,.conn .words-add input{flex:1 1 100%;min-width:0;max-width:none}
+}
+/* Light theme: blue actions, cool surfaces and independent warning and stage colors. */
+:root[data-theme="light"]{color-scheme:light;--edge:#64748b;--bg:#f5f7fa;--panel:#ffffff;--panel2:#eef3f8;--line:#cbd5e1;--text:#121c2b;--muted:#475569;
+--faint:#405269;--accent:#2457a7;--orange:#2457a7;--yellow:#1c478c;--on-accent:#ffffff;--green:#2d6a3e;--green-bg:#dff3e4;--amber:#8a4b08;--amber-bg:#fff0d0;--red:#ba1a1a;
+--red-bg:#ffdad6;--grey-bg:#eef3f8;--header:#ffffff;--line2:#dce4ec;--line3:#94a3b8;--link:#2457a7;--sunk:#eef3f8;--deep:#eef3f8;--text2:#2a3547;--ok-text:#2d6a3e;--bad-text:#ba1a1a;--warn-text:#7c4209;
+--selection:#dbe8fa;--on-accent-badge:var(--on-accent);
+--nav-count-bg:#eef3f8;--nav-count-ink:#475569;--nav-count-active-bg:#dbe8fa;--nav-count-active-ink:#2457a7;
+--interview-bg:#eee7fa;--interview-edge:#b7a5d6;--interview-text:#5a3688}
+:root[data-theme="light"] header.top{background:var(--header)}
+:root[data-theme="light"] h1{color:var(--text)}
+:root[data-theme="light"] .kind.k-interview,:root[data-theme="light"] .stage.s-interview{background:var(--interview-bg);border-color:var(--interview-edge);color:var(--interview-text)}
+:root[data-theme="light"] #ctl-state.warn i,:root[data-theme="light"] #ck-list .warn i{background:var(--amber)}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* BM.1 / S68 Follow up board, To do, People, Interview questions: Stitch v2 tokens from :root above, no colour of its own */
+.fbhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px} .seg{display:inline-flex;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg .btn{border:0;border-radius:0} .seg .btn.on{background:var(--panel2);box-shadow:inset 0 0 0 1px var(--accent)}
+.fbboard{display:grid;grid-template-columns:repeat(5,minmax(220px,1fr));gap:10px;overflow-x:auto;padding-bottom:6px}
+.fbcol{background:var(--panel2);border-radius:12px;padding:8px;min-width:0} .fbcol h3{font-size:14px;display:flex;justify-content:space-between;margin:2px 4px 8px}
+.fbcol ul,.fbtasks,.fbq{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.fbcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:6px} .fbcard:focus-visible{outline:2px solid var(--accent)} .fbcard h4{margin:0;font-size:14px}
+.fbchips{display:flex;gap:4px;flex-wrap:wrap} .fbmenu{display:grid;gap:4px;border:1px solid var(--line);border-radius:8px;padding:4px;background:var(--panel)}
+.fbtask{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 10px} .fbtask input[type=text]{flex:1 1 220px}
+.fbform{display:grid;gap:8px;max-width:520px;margin:10px 0} .fbform label{display:grid;gap:2px;font-size:13px;color:var(--muted)}
+.fbkinds{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0} .fbkinds .chip{cursor:pointer} .fbkinds .chip.on{border-color:var(--accent);color:var(--text)}
+.fbpeople{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px} .fbpanel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+.fbpanel textarea{width:100%} .mpanel label:has(>textarea){display:block;margin:8px 0} .mpanel label>textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;min-height:4.5em}   /* R62-8: the label sits above its box, and the box is as wide as the page */ @media(max-width:700px){.fbpeople{grid-template-columns:1fr}}
+
+/* S31 Made for jobs */
+.mdlist,.mdfiles{list-style:none;padding:0;margin:0}
+.mdrow{margin:0 0 12px;padding:12px}
+.mdfile{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0}
+.mdlabel{min-width:7.5em}
+.mdfile .problem{display:inline;border:0;background:none;padding:0}
+#md-find{max-width:100%}
+.mtile span,.mtile small{display:block}
+/* S73 Your experience: the tab, the LinkedIn import (step A) and the check of each draft (step B); Stitch v2 tokens only */
+.xwrap{max-width:760px} .xwrap h2{margin:6px 0 8px;font-size:20px} .xback{margin:0 0 8px;font-size:14px} .xback a{cursor:pointer}
+.xband{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0;padding:8px 12px;border:1px solid var(--accent);border-radius:8px;background:var(--selection)}
+.xsteps{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px} .xsteps li{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.xno{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;flex:none;border-radius:50%;border:1px solid var(--line);color:var(--accent);font-weight:700;font-size:13px}
+.xmain{background:var(--accent);color:var(--on-accent);border-color:var(--accent);cursor:pointer}
+#x-path{min-width:260px;max-width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel2);color:var(--text)}
+.xfound{margin:14px 0 4px;font-weight:600} .xdet{margin:4px 0 10px} .xdet summary{cursor:pointer;color:var(--muted);font-size:14px}
+.xgroup{margin:10px 0;padding:8px 12px;background:var(--panel);border:1px solid var(--line);border-radius:8px} .xgroup h3,.xgroup summary{margin:0;font-size:15px;cursor:pointer}
+.xlist{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px} .xrow{padding:8px 0;border-top:1px solid var(--line)} .xrow p{margin:0 0 6px}
+.xchips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0} .xacts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.xchip,.xchip2{display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);color:var(--text);font-size:13px;cursor:pointer}
+.xchip.on{border-color:var(--accent);color:var(--accent)} .xchip2{cursor:default;margin:2px}
+.xbadge{margin-left:6px;padding:1px 8px;border-radius:999px;font-size:12px;border:1px solid var(--line);color:var(--muted)} .xbadge.on{color:var(--green);border-color:var(--green)}
+.xfilters{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0} .xdone{margin:10px 0;padding:8px 12px;border:1px solid var(--green);border-radius:8px;background:var(--green-bg)}
+.btn.on{border-color:var(--green);color:var(--green)}
+@media (max-width:480px){.xacts{margin-top:6px}}
+/* the shared info button and its popover (info_pop.js): closed by default, tokens only */
+.infowrap{position:relative;display:inline-flex;align-items:center;gap:8px;vertical-align:middle}
+.infobtn{width:24px;height:24px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:var(--accent);font:italic 700 14px/1 Georgia,serif;cursor:pointer}
+.infobtn:hover,.infobtn[aria-expanded=true]{border-color:var(--accent)} .infobtn:focus-visible,.infopanel:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.infolabel{font-size:14px;color:var(--muted)}
+.infopanel{display:block;margin:8px 0;padding:10px 12px;max-width:520px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 26px var(--bg)}
+.infohead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.ydmask{position:fixed;inset:0;background:color-mix(in srgb,var(--bg) 70%,transparent);display:flex;align-items:center;justify-content:center;z-index:60}
+.yddlg{max-width:36em;background:var(--panel);color:var(--text);padding:1.2em;border:1px solid var(--line)}
+.fbnotes{display:block;margin-top:10px} .fbnotes textarea{width:100%;box-sizing:border-box;margin-top:4px}
+button.mrow{font:inherit;color:inherit;text-align:left;display:block;width:100%;background:transparent;border:0;border-top:1px solid var(--line2);padding:10px 14px;cursor:pointer} button.mrow:first-child{border-top:0} button.mrow:hover,button.mrow.on{background:var(--panel)} button.mrow:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.lkgrid{display:grid;grid-template-columns:minmax(0,720px) minmax(220px,1fr);gap:20px;align-items:start}.lkprev{position:sticky;top:12px;padding:12px;border:1px solid var(--line);border-radius:8px}.lkdir{flex-wrap:wrap}.dircard{display:flex;flex-direction:column;align-items:flex-start;text-align:left;flex:1 1 150px}.lkleave{margin:14px 0}details[data-lkmore],details[data-lkadv]{margin:10px 0}@media (max-width:1024px){.lkgrid{grid-template-columns:1fr}.lkprev{position:static}}
+/* R73-1: the second line of a pressed card or chip takes the pressed colour (dark on gold, 1.14 to 1 before). R73-5: cards, level chips and the role box shrink to the panel and wrap their words (Swedish at 375 px) */
+.btn.on.primary .when,.btn.on.primary small{color:inherit}
+.lkform{min-width:0;max-width:100%}.lkform input{max-width:100%;box-sizing:border-box}.dircard,.lklevel .btn{white-space:normal;min-width:0;max-width:100%;box-sizing:border-box}.lkdir,.lklevel{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.pagename{margin:4px 0 10px;font-size:20px;font-weight:650;letter-spacing:-.01em}
+
+/* R95-11 / R95-touch: at phone and tablet width the Search picker stays inside the window, and the caret and Settings icon are 44 px */
+@media(max-width:900px){.toprow .ctlmore{position:static}.toprow .ctlmenu{left:8px;right:8px;min-width:0;width:auto;max-width:none}.menubtn{width:44px;min-height:44px}}
+/* R102-2, R102-3: the picker rows wrap inside the panel; rows, buttons, tick boxes and the bell are 44 px to touch */
+.srcrow{flex-wrap:wrap}.srcrow .when{flex:1 1 150px;min-width:0}.srcrow{min-height:44px;align-items:center}.srcrow input[type=checkbox]{width:24px;height:24px;flex:none}
+.ctlmenu .btn{min-height:44px}.bellwrap .bell{min-width:44px;min-height:44px}
+.toprow .split .ctlmore summary.btn.primary{min-width:44px;min-height:44px;justify-content:center}
+/* V5-08: the Word file drop-down on Settings > CVs stays inside a narrow window */
+.scrow{min-width:0;max-width:100%}.scrow select,#sc-docx{max-width:100%;min-width:0;box-sizing:border-box;text-overflow:ellipsis}
+
+/* V5-06: one disabled style for the whole app: a neutral fill and readable text (4.5:1), never the gold fill */
+.btn[disabled],.btn.primary[disabled],.xmain[disabled]{opacity:1;background:var(--panel2);color:var(--muted);border-color:var(--line3);cursor:not-allowed}
+.when.why{font-size:12.5px}
+/* N-B: the top row and the tabs stay in place while a list scrolls (on a phone only the tabs, which are slim); the name is the way Home */
+.fixedtop{position:sticky;top:0;z-index:30}
+a.homelink{color:inherit;text-decoration:none} a.homelink:hover,a.homelink:focus-visible{text-decoration:underline}
+@media(max-width:700px){.fixedtop{display:contents} nav.tabs{position:sticky;top:0;z-index:30}}
+@media print{.fixedtop{position:static}}
+.wrap>.problem[hidden]{display:none}
+html{scroll-padding-top:var(--fixedh,0px)}
+.bulk,.pbtns,.prof .phead,.lkprev{top:var(--fixedh,0px)}

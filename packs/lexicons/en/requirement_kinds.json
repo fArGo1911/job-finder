@@ -1,0 +1,5 @@
+{"_about": "Words that mark a requirement as a skill or qualification (S74 E4): regular expressions, case-insensitive, matched against the requirement text. A line nothing matches reads as 'Everything else'. Neutral on purpose: no profession, employer or place (D-24, D-26).",
+ "source": "Written for Job Finder (own work); no outside list copied.",
+ "licence": "Same as Job Finder (private project).",
+ "patterns": ["\\bdegree\\b", "\\bbachelor", "\\bmaster'?s\\b", "\\bphd\\b", "\\bdiploma\\b", "\\bcertificat", "\\bqualified\\b", "\\bqualification", "\\blicen[cs]e\\b", "\\bchartered\\b",
+              "\\b\\d+\\+? years?\\b", "\\b(one|two|three|four|five|six|seven|eight|nine|ten) years?\\b", "\\bfluent\\b", "\\bnative speaker\\b", "\\bproficien", "\\bsql\\b", "\\bpython\\b", "\\bexcel\\b", "\\bspreadsheet"]}

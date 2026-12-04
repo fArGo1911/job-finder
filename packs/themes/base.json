@@ -1,0 +1,33 @@
+{
+ "_about": "Kinds of things a person has done, in plain words. Each theme links an entry in Everything I've done to the requirements of a job that ask for the same kind of thing. Matching is by whole words, locally, with no AI. Neutral on purpose: no profession, employer or place (D-24, D-26).",
+ "source": "Written for Job Finder (own work); no outside list copied.",
+ "licence": "Same as Job Finder (private project).",
+ "themes": [
+  {"id": "work_tasks", "label": "Work tasks", "meaning": "The everyday tasks of a job.", "base": true,
+   "keywords": ["managed", "ran", "organised", "organized", "planned", "delivered", "coordinated", "handled", "prepared", "process", "schedule", "budget"]},
+  {"id": "people", "label": "People", "meaning": "Leading, training or looking after other people.", "base": true,
+   "keywords": ["team", "led", "lead", "trained", "training", "mentored", "coached", "supervised", "managed people", "recruited", "hired", "staff"]},
+  {"id": "results", "label": "Results", "meaning": "Something that improved, grew or was won.", "base": true,
+   "keywords": ["increased", "reduced", "cut", "grew", "saved", "won", "improved", "target", "revenue", "growth", "doubled"]},
+  {"id": "clients", "label": "Clients and partners", "meaning": "Working with customers, clients or partner organisations.", "base": true,
+   "keywords": ["client", "clients", "customer", "customers", "partner", "partners", "account", "accounts", "stakeholder", "stakeholders", "relationship"]},
+  {"id": "outside_work", "label": "Outside work", "meaning": "Things done outside paid work: clubs, projects, running a household or a small business.", "base": true,
+   "keywords": ["club", "society", "charity", "committee", "community", "hobby", "side business", "family", "project of my own"]},
+  {"id": "volunteering", "label": "Volunteering", "meaning": "Unpaid work for others.", "base": true,
+   "keywords": ["volunteer", "volunteered", "volunteering", "unpaid", "fundraising", "helped out"]},
+  {"id": "languages", "kind": "hard", "label": "Languages", "meaning": "Languages you work or live in.", "base": true,
+   "keywords": ["language", "languages", "fluent", "bilingual", "translated", "interpreted", "native speaker"]},
+  {"id": "education", "kind": "hard", "label": "Education and study", "meaning": "Courses, degrees, dissertations and projects at study.", "base": true,
+   "keywords": ["degree", "course", "dissertation", "thesis", "diploma", "certificate", "studied", "module", "exam"]},
+  {"id": "negotiating", "label": "Advising and negotiating", "meaning": "Advising others or reaching agreements.", "base": false, "for_roles": [],
+   "keywords": ["negotiated", "negotiation", "advised", "advice", "contract", "contracts", "agreement", "agreements", "persuaded"]},
+  {"id": "rules_risk", "kind": "hard", "label": "Rules and risk", "meaning": "Following, checking or explaining rules, safety and risk.", "base": false, "for_roles": [],
+   "keywords": ["compliance", "regulation", "regulations", "audit", "risk", "policy", "policies", "safety", "legal"]},
+  {"id": "analysis", "kind": "hard", "label": "Numbers and analysis", "meaning": "Working with figures, data or reports.", "base": false, "for_roles": [],
+   "keywords": ["analysis", "analysed", "analyzed", "data", "report", "reports", "forecast", "figures", "spreadsheet", "statistics"]},
+  {"id": "career_reason", "label": "Reason for changing career", "meaning": "Why you want this kind of role. Used only as the one line at the top of a CV; never counted as evidence.", "base": false, "for_roles": [],
+   "keywords": []},
+  {"id": "projects", "label": "Projects", "meaning": "Starting, running or finishing a piece of work with a goal and an end.", "base": false, "for_roles": [],
+   "keywords": ["project", "projects", "launched", "launch", "implemented", "rollout", "migration", "milestone"]}
+ ]
+}

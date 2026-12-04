@@ -1,0 +1,62 @@
+{
+ "_about": "The twelve common questions of Settings > Your CVs and the Tailor CV (R13-1). Plain work questions that fit any field: none names an industry, a product or a profession (D-24, D-26). When the person has named roles they are looking for, up to max_role_questions of the last slots become 'role_question' with the role filled in, so the list follows their own profile; no AI. Answering Yes only ever says what the person chooses to say. R30-4: for a person starting out (level junior, or the Just starting out direction) the starting_questions replace the questions, the role slots use starting_role_question, and the header note is note_no_cv when the person has no CV yet, else note.",
+ "source": "written for this project, 26 Nov 2026",
+ "licence": "same as the program",
+ "max_role_questions": 3,
+ "advert_question": "done what the advert asks for: {need}",
+ "max_advert_questions": 9,
+ "min_advert_questions": 3,
+ "role_question": "done the everyday work of a {role}",
+ "questions": [
+  "managed senior stakeholders across a business",
+  "coached and developed people in your team",
+  "worked across departments or functions to deliver results",
+  "met or beaten a target you were given",
+  "managed a budget",
+  "improved a process or saved time or money",
+  "led a project from start to finish",
+  "trained or onboarded other people",
+  "worked with suppliers, partners or outside organisations",
+  "used data or figures to make a decision",
+  "travelled for work, or worked with people in other countries",
+  "built and used a network of contacts to get things done"
+ ],
+ "skilled_levels": ["mid", "senior"],
+ "skilled_questions": [
+  "worked to a standard, a rule or a set procedure",
+  "handled a difficult case or a complaint",
+  "kept accurate records or reports",
+  "trained or showed a newcomer how to do the work",
+  "worked shifts, evenings or on call",
+  "used a named tool, machine or system at work",
+  "worked as part of a team to finish a job",
+  "solved a problem on your own without being told how",
+  "worked with customers, patients, clients or the public",
+  "kept to a deadline or a schedule",
+  "checked your own work or someone else's for mistakes",
+  "improved how something was done, or saved time or money"
+ ],
+ "starting_levels": [
+  "junior"
+ ],
+ "starting_stages": [
+  "starting"
+ ],
+ "starting_role_question": "found out what the work of a {role} involves",
+ "starting_questions": [
+  "worked as part of a team, at work, at school or anywhere else",
+  "helped customers, members of the public or visitors",
+  "learned a new skill quickly and used it",
+  "turned up on time and reliably, for work, study or a club",
+  "finished a task or project you were given by a deadline",
+  "handled cash or looked after money for other people",
+  "solved a problem without being told how",
+  "used a computer, a phone or online tools to get something done",
+  "volunteered or helped out for a club, a charity or a school",
+  "worked with people of other ages or from other places",
+  "explained something clearly to someone else",
+  "had a paid job, even part-time or for a holiday"
+ ],
+ "note": "Asked in most adverts, in none of your CVs",
+ "note_no_cv": "Common questions to start with: your answers become the first lines of your CV"
+}

@@ -1,0 +1,5 @@
+{
+  "ask": "En tidsinställd sökning skulle ha körts {time} medan Job Finder var stängt. Köra den nu?",
+  "run_now": "Kör nu",
+  "not_now": "Inte nu"
+}

@@ -1,0 +1,7 @@
+{
+ "_about": "Words jf/limits.py looks for in a job title or an ESCO occupation name, kept here because no occupation or job title is named in code (D-24). driving_title: titles of jobs where the work itself is driving (the owner's rule of 29 Nov 2026: a driving licence only counts there or outside professional and office work). junior_title: title words that agree with a junior level (the owner's basic-tools rule of 29 Nov 2026). top_occupation: ESCO's own words for the head of a function. Each value is one regular expression, matched without case.",
+ "source": "Written for Job Finder, 29 Nov 2026 (SEARCH-QUALITY-01); the languages are those of the advert bank.",
+ "driving_title": "(?<!\\w)(?:drivers?|\\w*chauff[öe]r\\w*|\\w*förare|\\w*fahrer(?:in)?|conducteur\\w*|chauffeurs?|kierowc\\w*|conductor(?:es)?|autista|courier|kurier\\w*|utkörare|zusteller\\w*)(?!\\w)",
+ "junior_title": "(?<!\\w)(?:junior|jr\\.?|assistant|assistent\\w*|trainee\\w*|interns?|internship|apprentice\\w*|graduate|entry[- ]level|praktikant\\w*|praktik\\w*|werkstudent\\w*|working student|stagiaire|stage|alternan\\w+|auszubildende\\w*|azubi|lärling\\w*|coordinator|koordinator\\w*|administrator|administratör\\w*|clerk|receptionist\\w*|sachbearbeiter\\w*|handläggare)(?!\\w)",
+ "top_occupation": "(?<!\\w)(?:chief|director|president|managing|officer)(?!\\w)"
+}

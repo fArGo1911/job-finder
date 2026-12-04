@@ -1,0 +1,222 @@
+{
+ "_about": "Role ideas for a person changing direction (S4.20, W56): a role is offered when the CV names at least 3 of the ordinary activities (3 since 30 Nov 2026: at two, a teacher was offered Data Analyst on two shared words, CV-TEST stage A) listed with it. Data only, edit freely; matching is whole words, no AI. The person decides. Allowed under D-24 by the Seat's ruling: the names show only when the person's own evidence (CV, confirmed statements) matches, never as a fixed list.",
+ "source": "written for this project, 25 Nov 2026",
+ "licence": "same as the program",
+ "min_hits": 3,
+ "roles": [
+  {
+   "role": "Project Coordinator",
+   "keywords": [
+    "coordinated",
+    "coordinating",
+    "schedule",
+    "timetable",
+    "timetables",
+    "deadlines",
+    "organised",
+    "organized",
+    "logistics",
+    "planning"
+   ]
+  },
+  {
+   "role": "Operations Coordinator",
+   "keywords": [
+    "coordinated",
+    "rota",
+    "rotas",
+    "logistics",
+    "scheduling",
+    "processes",
+    "resources",
+    "timetable",
+    "timetables"
+   ]
+  },
+  {
+   "role": "Administrator",
+   "keywords": [
+    "records",
+    "filing",
+    "data entry",
+    "correspondence",
+    "office",
+    "administration",
+    "diary",
+    "minutes"
+   ]
+  },
+  {
+   "role": "Office Manager",
+   "keywords": [
+    "office",
+    "budget",
+    "budgets",
+    "suppliers",
+    "staff",
+    "administration",
+    "premises",
+    "rota"
+   ]
+  },
+  {
+   "role": "Training Coordinator",
+   "keywords": [
+    "trained",
+    "training",
+    "coached",
+    "mentored",
+    "workshops",
+    "curriculum",
+    "lesson",
+    "lessons",
+    "taught",
+    "teaching",
+    "courses"
+   ]
+  },
+  {
+   "role": "Learning and Development Officer",
+   "keywords": [
+    "training",
+    "taught",
+    "teaching",
+    "curriculum",
+    "courses",
+    "assessment",
+    "assessed",
+    "coached",
+    "workshops"
+   ]
+  },
+  {
+   "role": "Customer Success Associate",
+   "keywords": [
+    "parents",
+    "clients",
+    "customers",
+    "enquiries",
+    "relationships",
+    "complaints",
+    "support",
+    "communication"
+   ]
+  },
+  {
+   "role": "Account Manager",
+   "keywords": [
+    "clients",
+    "customers",
+    "relationships",
+    "accounts",
+    "targets",
+    "renewals",
+    "sales",
+    "negotiated"
+   ]
+  },
+  {
+   "role": "Data Analyst",
+   "keywords": [
+    "data",
+    "analysis",
+    "analysed",
+    "analyzed",
+    "spreadsheets",
+    "reports",
+    "reporting",
+    "statistics",
+    "excel",
+    "tracking"
+   ]
+  },
+  {
+   "role": "Budget Analyst",
+   "keywords": [
+    "budget",
+    "budgets",
+    "forecast",
+    "forecasting",
+    "finance",
+    "costs",
+    "spreadsheets",
+    "reconciled"
+   ]
+  },
+  {
+   "role": "Customer Service Advisor",
+   "keywords": [
+    "customers",
+    "enquiries",
+    "complaints",
+    "helped",
+    "resolved",
+    "phone",
+    "support"
+   ]
+  },
+  {
+   "role": "Recruitment Coordinator",
+   "keywords": [
+    "recruited",
+    "interviewed",
+    "hiring",
+    "candidates",
+    "onboarding",
+    "staff"
+   ]
+  },
+  {
+   "role": "Content Writer",
+   "keywords": [
+    "wrote",
+    "writing",
+    "written",
+    "newsletters",
+    "content",
+    "copy",
+    "editing",
+    "edited",
+    "resources"
+   ]
+  },
+  {
+   "role": "Quality Officer",
+   "keywords": [
+    "audit",
+    "audits",
+    "inspected",
+    "compliance",
+    "standards",
+    "procedures",
+    "checks",
+    "quality"
+   ]
+  },
+  {
+   "role": "Event Coordinator",
+   "keywords": [
+    "events",
+    "event",
+    "organised",
+    "organized",
+    "trips",
+    "venues",
+    "bookings",
+    "logistics"
+   ]
+  },
+  {
+   "role": "Support Worker",
+   "keywords": [
+    "pastoral",
+    "safeguarding",
+    "welfare",
+    "wellbeing",
+    "care",
+    "vulnerable",
+    "support"
+   ]
+  }
+ ]
+}

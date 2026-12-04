@@ -1,0 +1,268 @@
+{
+ "lang": "nl",
+ "name": "Dutch",
+ "about": "Extra Dutch rows found by the MAIL-LANG-01 bench (the base pack already reads Dutch). Short phrases in the style of the published templates below, not copied text.",
+ "status": "check_only",
+ "sources": [
+  {
+   "url": "https://www.youngcapital.nl/recruitment-guide/werving-en-selectie/sollicitant-afwijzen/afwijzen-sollicitant-voorbeeld",
+   "note": "Dutch standard rejection mail for applicants"
+  },
+  {
+   "url": "https://magnet.me/blog/nl/afwijzing-sollicitatie/",
+   "note": "Dutch rejection mail examples"
+  },
+  {
+   "url": "https://www.randstad.nl/ontwikkelen/solliciteren/reageren-op-uitnodiging-sollicitatiegesprek",
+   "note": "Dutch interview invitation wording"
+  }
+ ],
+ "signals": {
+  "applied": [
+   [
+    "je sollicitatie[^.]{0,80}is (verstuurd|verzonden|geregistreerd)",
+    3.5
+   ]
+  ],
+  "rejected": [
+   [
+    "(onze|de) keuze is (gevallen|gemaakt) op (een )?(andere|ander) (kandidaat|sollicitant)",
+    3.5
+   ],
+   [
+    "(je|u) (bent|werd) (helaas )?niet geselecteerd|sollicitatie (is )?niet (is )?geselecteerd|niet uitgenodigd voor de volgende (ronde|gespreksronde)",
+    3.5
+   ],
+   [
+    "(vacature|functie) is (inmiddels|reeds|al) (vervuld|ingevuld|bezet)",
+    3.5
+   ],
+   [
+    "vacature[^\n]{0,70}is (inmiddels|reeds|al) (vervuld|ingevuld|bezet)",
+    3.5
+   ]
+  ],
+  "interview": [
+   [
+    "gesprek[^.]{0,40}(verplaatsen|verzetten|uitstellen)|nieuwe afspraak voor (je|uw) (sollicitatie)?gesprek",
+    3.5
+   ],
+   [
+    "volgende stap[^.]{0,80}(test|assessment|opdracht)",
+    3.5
+   ]
+  ],
+  "none": [
+   [
+    "(^|[ ,.])ik [^.]{0,40}(heb|krijg) [^.]{0,30}sollicitatiegesprek",
+    4.5
+   ],
+   [
+    "gratis proefperiode|vacatures op [0-9]+ sites",
+    4.5
+   ],
+   [
+    "(^|[^a-z])demo([^a-z]|$)|met één klik|huurwoning|wachtlijst|bezichtiging",
+    4.5
+   ],
+   [
+    "vacature-alert|vacaturealert|nieuwe vacatures",
+    6
+   ],
+   [
+    "huurwoning|woningcorporatie|verhuurder|leverancier|aanbesteding",
+    8
+   ]
+  ]
+ },
+ "extra": {},
+ "bench": {
+  "own": {
+   "n": 42,
+   "confident_wrong": 0,
+   "wrong": [],
+   "kinds": {
+    "applied": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "said": 6,
+     "real": 7,
+     "hits": [
+      "nl01",
+      "nl07",
+      "nlb01",
+      "nlb03",
+      "nlb04",
+      "nlb05"
+     ],
+     "missed": []
+    },
+    "rejected": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "said": 9,
+     "real": 9,
+     "hits": [
+      "nl02",
+      "nl03",
+      "nl08",
+      "nlb06",
+      "nlb07",
+      "nlb08",
+      "nlb09",
+      "nlb10",
+      "nlb11"
+     ],
+     "missed": []
+    },
+    "interview": {
+     "precision": 1.0,
+     "recall": 0.778,
+     "said": 2,
+     "real": 9,
+     "hits": [
+      "nlb12",
+      "nlb16"
+     ],
+     "missed": [
+      "advnl11",
+      "nlb13"
+     ]
+    }
+   }
+  },
+  "tuned": {
+   "n": 106,
+   "confident_wrong": 0,
+   "wrong": [],
+   "kinds": {
+    "applied": {
+     "precision": 1.0,
+     "recall": 0.957,
+     "said": 22,
+     "real": 23,
+     "hits": [
+      "bl10",
+      "blind218",
+      "blind310",
+      "blind311",
+      "blind4_08",
+      "blind5_30",
+      "s313",
+      "blnl01",
+      "blnl02",
+      "blnl03",
+      "blnl04",
+      "honl01",
+      "honl02",
+      "honl04",
+      "hxnl01",
+      "hxnl02",
+      "hxnl03",
+      "hxnl04",
+      "hynl01",
+      "hynl02",
+      "hynl03",
+      "hynl04"
+     ],
+     "missed": [
+      "honl03"
+     ]
+    },
+    "rejected": {
+     "precision": 1.0,
+     "recall": 0.778,
+     "said": 20,
+     "real": 27,
+     "hits": [
+      "bl20",
+      "blind208",
+      "blind301",
+      "blind302",
+      "blind303",
+      "blind4_16",
+      "h228",
+      "blnl05",
+      "blnl06",
+      "blnl07",
+      "blnl08",
+      "honl05",
+      "honl07",
+      "hxnl05",
+      "hxnl08",
+      "hynl05",
+      "hynl06",
+      "hynl07",
+      "hynl08",
+      "hynl09"
+     ],
+     "missed": [
+      "blind5_33",
+      "honl06",
+      "honl09",
+      "hxnl06",
+      "hxnl07",
+      "hxnl09"
+     ]
+    },
+    "interview": {
+     "precision": 1.0,
+     "recall": 0.818,
+     "said": 12,
+     "real": 22,
+     "hits": [
+      "blind227",
+      "blind4_24",
+      "blind5_38",
+      "s316",
+      "blnl09",
+      "honl11",
+      "honl13",
+      "hxnl10",
+      "hxnl13",
+      "hynl12",
+      "hynl13",
+      "hynl14"
+     ],
+     "missed": [
+      "blind316",
+      "honl10",
+      "honl12",
+      "hxnl11"
+     ]
+    }
+   }
+  },
+  "heldout": {
+   "n": 0,
+   "confident_wrong": 0,
+   "wrong": [],
+   "kinds": {
+    "applied": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "said": 0,
+     "real": 0,
+     "hits": [],
+     "missed": []
+    },
+    "rejected": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "said": 0,
+     "real": 0,
+     "hits": [],
+     "missed": []
+    },
+    "interview": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "said": 0,
+     "real": 0,
+     "hits": [],
+     "missed": []
+    }
+   }
+  }
+ }
+}

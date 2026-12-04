@@ -1,0 +1,284 @@
+{
+ "lang": "es",
+ "name": "Spanish",
+ "about": "Extra Spanish rows found by the MAIL-LANG-01 bench (the base pack already reads Spanish). Short phrases in the style of the published templates below, not copied text.",
+ "status": "check_only",
+ "sources": [
+  {
+   "url": "https://www.adaface.com/es/blog/plantilla-de-correo-electronico-actualizacion-estado-solicitud-de-empleo/",
+   "note": "Spanish status update templates: receipt, interview invitation"
+  },
+  {
+   "url": "https://mx.indeed.com/reclutamiento/c/info/como-escribir-emails-de-rechazo-de-empleo",
+   "note": "Spanish rejection e-mail guide with template"
+  },
+  {
+   "url": "https://www.manatal.com/es/hr-email-template/candidate-rejection-email-template",
+   "note": "Spanish candidate rejection template"
+  }
+ ],
+ "signals": {
+  "applied": [
+   [
+    "(tu|su) (candidatura|solicitud)[^.]{0,80}(ha sido (registrada|enviada|recibida)|se ha (enviado|registrado))",
+    3.5
+   ],
+   [
+    "(le|te) confirmamos que hemos recibido (su|tu) (solicitud|candidatura|cv|currículum)",
+    3.5
+   ],
+   [
+    "hemos recibido (tu|su) (cv|currículum|curriculum)",
+    3.5
+   ]
+  ],
+  "rejected": [
+   [
+    "desgraciadamente[^.]{0,80}(tu|su) candidatura[^.]{0,40}(no ha pasado|no contin[a-z]*|no ha sido)",
+    3.5
+   ],
+   [
+    "desgraciadamente[^.]{0,40}(la suya|la tuya)[^.]{0,40}(no ha pasado|no contin[a-z]*)",
+    3.5
+   ],
+   [
+    "(no hemos podido|no podemos) seleccionar (su|tu) candidatura|su candidatura no continúa",
+    3.5
+   ],
+   [
+    "hemos optado por (otra|otro) (candidat[ao]|persona|perfil)",
+    3.5
+   ],
+   [
+    "(vacante|puesto)[^\n]{0,70}ya ha sido cubiert[ao]",
+    3.5
+   ]
+  ],
+  "interview": [
+   [
+    "(mover|cambiar|aplazar|reprogramar|posponer) (la|tu|su) entrevista|cambio de fecha de (tu|su) entrevista",
+    3.5
+   ],
+   [
+    "(nos gustaría|queremos|quisiéramos) (concertar|reunirnos|conocerte|conocerle)[^.]{0,60}(entrevista|puesto|candidatura|vacante)|queremos avanzar[^.]{0,60}(llamada|prueba)",
+    3.5
+   ],
+   [
+    "(te|le) convocamos a (una|su) entrevista",
+    3.5
+   ],
+   [
+    "(siguiente (paso|fase)|próximo paso)[^.]{0,80}(prueba|test|evaluación)",
+    3.5
+   ],
+   [
+    "(siguiente|próximo) paso es[^.]{0,60}(llamada|entrevista)",
+    3.5
+   ]
+  ],
+  "none": [
+   [
+    "(^|[ ,.])(tengo|tuve) [^.]{0,30}entrevista de trabajo",
+    4.5
+   ],
+   [
+    "prueba gratuita|ofertas en [0-9]+ portales",
+    4.5
+   ],
+   [
+    "(^|[^a-z])demo([^a-z]|$)|demostración|hipoteca|con un clic|lista de espera|expediente",
+    4.5
+   ],
+   [
+    "alerta de empleo|ofertas similares",
+    6
+   ],
+   [
+    "proveedor|licitación|inquilin|propietario|alquiler",
+    8
+   ]
+  ]
+ },
+ "extra": {},
+ "bench": {
+  "own": {
+   "n": 41,
+   "confident_wrong": 0,
+   "wrong": [],
+   "kinds": {
+    "applied": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "said": 6,
+     "real": 7,
+     "hits": [
+      "es01",
+      "esb01",
+      "esb02",
+      "esb03",
+      "esb04",
+      "esb05"
+     ],
+     "missed": []
+    },
+    "rejected": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "said": 8,
+     "real": 9,
+     "hits": [
+      "es02",
+      "es03",
+      "es08",
+      "esb06",
+      "esb07",
+      "esb08",
+      "esb09",
+      "esb11"
+     ],
+     "missed": []
+    },
+    "interview": {
+     "precision": 1.0,
+     "recall": 0.75,
+     "said": 5,
+     "real": 8,
+     "hits": [
+      "es04",
+      "adves08",
+      "esb12",
+      "esb14",
+      "esb15"
+     ],
+     "missed": [
+      "esb13",
+      "esb16"
+     ]
+    }
+   }
+  },
+  "tuned": {
+   "n": 95,
+   "confident_wrong": 0,
+   "wrong": [],
+   "kinds": {
+    "applied": {
+     "precision": 1.0,
+     "recall": 0.7,
+     "said": 9,
+     "real": 20,
+     "hits": [
+      "bl07",
+      "h225",
+      "bles02",
+      "bles04",
+      "hoes01",
+      "hxes01",
+      "hyes02",
+      "hyes03",
+      "hyes04"
+     ],
+     "missed": [
+      "hoes02",
+      "hoes03",
+      "hoes04",
+      "hxes02",
+      "hxes03",
+      "hxes04"
+     ]
+    },
+    "rejected": {
+     "precision": 1.0,
+     "recall": 0.84,
+     "said": 20,
+     "real": 25,
+     "hits": [
+      "bl17",
+      "blind205",
+      "blind4_13",
+      "blind5_35",
+      "h224",
+      "s320",
+      "bles05",
+      "bles06",
+      "bles07",
+      "hoes05",
+      "hoes07",
+      "hoes09",
+      "hxes05",
+      "hxes06",
+      "hxes07",
+      "hxes08",
+      "hyes05",
+      "hyes06",
+      "hyes07",
+      "hyes08"
+     ],
+     "missed": [
+      "hoes06",
+      "hoes08",
+      "hxes09",
+      "hyes09"
+     ]
+    },
+    "interview": {
+     "precision": 1.0,
+     "recall": 0.789,
+     "said": 12,
+     "real": 19,
+     "hits": [
+      "bl27",
+      "blind224",
+      "blind4_21",
+      "blind5_41",
+      "bles09",
+      "bles10",
+      "hoes12",
+      "hxes10",
+      "hxes11",
+      "hxes12",
+      "hxes13",
+      "hyes11"
+     ],
+     "missed": [
+      "hoes10",
+      "hoes11",
+      "hyes12",
+      "hyes14"
+     ]
+    }
+   }
+  },
+  "heldout": {
+   "n": 0,
+   "confident_wrong": 0,
+   "wrong": [],
+   "kinds": {
+    "applied": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "said": 0,
+     "real": 0,
+     "hits": [],
+     "missed": []
+    },
+    "rejected": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "said": 0,
+     "real": 0,
+     "hits": [],
+     "missed": []
+    },
+    "interview": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "said": 0,
+     "real": 0,
+     "hits": [],
+     "missed": []
+    }
+   }
+  }
+ }
+}

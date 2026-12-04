@@ -1,0 +1,261 @@
+{
+ "lang": "de",
+ "name": "German",
+ "about": "Extra German rows found by the MAIL-LANG-01 bench (the base pack already reads German). Short phrases in the style of the published templates below, not copied text.",
+ "status": "check_only",
+ "sources": [
+  {
+   "url": "https://karrierebibel.de/bewerbung-absage/",
+   "note": "German rejection templates"
+  },
+  {
+   "url": "https://www.randstad.de/hr-portal/personalmanagement/bewerber-absagen/",
+   "note": "what a German rejection to applicants contains"
+  },
+  {
+   "url": "https://www.manatal.com/de/hr-email-template/candidate-rejection-email-template",
+   "note": "German candidate rejection template"
+  }
+ ],
+ "signals": {
+  "applied": [
+   [
+    "(deine|ihre|eure) bewerbung (als|auf|für|bei) [^.]{0,60}(ist|sind) bei uns (angekommen|eingegangen|eingetroffen)",
+    3.5
+   ],
+   [
+    "ihre bewerbung (für|auf|als|bei)[^.]{0,60}wurde (an [^.]{0,30})?(gesendet|versendet|übermittelt)",
+    3.5
+   ]
+  ],
+  "rejected": [
+   [
+    "(sie|dich|ihre bewerbung|deine bewerbung|ihre unterlagen)[^.]{0,30}nicht[^.]{0,20}berücksichtig[a-z]*|nicht in die engere auswahl",
+    3.5
+   ],
+   [
+    "(andere person|anderer bewerber|andere bewerberin)[^.]{0,60}(rennen|besser|entschieden|gewählt)|keine positivere nachricht",
+    3.5
+   ],
+   [
+    "uns gegen[^.]{0,40}bewerbung entschieden",
+    3.5
+   ]
+  ],
+  "interview": [
+   [
+    "(vorstellungsgespräch|bewerbungsgespräch|interview|gespräch)[^.]{0,40}verschieben",
+    3.5
+   ],
+   [
+    "nächste[nr]? schritt[^.]{0,80}(test|assessment|eignungstest)",
+    3.5
+   ]
+  ],
+  "none": [
+   [
+    "(^|[ ,.])ich [^.]{0,40}(habe|hab) [^.]{0,30}(vorstellungsgespräch|bewerbungsgespräch)",
+    4.5
+   ],
+   [
+    "kostenlos(e|en)? (testen|testphase|probezeit)|stellenanzeigen auf [0-9]+",
+    4.5
+   ],
+   [
+    "(^|[^a-z])demo([^a-z]|$)|vorführung|mit einem klick",
+    4.5
+   ],
+   [
+    "stellenalarm|neue stellen",
+    6
+   ],
+   [
+    "anbieter|lieferant|ausschreibung|angebot ihrer firma|vermieter|wohnungsbewerbung",
+    8
+   ]
+  ]
+ },
+ "extra": {},
+ "bench": {
+  "own": {
+   "n": 42,
+   "confident_wrong": 0,
+   "wrong": [],
+   "kinds": {
+    "applied": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "said": 5,
+     "real": 7,
+     "hits": [
+      "deb01",
+      "deb02",
+      "deb03",
+      "deb04",
+      "deb05"
+     ],
+     "missed": []
+    },
+    "rejected": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "said": 8,
+     "real": 9,
+     "hits": [
+      "de02",
+      "de03",
+      "de07",
+      "deb06",
+      "deb07",
+      "deb08",
+      "deb09",
+      "deb10"
+     ],
+     "missed": []
+    },
+    "interview": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "said": 6,
+     "real": 8,
+     "hits": [
+      "de04",
+      "advde05",
+      "advde10",
+      "deb12",
+      "deb14",
+      "deb15"
+     ],
+     "missed": []
+    }
+   }
+  },
+  "tuned": {
+   "n": 103,
+   "confident_wrong": 0,
+   "wrong": [],
+   "kinds": {
+    "applied": {
+     "precision": 1.0,
+     "recall": 0.909,
+     "said": 17,
+     "real": 22,
+     "hits": [
+      "bl05",
+      "blind213",
+      "blind315",
+      "blind4_03",
+      "blind5_28",
+      "h219",
+      "blde01",
+      "blde02",
+      "blde04",
+      "hode01",
+      "hode02",
+      "hxde01",
+      "hxde15",
+      "hxde20",
+      "hyde01",
+      "hyde02",
+      "hyde04"
+     ],
+     "missed": [
+      "hode03",
+      "hyde03"
+     ]
+    },
+    "rejected": {
+     "precision": 1.0,
+     "recall": 0.808,
+     "said": 19,
+     "real": 26,
+     "hits": [
+      "bl15",
+      "blind203",
+      "blind308",
+      "blind309",
+      "blind4_11",
+      "h218",
+      "s318",
+      "blde05",
+      "blde07",
+      "hode05",
+      "hode08",
+      "hode09",
+      "hxde03",
+      "hxde13",
+      "hxde17",
+      "hyde05",
+      "hyde06",
+      "hyde08",
+      "hyde09"
+     ],
+     "missed": [
+      "hode06",
+      "hode07",
+      "hxde06",
+      "hxde10",
+      "hyde07"
+     ]
+    },
+    "interview": {
+     "precision": 1.0,
+     "recall": 0.85,
+     "said": 13,
+     "real": 20,
+     "hits": [
+      "bl25",
+      "blind222",
+      "blind322",
+      "blind323",
+      "blind4_19",
+      "blde09",
+      "hode10",
+      "hode11",
+      "hode13",
+      "hxde04",
+      "hxde12",
+      "hxde18",
+      "hyde12"
+     ],
+     "missed": [
+      "hxde09",
+      "hyde11",
+      "hyde13"
+     ]
+    }
+   }
+  },
+  "heldout": {
+   "n": 0,
+   "confident_wrong": 0,
+   "wrong": [],
+   "kinds": {
+    "applied": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "said": 0,
+     "real": 0,
+     "hits": [],
+     "missed": []
+    },
+    "rejected": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "said": 0,
+     "real": 0,
+     "hits": [],
+     "missed": []
+    },
+    "interview": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "said": 0,
+     "real": 0,
+     "hits": [],
+     "missed": []
+    }
+   }
+  }
+ }
+}

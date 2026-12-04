@@ -1,0 +1,499 @@
+{
+ "_about": "The economic sectors as NACE Rev. 2.1 divisions (two digits), the EU classification of what a business does (Commission Delegated Regulation (EU) 2023/137; titles read from the CSO NACE Rev. 2.1 Manual and Guidelines, https://www.cso.ie/en/media/csoie/methods/cars/NACE_Rev._2.1_Manual_and_Guidelines.pdf, 30 Nov 2026). A sector belongs to the employer, so a job's sector is a code, never a word of its title (LANGUAGE-DESIGN 4.6). 'sectors' maps each of the 22 sector names in packs/advert_facts.json to its divisions, once; two sectors that share a division are next to each other (software and IT services). Data only; generic; no person's sectors. Names in other languages come later (NACE is published in every EU language). A division sits in one sector only, except where one sector is part of another (automotive and aerospace inside manufacturing; software, IT services, cybersecurity and fintech share computer programming, 62): pharmaceuticals (21) is healthcare, refined petroleum (19) is energy, publishing (58) is media (MAIN4 review, 30 Nov 2026).",
+ "version": "NACE Rev. 2.1",
+ "divisions": {
+  "01": {
+   "section": "A",
+   "name": "Crop and animal production, hunting and related service activities"
+  },
+  "02": {
+   "section": "A",
+   "name": "Forestry and logging"
+  },
+  "03": {
+   "section": "A",
+   "name": "Fishing and aquaculture"
+  },
+  "05": {
+   "section": "B",
+   "name": "Mining of coal and lignite"
+  },
+  "06": {
+   "section": "B",
+   "name": "Extraction of crude petroleum and natural gas"
+  },
+  "07": {
+   "section": "B",
+   "name": "Mining of metal ores"
+  },
+  "08": {
+   "section": "B",
+   "name": "Other mining and quarrying"
+  },
+  "09": {
+   "section": "B",
+   "name": "Mining support service activities"
+  },
+  "10": {
+   "section": "C",
+   "name": "Manufacture of food products"
+  },
+  "11": {
+   "section": "C",
+   "name": "Manufacture of beverages"
+  },
+  "12": {
+   "section": "C",
+   "name": "Manufacture of tobacco products"
+  },
+  "13": {
+   "section": "C",
+   "name": "Manufacture of textiles"
+  },
+  "14": {
+   "section": "C",
+   "name": "Manufacture of wearing apparel"
+  },
+  "15": {
+   "section": "C",
+   "name": "Manufacture of leather and related products of other materials"
+  },
+  "16": {
+   "section": "C",
+   "name": "Manufacture of wood and of products of wood and cork, except furniture; manufacture of articles of straw and plaiting materials"
+  },
+  "17": {
+   "section": "C",
+   "name": "Manufacture of paper and paper products"
+  },
+  "18": {
+   "section": "C",
+   "name": "Printing and reproduction of recorded media"
+  },
+  "19": {
+   "section": "C",
+   "name": "Manufacture of coke and refined petroleum products"
+  },
+  "20": {
+   "section": "C",
+   "name": "Manufacture of chemicals and chemical products"
+  },
+  "21": {
+   "section": "C",
+   "name": "Manufacture of basic pharmaceutical products and pharmaceutical preparations"
+  },
+  "22": {
+   "section": "C",
+   "name": "Manufacture of rubber and plastic products"
+  },
+  "23": {
+   "section": "C",
+   "name": "Manufacture of other non-metallic mineral products"
+  },
+  "24": {
+   "section": "C",
+   "name": "Manufacture of basic metals"
+  },
+  "25": {
+   "section": "C",
+   "name": "Manufacture of fabricated metal products, except machinery and equipment"
+  },
+  "26": {
+   "section": "C",
+   "name": "Manufacture of computer, electronic and optical products"
+  },
+  "27": {
+   "section": "C",
+   "name": "Manufacture of electrical equipment"
+  },
+  "28": {
+   "section": "C",
+   "name": "Manufacture of machinery and equipment n.e.c."
+  },
+  "29": {
+   "section": "C",
+   "name": "Manufacture of motor vehicles, trailers and semi-trailers"
+  },
+  "30": {
+   "section": "C",
+   "name": "Manufacture of other transport equipment"
+  },
+  "31": {
+   "section": "C",
+   "name": "Manufacture of furniture"
+  },
+  "32": {
+   "section": "C",
+   "name": "Other manufacturing"
+  },
+  "33": {
+   "section": "C",
+   "name": "Repair, maintenance and installation of machinery and equipment"
+  },
+  "35": {
+   "section": "D",
+   "name": "Electricity, gas, steam and air conditioning supply"
+  },
+  "36": {
+   "section": "E",
+   "name": "Water collection, treatment and supply"
+  },
+  "37": {
+   "section": "E",
+   "name": "Sewerage"
+  },
+  "38": {
+   "section": "E",
+   "name": "Waste collection, recovery and disposal activities"
+  },
+  "39": {
+   "section": "E",
+   "name": "Remediation activities and other waste management service activities"
+  },
+  "41": {
+   "section": "F",
+   "name": "Construction of residential and non-residential buildings"
+  },
+  "42": {
+   "section": "F",
+   "name": "Civil engineering"
+  },
+  "43": {
+   "section": "F",
+   "name": "Specialised construction activities"
+  },
+  "46": {
+   "section": "G",
+   "name": "Wholesale trade"
+  },
+  "47": {
+   "section": "G",
+   "name": "Retail trade"
+  },
+  "49": {
+   "section": "H",
+   "name": "Land transport and transport via pipelines"
+  },
+  "50": {
+   "section": "H",
+   "name": "Water transport"
+  },
+  "51": {
+   "section": "H",
+   "name": "Air transport"
+  },
+  "52": {
+   "section": "H",
+   "name": "Warehousing, storage and support activities for transportation"
+  },
+  "53": {
+   "section": "H",
+   "name": "Postal and courier activities"
+  },
+  "55": {
+   "section": "I",
+   "name": "Accommodation"
+  },
+  "56": {
+   "section": "I",
+   "name": "Food and beverage service activities"
+  },
+  "58": {
+   "section": "J",
+   "name": "Publishing activities"
+  },
+  "59": {
+   "section": "J",
+   "name": "Motion picture, video and television programme production, sound recording and music publishing activities"
+  },
+  "60": {
+   "section": "J",
+   "name": "Programming, broadcasting, news agency and other content distribution activities"
+  },
+  "61": {
+   "section": "K",
+   "name": "Telecommunication"
+  },
+  "62": {
+   "section": "K",
+   "name": "Computer programming, consultancy and related activities"
+  },
+  "63": {
+   "section": "K",
+   "name": "Computing infrastructure, data processing, hosting and other information service activities"
+  },
+  "64": {
+   "section": "L",
+   "name": "Financial service activities, except insurance and pension funding"
+  },
+  "65": {
+   "section": "L",
+   "name": "Insurance, reinsurance and pension funding, except compulsory social security"
+  },
+  "66": {
+   "section": "L",
+   "name": "Activities auxiliary to financial services and insurance activities"
+  },
+  "68": {
+   "section": "M",
+   "name": "Real estate activities"
+  },
+  "69": {
+   "section": "N",
+   "name": "Legal and accounting activities"
+  },
+  "70": {
+   "section": "N",
+   "name": "Activities of head offices and management consultancy"
+  },
+  "71": {
+   "section": "N",
+   "name": "Architectural and engineering activities; technical testing and analysis"
+  },
+  "72": {
+   "section": "N",
+   "name": "Scientific research and development"
+  },
+  "73": {
+   "section": "N",
+   "name": "Activities of advertising, market research and public relations"
+  },
+  "74": {
+   "section": "N",
+   "name": "Other professional, scientific and technical activities"
+  },
+  "75": {
+   "section": "N",
+   "name": "Veterinary activities"
+  },
+  "77": {
+   "section": "O",
+   "name": "Rental and leasing activities"
+  },
+  "78": {
+   "section": "O",
+   "name": "Employment activities"
+  },
+  "79": {
+   "section": "O",
+   "name": "Travel agency, tour operator and other reservation service and related activities"
+  },
+  "80": {
+   "section": "O",
+   "name": "Investigation and security activities"
+  },
+  "81": {
+   "section": "O",
+   "name": "Services to buildings and landscape activities"
+  },
+  "82": {
+   "section": "O",
+   "name": "Office administrative, office support and other business support activities"
+  },
+  "84": {
+   "section": "P",
+   "name": "Public administration and defence; compulsory social security"
+  },
+  "85": {
+   "section": "Q",
+   "name": "Education"
+  },
+  "86": {
+   "section": "R",
+   "name": "Human health activities"
+  },
+  "87": {
+   "section": "R",
+   "name": "Residential care activities"
+  },
+  "88": {
+   "section": "R",
+   "name": "Social work activities without accommodation"
+  },
+  "90": {
+   "section": "S",
+   "name": "Arts creation and performing arts activities"
+  },
+  "91": {
+   "section": "S",
+   "name": "Libraries, archives, museums and other cultural activities"
+  },
+  "92": {
+   "section": "S",
+   "name": "Gambling and betting activities"
+  },
+  "93": {
+   "section": "S",
+   "name": "Sports activities and amusement and recreation activities"
+  },
+  "94": {
+   "section": "T",
+   "name": "Activities of membership organisations"
+  },
+  "95": {
+   "section": "T",
+   "name": "Repair and maintenance of computers, personal and household goods, and motor vehicles and motorcycles"
+  },
+  "96": {
+   "section": "T",
+   "name": "Personal service activities"
+  },
+  "97": {
+   "section": "U",
+   "name": "Activities of households as employers of domestic personnel"
+  },
+  "98": {
+   "section": "U",
+   "name": "Undifferentiated goods- and service-producing activities of private households for own use"
+  },
+  "99": {
+   "section": "V",
+   "name": "Activities of extraterritorial organisations and bodies"
+  }
+ },
+ "search_terms": {
+  "software and SaaS": {"en": ["SaaS"], "sv": ["SaaS"], "de": ["SaaS"]},
+  "IT services and consulting": {"en": ["IT services"], "sv": ["IT-tjänster"], "de": ["IT Dienstleistungen"]},
+  "telecommunications": {"en": ["telecom"], "sv": ["telekom"], "de": ["Telekommunikation"]},
+  "cybersecurity": {"en": ["cybersecurity"], "sv": ["cybersäkerhet"], "de": ["Cybersicherheit"]},
+  "fintech and payments": {"en": ["fintech"], "sv": ["fintech"]},
+  "banking and financial services": {"en": ["banking"], "sv": ["bank"], "de": ["Bankwesen"]},
+  "healthcare and life sciences": {"en": ["healthcare"], "sv": ["sjukvård"], "de": ["Gesundheitswesen"]}
+ },
+ "explicit_work_terms": {
+  "46": ["car dealership", "car dealer", "bilhall", "bilhandlare", "car showroom", "försäljningschef för personbilar", "personbilssäljare"],
+  "47": ["retail store", "store floor", "butiksförsäljning"],
+  "61": ["telecommunications", "telecom operator", "telecom services", "telecom", "telekomoperatör", "telekom"],
+    "62": ["SaaS", "enterprise software", "software company", "software provider", "management software", "mjukvaruföretag", "företagsmjukvara", "technology services", "IT services", "investment technology platform", "wealth management technology", "cybersecurity services", "cyber security & networking", "process mining"],
+  "43": ["roof cleaning", "roof painting", "taktvätt", "takmålning", "lighting installation", "belysningsinstallation"],
+  "64": ["commercial banking", "retail banking", "bankverksamhet"],
+  "73": ["advertising agency", "advertising sales", "reklambyrå"],
+  "78": ["recruitment agency", "staffing agency", "rekryteringsföretag", "bemanningsföretag"],
+  "85": ["sales training provider", "säljutbildning", "utbildningspaket"],
+  "82": ["telemarketing", "consumer telephone sales", "telefonförsäljning mot privatkunder", "telefonförsäljning mot privatpersoner", "uppsökande försäljning mot privatpersoner"]
+ },
+ "sectors": {
+  "software and SaaS": [
+   "62",
+   "63"
+  ],
+  "IT services and consulting": [
+   "62",
+   "63"
+  ],
+  "telecommunications": [
+   "61"
+  ],
+  "cybersecurity": [
+   "62",
+   "63"
+  ],
+  "fintech and payments": [
+   "62",
+   "64"
+  ],
+  "banking and financial services": [
+   "64",
+   "66"
+  ],
+  "insurance": [
+   "65",
+   "66"
+  ],
+  "healthcare and life sciences": [
+   "21",
+   "72",
+   "86",
+   "87",
+   "88"
+  ],
+  "public sector and education": [
+   "84",
+   "85"
+  ],
+  "retail and consumer goods": [
+   "46",
+   "47"
+  ],
+  "manufacturing and industrial": [
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15",
+   "16",
+   "17",
+   "18",
+   "20",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27",
+   "28",
+   "29",
+   "30",
+   "31",
+   "32",
+   "33"
+  ],
+  "energy and utilities": [
+   "06",
+   "19",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39"
+  ],
+  "construction and real estate": [
+   "41",
+   "42",
+   "43",
+   "68"
+  ],
+  "transport and logistics": [
+   "49",
+   "50",
+   "51",
+   "52",
+   "53"
+  ],
+  "media, marketing and advertising": [
+   "58",
+   "59",
+   "60",
+   "73"
+  ],
+  "professional services (legal, accounting, management consulting)": [
+   "69",
+   "70",
+   "74"
+  ],
+  "hospitality, food and tourism": [
+   "55",
+   "56",
+   "79"
+  ],
+  "sports, fitness and leisure": [
+   "90",
+   "91",
+   "92",
+   "93"
+  ],
+  "automotive and mobility": [
+   "29"
+  ],
+  "aerospace and defence": [
+   "30"
+  ],
+  "recruitment and staffing": [
+   "78"
+  ],
+  "non-profit": [
+   "94"
+  ]
+ }
+}

@@ -1,0 +1,10 @@
+{
+  "_about": "Chromium-family browsers Job Finder can drive for recruiter sites that need a real browser. Data only: add a browser by adding a line. 'paths' use %ENV% variables; the first existing file wins. Edge ships with Windows 10 and 11, so it is the fallback. Order = order of preference when the user has not chosen.",
+  "browsers": [
+    {"id": "edge", "label": "Microsoft Edge (already on this PC)", "winget": "", "paths": ["%ProgramFiles(x86)%\\Microsoft\\Edge\\Application\\msedge.exe", "%ProgramFiles%\\Microsoft\\Edge\\Application\\msedge.exe"]},
+    {"id": "chrome", "label": "Google Chrome", "winget": "Google.Chrome", "paths": ["%ProgramFiles%\\Google\\Chrome\\Application\\chrome.exe", "%ProgramFiles(x86)%\\Google\\Chrome\\Application\\chrome.exe", "%LocalAppData%\\Google\\Chrome\\Application\\chrome.exe"]},
+    {"id": "brave", "label": "Brave", "winget": "Brave.Brave", "paths": ["%ProgramFiles%\\BraveSoftware\\Brave-Browser\\Application\\brave.exe", "%ProgramFiles(x86)%\\BraveSoftware\\Brave-Browser\\Application\\brave.exe", "%LocalAppData%\\BraveSoftware\\Brave-Browser\\Application\\brave.exe"]}
+  ],
+  "none_message": "No Chromium-based browser was found. Edge normally comes with Windows 10 and 11; if it was removed, install Edge or Chrome, then press Check again.",
+  "none_button": "Check again"
+}

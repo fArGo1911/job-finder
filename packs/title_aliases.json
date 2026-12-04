@@ -1,0 +1,12 @@
+{
+"_about": "Everyday English job titles that neither the ESCO names nor O*NET (packs/onet_titles.json) file under the occupation they mean, each with the ESCO occupation it means (F16, FABLE-CV). Editorial: Job Finder's own list, kept short; every entry says why. An entry here wins over the same title in packs/onet_titles.json. Read through jf/esco_roles.py only (aliases()). An alias proposes; it never starts a code search unconfirmed and is never a search word.",
+"source": "Job Finder editorial list (no outside source)",
+"aliases": {
+"Account Executive": {"esco_code": "3322.1", "why": "A salesperson who wins and keeps business accounts; O*NET files it under advertising and promotions managers, which the crosswalk lands on promotion manager."},
+"Customer Success Manager": {"esco_code": "2431.6", "why": "Looks after existing customers so they stay and buy more; O*NET files it under office supervisors, which the crosswalk lands on field survey manager."},
+"Product Owner": {"esco_code": "1330.6", "why": "The person who decides what a software product team builds next; neither ESCO nor O*NET holds the title."},
+"Finance Director": {"esco_code": "1211.1", "claims": true, "why": "The head of a company's finance; ESCO lists the name under airport director (an ESCO misfiling), and financial manager holds its siblings (finance chief, financial director)."},
+"Teacher": {"esco_code": "2330.1", "claims": true, "why": "In an advert or a CV the bare word means a school teacher (university staff are lecturers or professors); ESCO lists it only as an alias of 'politics lecturer', which put it with university teachers."},
+"Entwickler": {"esco_code": "2512.3", "claims": true, "why": "German for developer: in an advert or a CV it means a software developer; ESCO holds only compounds (Datenbank-Entwickler, Spieleentwickler), which made one of them win."}
+}
+}

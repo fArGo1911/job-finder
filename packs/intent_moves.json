@@ -1,0 +1,101 @@
+{
+ "_about": "INTENT-01: the moves of 'What move are you looking for?' (jf/intent.MOVES; default 'same') and the ISCO field families a new direction leaves. The question and the choices' words are catalogue rows intent.* in packs/i18n (en-GB, sv-SE).",
+ "default": "same",
+ "starter_excludes": {
+  "_about": "WALK-OWED R-W2-1 (1 Dec 2026): 'Just starting out' is offered first jobs. Besides ISCO-08 major group 1 (managers), the occupations above the skill level of the work named, and every title word of rank senior or above on the level ladder (packs/role_words.json), a move card is left out for a starter when ESCO's English name of the occupation holds one of these words: they name a rank, supervision or an advanced practice. ESCO's English name is read whatever the CV's language (jf/occupations.label_of without a language), so the list is the same for every country.",
+  "words": ["manager", "supervisor", "superintendent", "foreman", "forewoman", "advanced", "specialist", "expert", "consultant", "senior", "head", "chief", "director", "lead", "principal", "architect"],
+  "_words_about": "words: read in ESCO's English name and in the name shown in the CV's language. architect: ESCO's enterprise, solution and ICT architects (2511) are senior design roles, never a first job (resZ review, 1 Dec 2026). by_language: the same rank and supervision words in the name shown, per CV language of the names pack (packs/esco_role_names.json); a word that starts with * matches the end of a word, for the compounds of de, sv, da, nb and fi (Projektleiter, avdelningschef, afdelingsleder, osastopäällikkö); a word that starts with ! is an ending that is never a rank although an * ending matches it (Zugbegleiter, a train attendant, ends in -leiter: resZ review LOW).",
+  "by_language": {
+   "de": ["managerin", "*leiter", "*leiterin", "!begleiter", "!begleiterin", "*manager", "*managerin", "*direktor", "*direktorin", "*architekt", "*architektin", "vorarbeiter", "vorarbeiterin", "spezialist", "spezialistin", "experte", "expertin"],
+   "sv": ["*chef", "*direktör", "*arkitekt", "arbetsledare", "föreståndare", "specialist", "expert"],
+   "da": ["*leder", "*chef", "*direktør", "*arkitekt", "specialist", "ekspert"],
+   "nb": ["*leder", "*sjef", "*direktør", "*arkitekt", "spesialist", "ekspert"],
+   "fi": ["*päällikkö", "*johtaja", "*arkkitehti", "esimies", "asiantuntija"],
+   "nl": ["*manager", "leidinggevende", "directeur", "hoofd", "*architect", "supervisor", "specialist", "expert"],
+   "fr": ["responsable", "directeur", "directrice", "chef", "superviseur", "superviseure", "architecte", "manager", "gérant", "gérante", "spécialiste", "expert", "experte"],
+   "es": ["jefe", "jefa", "director", "directora", "gerente", "supervisor", "supervisora", "arquitecto", "arquitecta", "responsable", "especialista", "experto", "experta"],
+   "it": ["responsabile", "direttore", "direttrice", "capo", "architetto", "supervisore", "specialista", "esperto", "esperta"],
+   "pt": ["gerente", "diretor", "diretora", "chefe", "supervisor", "supervisora", "arquiteto", "arquiteta", "responsável", "especialista"],
+   "pl": ["kierownik", "kierowniczka", "dyrektor", "dyrektorka", "architekt", "specjalista", "ekspert"]
+  },
+  "isco": ["3121", "3122", "3123", "3341", "5151", "5222"],
+  "_isco_about": "ISCO-08 unit groups that are supervisors by definition (ILO, ISCO-08 Volume I, 2012): mining, manufacturing and construction supervisors, office supervisors, cleaning and housekeeping supervisors, shop supervisors."
+ },
+ "fields": {
+  "_about": "INTENT-01 new direction: a field is a family of ISCO-08 codes (longest prefix wins). ISCO-08 builds major groups 2 (professionals) and 3 (technicians and associate professionals) as parallel sub-major groups by field (21/31 science and engineering, 22/32 health, 24/33 business and administration, 25/35 ICT, 26/34 legal, social and cultural; ILO, ISCO-08 Volume I, 2012); managers (13, 14) are filed with the field they manage; crafts (7) and plant and machine operators (8) are fields of their own (ISCO pairs fields only between groups 2 and 3, so this is Job Finder's own reading, reviewed by Opus 1 Dec 2026); chefs (3434) are filed with the cooks (512) of hospitality, supply and distribution managers (1324), clearing and forwarding agents (3331) and transport clerks (4323) with transport (the logistics work 1324 manages; resC2, 1 Dec 2026, so a logistics starter's first jobs stay in their field). A 'new direction' card is an occupation in no field of the CV's own occupations.",
+  "executive": [
+   "11"
+  ],
+  "business": [
+   "12",
+   "1346",
+   "24",
+   "33",
+   "4"
+  ],
+  "engineering": [
+   "132",
+   "21",
+   "31"
+  ],
+  "crafts": [
+   "7"
+  ],
+  "operators": [
+   "8",
+   "931",
+   "932"
+  ],
+  "ict": [
+   "133",
+   "25",
+   "35"
+  ],
+  "health": [
+   "1342",
+   "1343",
+   "22",
+   "32",
+   "532"
+  ],
+  "education": [
+   "1341",
+   "1345",
+   "23",
+   "531"
+  ],
+  "legal_social_cultural": [
+   "1344",
+   "1349",
+   "26",
+   "34"
+  ],
+  "hospitality_retail_services": [
+   "14",
+   "51",
+   "52",
+   "91",
+   "94",
+   "95",
+   "96",
+   "3434"
+  ],
+  "agriculture": [
+   "1311",
+   "1312",
+   "6",
+   "92"
+  ],
+  "transport": [
+   "83",
+   "933",
+   "1324",
+   "3331",
+   "4323"
+  ],
+  "protective": [
+   "54",
+   "0"
+  ]
+ }
+}

@@ -1,0 +1,189 @@
+{
+  "verified": "2026-12-04",
+  "markets": [
+    {
+      "city": "Dublin",
+      "country": "ie",
+      "roles": [
+        "senior accountant",
+        "senior financial accountant"
+      ],
+      "employers": [
+        {
+          "name": "BioMarin",
+          "platform": "jobvite",
+          "board": "biomarin",
+          "careers_url": "https://jobs.jobvite.com/biomarin/"
+        },
+        {
+          "name": "Verve",
+          "platform": "greenhouse",
+          "board": "verve",
+          "careers_url": "https://job-boards.greenhouse.io/verve"
+        },
+        {
+          "name": "LemFi",
+          "platform": "ashby",
+          "board": "lemfi",
+          "careers_url": "https://jobs.ashbyhq.com/lemfi"
+        }
+      ]
+    },
+    {
+      "city": "Sydney",
+      "country": "au",
+      "roles": [
+        "operations manager",
+        "senior operations manager"
+      ],
+      "employers": [
+        {
+          "name": "RSM Australia",
+          "platform": "workday",
+          "board": "rsmaus.wd105.myworkdayjobs.com/rsmcareers",
+          "careers_url": "https://rsmaus.wd105.myworkdayjobs.com/en-US/rsmcareers"
+        },
+        {
+          "name": "Infopro Digital",
+          "platform": "workable",
+          "board": "infopro-digital",
+          "careers_url": "https://apply.workable.com/infopro-digital/"
+        },
+        {
+          "name": "Airwallex",
+          "platform": "ashby",
+          "board": "Airwallex",
+          "careers_url": "https://jobs.ashbyhq.com/Airwallex"
+        },
+        {
+          "name": "Exa",
+          "platform": "ashby",
+          "board": "exa",
+          "careers_url": "https://jobs.ashbyhq.com/exa"
+        },
+        {
+          "name": "Accor",
+          "platform": "smartrecruiters",
+          "board": "AccorCorpo",
+          "careers_url": "https://careers.accor.com/"
+        }
+      ]
+    },
+    {
+      "city": "Dublin",
+      "country": "ie",
+      "roles": [
+        "customer service representative",
+        "customer service advisor",
+        "customer service officer",
+        "contact centre agent",
+        "customer support specialist",
+        "customer service agent",
+        "customer service specialist",
+        "customer support representative",
+        "customer support officer"
+      ],
+      "pages": [
+        {
+          "name": "Panda",
+          "kind": "page",
+          "direct_employer": true,
+          "feed": "https://careers.panda.ie/vacancies/vacancy-search-results.aspx",
+          "link": "^https://careers[.]panda[.]ie/vacancies/[0-9]+/[^/]+[.]html$"
+        }
+      ],
+      "employers": [
+        {
+          "name": "Actavo",
+          "platform": "teamtailor",
+          "board": "careers.actavo.com",
+          "careers_url": "https://careers.actavo.com/jobs"
+        },
+        {
+          "name": "Culligan Ireland",
+          "platform": "workable",
+          "board": "culligan-water-ireland",
+          "careers_url": "https://apply.workable.com/culligan-water-ireland/"
+        }
+      ]
+    },
+    {
+      "city": "London",
+      "country": "gb",
+      "roles": [
+        "customer service representative",
+        "customer service advisor",
+        "customer service officer",
+        "contact centre agent",
+        "customer support specialist",
+        "customer service agent",
+        "customer service specialist",
+        "customer support representative",
+        "customer support officer",
+        "customer care associate",
+        "customer care specialist",
+        "customer experience associate",
+        "customer service assistant",
+        "retail customer service"
+      ],
+      "employers": [
+        {
+          "name": "OpenTable",
+          "platform": "greenhouse",
+          "board": "opentable",
+          "careers_url": "https://job-boards.greenhouse.io/opentable"
+        },
+        {
+          "name": "Zopa",
+          "platform": "lever",
+          "board": "zopa",
+          "careers_url": "https://jobs.lever.co/zopa"
+        }
+      ]
+    },
+    {
+      "city": "Sydney",
+      "country": "au",
+      "roles": [
+        "customer service representative",
+        "customer service advisor",
+        "customer service officer",
+        "contact centre agent",
+        "customer support specialist",
+        "customer service agent",
+        "customer service specialist",
+        "customer support representative",
+        "customer support officer"
+      ],
+      "employers": [
+        {
+          "name": "Mable",
+          "platform": "lever",
+          "board": "mable",
+          "careers_url": "https://jobs.lever.co/mable"
+        },
+        {
+          "name": "MedHealth",
+          "platform": "smartrecruiters",
+          "board": "MedHealth3",
+          "careers_url": "https://jobs.smartrecruiters.com/MedHealth3"
+        },
+        {
+          "name": "UniLodge",
+          "platform": "jobadder",
+          "board": "47860/unilodge",
+          "careers_url": "https://clientapps.jobadder.com/47860/unilodge"
+        }
+      ],
+      "pages": [
+        {
+          "name": "Randstad Australia",
+          "kind": "page",
+          "advert_location": true,
+          "feed": "https://www.randstad.com.au/jobs/q-customer-service/re-new-south-wales/ci-sydney/",
+          "link": "^https://www[.]randstad[.]com[.]au/jobs/[^/]+_[0-9a-f-]{36}/$"
+        }
+      ]
+    }
+  ]
+}

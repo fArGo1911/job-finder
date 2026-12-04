@@ -1,0 +1,18 @@
+{
+  "_about": "Country hints for places that share a name, such as Reading, Pennsylvania and London, Ontario. Province codes are uppercase. The older state-code check still reads codes after a comma.",
+  "words": ["united states", "usa", "u\\.s\\.a?\\.?", "canada", "australia", "new zealand", "south africa", "jamaica"],
+  "regions": {
+    "ca": {"names": ["ontario", "quebec", "québec", "british columbia", "alberta"], "codes": ["ON", "QC", "BC", "AB"]},
+    "us": {"names": ["pennsylvania", "connecticut", "ohio", "kentucky", "texas", "california", "new york", "massachusetts", "new jersey",
+                     "virginia", "illinois", "florida", "georgia", "michigan", "washington", "new hampshire", "arkansas"]},
+    "au": {"names": ["new south wales"]}
+  },
+  "location_aliases": {"us": "us", "new zealand": "nz", "jamaica": "jm"},
+  "state_codes": ["US", "USA", "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "FL", "GA", "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT", "NE", "NV", "NH", "NJ",
+                  "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY", "ON", "QC", "BC", "AB"],
+  "world": {"dk": ["denmark", "danmark"], "no": ["norway", "norge"], "fi": ["finland"], "is": ["iceland"], "ee": ["estonia", "estland"], "lv": ["latvia", "lettland"],
+            "lt": ["lithuania", "litauen"], "nl": ["netherlands", "nederländerna", "holland"], "be": ["belgium", "belgien"], "fr": ["france", "frankrike"],
+            "es": ["spain", "spanien"], "it": ["italy", "italien"], "pl": ["poland", "polen"], "ch": ["switzerland", "schweiz"], "at": ["austria", "österrike"],
+            "pt": ["portugal"], "us": ["united states", "usa"], "ca": ["canada"], "ae": ["uae", "united arab emirates"], "sa": ["saudi arabia"],
+            "za": ["south africa"], "in": ["india"], "sg": ["singapore"], "my": ["malaysia"], "au": ["australia"], "jp": ["japan"], "br": ["brazil"], "mx": ["mexico"]}
+}

@@ -1,0 +1,478 @@
+# Source: https://github.com/kalil0321/ats-scrapers/blob/66ef4ce8f34031d1e9b495b3311f0e17afd4dd1b/src/ats_scrapers/scrapers/oracle.py @ 66ef4ce8f3 (25 Nov 2026)
+# Licence: MIT
+# Copyright: Copyright (c) 2026 Kalil Bouzigues
+# Changed: import paths (ats_scrapers -> jf.vendor.ats_scrapers); the careers address must be a plain https domain name (no login, port, IP address or other scheme; review 75a, as Jibe and PageUp already do); two example addresses in a docstring written https://<host> (the outbound-host test reads them as hosts); runs on our own Fetcher/Job in this folder; copy.copy for model_copy; the engagement-type field and its helper (_engagement.py) are not copied (our Job has none; employment_type and commitment are kept); the 'subscription suspended' check on a 503 is removed because our Fetcher has no 'gone' hook (a 503 now ends as an ordinary failure after the retries). Everything else, including the paging and the posting-date split of a board past the result window, is as upstream.
+"""Oracle HCM Cloud scraper.
+
+⚠️  EXPERIMENTAL — the Oracle Recruiting Cloud REST API wraps job results in
+a `requisitionList` envelope whose exact path varies per tenant. Title,
+location, and posted-date field names also differ across versions. The basic
+flow below works for many tenants but not all. For production-grade
+reliability, fall back to the legacy `oracle/main.py` until 0.2.0.
+
+Oracle Recruiting Cloud sites live at:
+    https://{subdomain}.fa.{region}.oraclecloud.com/hcmUI/CandidateExperience/...
+
+The unauthenticated REST endpoint:
+    GET {base}/hcmRestApi/resources/latest/recruitingCEJobRequisitions
+        ?onlyData=true&limit=200&offset=0&finder=findReqs;siteNumber={site}
+
+The companion detail endpoint
+``/recruitingCEJobRequisitionDetails?finder=ById;Id={id}`` exposes the
+full job description (``ExternalDescriptionStr``) plus the qualifications
+and responsibilities sections. Detail enrichment is best-effort so
+published rows carry descriptions when Oracle exposes them.
+
+Pass the full base URL (and optionally a site number) as the slug.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import copy
+import logging
+import re
+from datetime import UTC, datetime
+from typing import TYPE_CHECKING, ClassVar
+from urllib.parse import urlparse
+
+from jf.vendor.ats_scrapers.exceptions import ScraperError
+from jf.vendor.ats_scrapers.models import ATSType, Job
+from jf.vendor.ats_scrapers.scrapers.base import BaseScraper, ScraperRegistry
+
+if TYPE_CHECKING:
+    from typing import Any
+
+    from jf.vendor.ats_scrapers.fetch import Fetcher
+
+PAGE_LIMIT = 200
+# A page past this many rows comes back empty while TotalJobsCount still
+# counts every job.
+RESULT_WINDOW = 10_000
+# ``postingDatesFacet`` ids: 30 is "less than 30 days", 31 "greater than 30
+# days". Together they hold every job once.
+POSTING_DATE_PARTS = ("30", "31")
+SITE_RE = re.compile(r"site_number=([^&]+)")
+SITE_PATH_RE = re.compile(r"/sites/([^/?#]+)")
+DEFAULT_SITE = "CX_1"
+_HOST_RE = re.compile(r"^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$")
+DETAIL_CONCURRENCY = 8
+
+_TAG_RE = re.compile(r"<[^>]+>")
+
+logger = logging.getLogger(__name__)
+
+# Oracle's ``WorkplaceTypeCode`` is a stable enum string — map to the
+# canonical remote flag. ``ORA_HYBRID`` stays None (neither purely
+# remote nor onsite).
+_REMOTE_BY_CODE = {
+    "ORA_REMOTE": True,
+    "ORA_FULL_TIME_REMOTE": True,
+    "ORA_ON_SITE": False,
+    "ORA_ONSITE": False,
+}
+
+# WorkerType / JobType / JobSchedule labels → canonical employment-type
+# enum. Oracle tenants pick from a freeform-ish vocabulary; match against
+# the most common terms.
+_EMPLOYMENT_TYPE_PATTERNS = {
+    "intern": "INTERN",
+    "internship": "INTERN",
+    "co-op": "INTERN",
+    "temporary": "TEMPORARY",
+    "seasonal": "TEMPORARY",
+    "contractor": "CONTRACT",
+    "contract": "CONTRACT",
+    "fixed-term": "CONTRACT",
+    "fixed term": "CONTRACT",
+    "part-time": "PART_TIME",
+    "part time": "PART_TIME",
+    "parttime": "PART_TIME",
+    "full-time": "FULL_TIME",
+    "full time": "FULL_TIME",
+    "fulltime": "FULL_TIME",
+    "regular": "FULL_TIME",
+    "permanent": "FULL_TIME",
+}
+
+
+def _normalize_oracle_target(raw_url: str) -> tuple[str, str]:
+    """Return ``(host_root, site_number)`` for Oracle careers URLs.
+
+    The tenant CSV stores public CandidateExperience URLs such as
+    ``https://<host>/hcmUI/CandidateExperience/en/sites/CX_1``. Oracle's REST API
+    lives at the host root, while the site number belongs in the finder string.
+    Keep supporting the older ``https://<host>?site_number=CX_...`` form too.
+    """
+    match = SITE_RE.search(raw_url)
+    site = match.group(1) if match else DEFAULT_SITE
+    parsed = urlparse(raw_url)
+    if parsed.scheme and parsed.netloc:
+        path_site = SITE_PATH_RE.search(parsed.path)
+        if not match and path_site:
+            site = path_site.group(1)
+        try:
+            port = parsed.port
+        except ValueError:
+            port = -1
+        host = (parsed.hostname or "").lower().rstrip(".")
+        if (
+            parsed.scheme != "https"
+            or parsed.username is not None
+            or parsed.password is not None
+            or port not in (None, 443)
+            or not _HOST_RE.match(host)
+            or host.rsplit(".", 1)[-1].isdigit()
+        ):
+            raise ValueError(f"Oracle careers address must be a plain https:// domain name, got {raw_url!r}")
+        return f"https://{host}", site
+    return raw_url.split("?", 1)[0].rstrip("/"), site
+
+
+@ScraperRegistry.register(ATSType.ORACLE)
+class OracleScraper(BaseScraper):
+    """Oracle scraper — `company_slug` is the full careers URL.
+
+    Optionally append `?site_number=CX_xxxxx` to the URL to target a specific
+    Oracle careers site within the tenant.
+    """
+
+    ats = ATSType.ORACLE
+
+    default_headers: ClassVar[dict[str, str]] = {"Accept": "application/json"}
+
+    def __init__(
+        self,
+        company_slug: str,
+        *,
+        company_name: str | None = None,
+        timeout: float = 30.0,
+        include_descriptions: bool = True,
+        proxy: str | None = None,
+    ) -> None:
+        super().__init__(
+            company_slug,
+            timeout=timeout,
+            include_descriptions=include_descriptions,
+            proxy=proxy,
+        )
+        self.company_name = company_name
+
+    def get_description(self, job: Job) -> str | None:
+        if job.description:
+            return job.description
+        job_copy = copy.copy(job)
+        base, _site = _normalize_oracle_target(self.company_slug)
+        if not base.startswith(("http://", "https://")):
+            return None
+        detail_url = (
+            f"{base}/hcmRestApi/resources/latest/"
+            "recruitingCEJobRequisitionDetails"
+        )
+
+        async def run() -> str | None:
+            async with self.make_fetcher() as fetch:
+                sem = asyncio.Semaphore(1)
+                await self._enrich_detail(fetch, sem, detail_url, job_copy)
+            job.raw = job_copy.raw
+            return job_copy.description
+
+        return self._run_sync(run())
+
+    async def afetch(self) -> list[Job]:
+        base, site = _normalize_oracle_target(self.company_slug)
+        if not base.startswith(("http://", "https://")):
+            raise ScraperError(
+                f"Oracle slug must be a full URL (https://...oraclecloud.com), got {base!r}"
+            )
+        api = f"{base}/hcmRestApi/resources/latest/recruitingCEJobRequisitions"
+
+        jobs: dict[str, Job] = {}
+        async with self.make_fetcher(missing_host_not_found=True) as fetch:
+            total = await self._collect(fetch, api, base, site, jobs)
+            if isinstance(total, int) and len(jobs) < total:
+                logger.warning(
+                    "Oracle (%s, site %s) announced %d jobs, collected %d",
+                    base, site, total, len(jobs),
+                )
+            all_jobs = list(jobs.values())
+
+            if self.include_descriptions and all_jobs:
+                sem = asyncio.Semaphore(DETAIL_CONCURRENCY)
+                detail_url = (
+                    f"{base}/hcmRestApi/resources/latest/"
+                    "recruitingCEJobRequisitionDetails"
+                )
+                await asyncio.gather(*(
+                    self._enrich_detail(fetch, sem, detail_url, j)
+                    for j in all_jobs
+                ))
+        return all_jobs
+
+    async def _collect(
+        self,
+        fetch: Fetcher,
+        api: str,
+        base: str,
+        site: str,
+        jobs: dict[str, Job],
+        facet: str = "",
+    ) -> int | None:
+        """Read every listing matching ``facet`` into ``jobs``; return the
+        announced count."""
+        first = await self._fetch_page(fetch, api, site, offset=0, facet=facet)
+        items, total = _unwrap(first)
+        self._add_jobs(items, base, site, jobs)
+        if not isinstance(total, int) or total <= len(items):
+            return total
+        if total > RESULT_WINDOW and not facet:
+            for part in POSTING_DATE_PARTS:
+                await self._collect(
+                    fetch, api, base, site, jobs,
+                    facet=f"selectedPostingDatesFacet={part}",
+                )
+            return total
+        # Use `len(items)` as the actual page size (Oracle may return less
+        # than the requested limit on the first page, e.g. 198 instead of 200).
+        page_size = max(len(items), 1)
+        for offset in range(page_size, min(total, RESULT_WINDOW), page_size):
+            payload = await self._fetch_page(
+                fetch, api, site, offset=offset, facet=facet
+            )
+            page_items, _ = _unwrap(payload)
+            if not page_items:
+                break
+            self._add_jobs(page_items, base, site, jobs)
+        return total
+
+    def _add_jobs(
+        self,
+        items: list[dict[str, Any]],
+        base: str,
+        site: str,
+        jobs: dict[str, Job],
+    ) -> None:
+        for item in items:
+            job = self._parse_job(item, base, site)
+            if job.ats_id and job.ats_id not in jobs:
+                jobs[job.ats_id] = job
+
+    async def _enrich_detail(
+        self,
+        fetch: Fetcher,
+        sem: asyncio.Semaphore,
+        detail_url: str,
+        job: Job,
+    ) -> None:
+        # Best-effort: detail failures keep the listing-derived row
+        # (CompanyNotFoundError subclasses ScraperError). A listing
+        # ``ShortDescriptionStr`` is only a summary, so it does not skip
+        # the request; it stays as the fallback when the detail has no
+        # external sections.
+        source_id = _oracle_source_id(job)
+        if not source_id:
+            return
+        async with sem:
+            try:
+                response = await fetch.request(
+                    "GET",
+                    detail_url,
+                    params={"finder": f"ById;Id={source_id}", "onlyData": "true"},
+                )
+            except ScraperError:
+                return
+        try:
+            data = response.json()
+        except ValueError:
+            return
+        items = data.get("items") or []
+        if not items or not isinstance(items[0], dict):
+            return
+        detail = items[0]
+        contract = detail.get("ContractType")
+        if isinstance(contract, str) and contract.strip():
+            job.raw = {**(job.raw or {}), "ContractType": contract}
+
+        # Concatenate the three external sections — description /
+        # qualifications / responsibilities — into a single plain-text
+        # body, capped at 25k chars.
+        parts: list[str] = []
+        for key in (
+            "ExternalDescriptionStr",
+            "ExternalResponsibilitiesStr",
+            "ExternalQualificationsStr",
+        ):
+            v = detail.get(key)
+            # Kept only when text is left once the markup is gone:
+            # ``<p></p>`` must not replace the listing summary with "".
+            text = _strip_html(v) if isinstance(v, str) else ""
+            if text:
+                parts.append(text)
+        if parts:
+            job.description = "\n\n".join(parts)[:25_000]
+
+    async def _fetch_page(
+        self,
+        fetch: Fetcher,
+        api: str,
+        site: str,
+        *,
+        offset: int,
+        facet: str = "",
+    ) -> dict[str, Any]:
+        finder = f"findReqs;siteNumber={site},limit={PAGE_LIMIT},offset={offset}"
+        if facet:
+            finder += f",{facet}"
+        params = {
+            "onlyData": "true",
+            # Pagination params MUST live inside the `finder` string —
+            # Oracle silently ignores top-level `limit`/`offset` and returns
+            # a fixed 25 results from the first page when they're external.
+            "finder": finder,
+            # Without `expand=requisitionList`, the response only contains
+            # search-context metadata (facets, totalCount), not actual jobs.
+            "expand": "requisitionList",
+        }
+        return await fetch.get_json(api, params=params)
+
+    def _parse_job(self, item: dict[str, Any], base: str, site: str) -> Job:
+        source_id = str(item.get("Id") or item.get("RequisitionNumber") or "")
+        host = urlparse(base).hostname or self.company_slug
+        ats_id = f"{host.casefold()}:{source_id}" if source_id else ""
+        company = self.company_name or host
+        title = item.get("Title") or "Untitled"
+
+        # Description from the listing's ``ShortDescriptionStr`` when
+        # populated. Detail enrichment overwrites this with the longer
+        # ``ExternalDescriptionStr`` when enabled.
+        short_desc = item.get("ShortDescriptionStr")
+        description = (
+            _strip_html(short_desc)[:25_000]
+            if isinstance(short_desc, str) and short_desc.strip()
+            else None
+        )
+
+        # ``WorkplaceTypeCode`` is a stable enum (``ORA_REMOTE`` /
+        # ``ORA_ON_SITE`` / ``ORA_HYBRID``); the textual ``WorkplaceType``
+        # field is locale-dependent. Use the code.
+        workplace_code = item.get("WorkplaceTypeCode")
+        is_remote: bool | None = None
+        if isinstance(workplace_code, str):
+            is_remote = _REMOTE_BY_CODE.get(workplace_code.strip().upper())
+
+        # Department — Oracle tenants populate one of these three; pick
+        # the most specific available.
+        department: str | None = None
+        for key in ("Department", "Organization", "BusinessUnit"):
+            v = item.get(key)
+            if isinstance(v, str) and v.strip():
+                department = v.strip()
+                break
+
+        # Employment type — try a chain of fields, mapping each through
+        # the freeform-vocabulary table.
+        employment_type: str | None = None
+        commitment: str | None = None
+        for key in ("WorkerType", "JobType", "ContractType", "JobSchedule"):
+            v = item.get(key)
+            if isinstance(v, str) and v.strip():
+                norm = v.strip().lower()
+                if commitment is None:
+                    commitment = v.strip()
+                if employment_type is None:
+                    for needle, mapped in _EMPLOYMENT_TYPE_PATTERNS.items():
+                        if needle in norm:
+                            employment_type = mapped
+                            break
+                if employment_type is not None:
+                    break
+
+        # Requisition id — Oracle stores the human-readable req number
+        # under multiple keys depending on the API version.
+        req_raw = (
+            item.get("RequisitionNumber")
+            or item.get("RequisitionId")
+            or item.get("ReqNumber")
+        )
+        requisition_id = str(req_raw).strip() if req_raw else None
+
+        # Team — JobFamily is the closest analog when it's a string.
+        team_raw = item.get("JobFamilyName") or item.get("JobFamily")
+        team = (
+            team_raw.strip() if isinstance(team_raw, str) and team_raw.strip()
+            else None
+        )
+
+        raw: dict[str, Any] = {"oracle_id": source_id} if source_id else {}
+        for k in ("Category", "JobFamily", "JobFamilyName",
+                  "JobFunction", "JobFunctionCode", "WorkLocation",
+                  "WorkerType", "WorkerCategory", "WorkplaceTypeCode",
+                  "ContractType", "JobSchedule", "JobShift", "JobType",
+                  "Department", "Organization", "BusinessUnit",
+                  "PrimaryLocationCountry", "GeographyId", "LegalEmployer"):
+            v = item.get(k)
+            if v not in (None, "", [], False):
+                raw[k] = v
+
+        return Job(
+            url=item.get("ExternalURL")
+            or f"{base}/hcmUI/CandidateExperience/en/sites/{site}/job/{source_id}",
+            title=title,
+            company=company,
+            ats_type=ATSType.ORACLE,
+            ats_id=ats_id,
+            location=item.get("PrimaryLocation"),
+            is_remote=is_remote,
+            department=department,
+            team=team,
+            employment_type=employment_type,
+            commitment=commitment,
+            description=description,
+            requisition_id=requisition_id,
+            posted_at=_parse_iso(item.get("PostedDate") or item.get("CreatedOn")),
+            fetched_at=datetime.now(UTC),
+            raw=raw or None,
+        )
+
+
+def _oracle_source_id(job: Job) -> str | None:
+    if job.raw:
+        raw_id = job.raw.get("oracle_id")
+        if raw_id is not None and str(raw_id).strip():
+            return str(raw_id).strip()
+    if not job.ats_id:
+        return None
+    return job.ats_id.rsplit(":", 1)[-1].strip() or None
+
+
+def _unwrap(payload: dict[str, Any]) -> tuple[list[dict[str, Any]], int | None]:
+    """Pull ``(requisitions, totalJobsCount)`` from Oracle's response.
+
+    Oracle wraps the actual list at ``items[0].requisitionList`` and exposes
+    the real total at ``items[0].TotalJobsCount``. Without ``expand=requisitionList``
+    the inner list is missing entirely (only facet metadata returns).
+    """
+    items = payload.get("items") or []
+    if not items or not isinstance(items[0], dict):
+        return [], None
+    item0 = items[0]
+    reqs = item0.get("requisitionList")
+    if not isinstance(reqs, list):
+        return [], item0.get("TotalJobsCount")
+    return reqs, item0.get("TotalJobsCount")
+
+
+def _strip_html(text: str) -> str:
+    import html as html_mod
+    out = _TAG_RE.sub(" ", text)
+    out = html_mod.unescape(out)
+    return re.sub(r"\s+", " ", out).strip()
+
+
+def _parse_iso(value: str | None) -> datetime | None:
+    if not value:
+        return None
+    try:
+        return datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None

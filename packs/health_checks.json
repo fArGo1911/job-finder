@@ -1,0 +1,18 @@
+{
+ "_about": "The registry of Health checks (S52 E4): each check, its applicability in jf/checkup.py and its repair action in jf/web/static/js/page.js. Labels come from packs/health_copy.json.",
+ "checks": [
+  {"id": "files", "applies": "always", "fix": {"action": "copy", "target": "", "label": "copy"}},
+  {"id": "disk", "applies": "always", "fix": {"action": "storage", "target": "", "label": "storage"}},
+  {"id": "folder", "applies": "always", "fix": {"action": "copy", "target": "", "label": "copy"}},
+  {"id": "backups", "applies": "always", "fix": {"action": "backup", "target": "", "label": "backup"}},
+  {"id": "cv", "applies": "always", "fix": {"action": "settings", "target": "cvs", "label": "cv"}},
+  {"id": "contacts", "applies": "always", "fix": {"action": "settings", "target": "data", "label": "contacts"}},
+  {"id": "paid_service", "applies": "always", "fix": {"action": "settings", "target": "sources", "label": "paid_service"}},
+  {"id": "mail", "applies": "mail_chosen", "fix": {"action": "settings", "target": "connections", "label": "mail"}},
+  {"id": "paid", "applies": "paid_chosen", "fix": {"action": "settings", "target": "sources", "label": "token"}},
+  {"id": "ai_local", "applies": "ai_local_chosen", "fix": {"action": "setup_ai", "target": "", "label": "ai_local"}},
+  {"id": "timed", "applies": "always", "fix": {"action": "diag", "target": "", "label": "timed"}},
+  {"id": "source", "applies": "always", "fix": {"action": "problems", "target": "", "label": "problem"}},
+  {"id": "problems", "applies": "always", "fix": {"action": "problems", "target": "", "label": "problem"}}
+ ]
+}

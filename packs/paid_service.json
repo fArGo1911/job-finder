@@ -1,0 +1,12 @@
+{
+ "_about": "The preferred paid LinkedIn search. Job Finder checks each Apify account's access before selecting the service. Keep the stable Actor ID and pin an explicitly verified build in this file.",
+ "name": "Job Finder Search",
+ "id": "ClEfcaXAjImMWlrcR",
+ "slug": "fargo/job-finder-search",
+ "preferred_when_ready": true,
+ "contract_version": "1.0",
+ "build": "0.4.2",
+ "memory_mbytes": 256,
+ "fallback_actor": "2rJKkhh7vjpX7pvjg",
+ "linkedin_countries": "AT AU BE BG CA CH CY CZ DE DK EE ES FI FR GB GR HR HU IE IS IT LI LT LU LV MT NL NO PL PT RO SE SI SK US"
+}

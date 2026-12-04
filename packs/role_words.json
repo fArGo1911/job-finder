@@ -1,0 +1,1197 @@
+{
+ "_about": "Role words that mean the same job in another language or under another name (P6.4, advert languages). level_words are the words of a title that show seniority (they are not part of a role's own name). Used only for a profile that names its own roles: if the last word of one of the person's roles is in a group's 'words', the group's 'also' words let a title in German or Swedish (or a compound such as Softwareentwickler) through the title check. Data, not code: add a group here, never in jf/matching.py. All words lower-case. Written for these tests; a native reader should confirm them before the Swedish catalogue ships (P6.3). level_classes: the words of a title that say low (junior, graduate ...), senior or top level; a title that states a level far from the person's own is scored down. generic_words: words every advert has (manager, team, operations ...): sharing only these is not evidence from the person's CV. role_nouns: the words that end a job title (specific ones can stand alone, generic ones need a word before them); used to suggest roles from the prose of a CV. by_country (25 Nov 2026): the words of a group in each country's language, used as EXTRA search words for a role of the person's own that is only a job noun (jf/role_aliases.py); every by_country word is also in 'also'. query_modifiers: qualification words that do not make a role a field (Registered Nurse).",
+ "source": "written for this project, 25 Nov 2026",
+ "licence": "same as the program",
+ "common_search_titles": [
+    {
+      "function": "customer service",
+      "senior": false,
+      "exact_title": true,
+      "titles": {
+        "en": [
+          "customer service representative",
+          "customer service advisor",
+          "customer service officer",
+          "contact centre agent",
+          "customer support specialist",
+          "customer service agent",
+          "customer service specialist",
+          "customer support representative",
+          "customer support officer",
+          "customer service officers",
+          "customer service",
+          "customer service inbound",
+          "inbound customer service retention",
+          "customer service & employment services officers",
+          "customer service insurance call centre",
+          "customer service consultant",
+          "customer service executive",
+          "customer service coordinator",
+          "customer support agent",
+          "customer care associate",
+          "customer care specialist",
+          "customer experience associate",
+          "customer service assistant",
+          "retail customer service"
+        ]
+      }
+    },
+    {
+      "function": "operations",
+      "senior": false,
+      "exact_title": true,
+      "titles": {
+        "en": [
+          "operations manager",
+          "site operations manager",
+          "logistics operations manager",
+          "transport operations manager",
+          "warehouse operations manager",
+          "servicing operations manager",
+          "loyalty operations manager"
+        ]
+      }
+    }
+  ],
+  "senior_search_titles": [
+  {
+   "function": "sales",
+   "related_titles": ["senior account executive", "senior enterprise account executive"],
+   "titles": {
+    "en": ["sales director", "head of enterprise sales", "director of sales", "head of sales", "enterprise sales director"],
+    "sv": ["försäljningschef", "försäljningschef för företagskunder", "försäljningsdirektör"],
+    "de": ["vertriebsleiter", "vertriebsdirektor"],
+    "fr": ["directeur des ventes", "directrice des ventes"],
+    "es": ["director de ventas", "directora de ventas"]
+   }
+  },
+  {
+   "function": "technology",
+   "titles": {
+    "en": ["senior software engineer", "senior software developer"],
+    "sv": ["senior systemutvecklare", "senior mjukvaruutvecklare"],
+    "de": ["senior softwareentwickler", "senior softwareentwicklerin"],
+    "fr": ["ingénieur logiciel senior", "développeur logiciel senior"]
+   }
+  },
+  {
+   "function": "finance",
+   "titles": {
+    "en": ["finance director", "director of finance", "head of finance"],
+    "sv": ["finanschef", "ekonomichef"],
+    "de": ["finanzdirektor", "leiter finanzen"]
+   }
+  },
+  {
+   "function": "finance",
+   "exact_title": true,
+   "titles": {
+    "en": ["senior accountant", "senior financial accountant"]
+   }
+  }
+ ],
+ "groups": [
+  {
+   "words": [
+    "engineer",
+    "developer",
+    "programmer"
+   ],
+   "also": [
+    "konstrukteur",
+    "konstruktör",
+    "konstruktor",
+    "entwickler",
+    "ingenieur",
+    "utvecklare",
+    "ingenjör",
+    "ingenjor",
+    "programmerare",
+    "ingeniero",
+    "ingeniera",
+    "desarrollador",
+    "desarrolladora",
+    "programador",
+    "programadora",
+    "ontwikkelaar",
+    "programmeur"
+   ],
+   "by_country": {
+    "de": [
+     "konstrukteur",
+     "entwickler",
+     "ingenieur"
+    ],
+    "se": [
+     "konstruktör",
+     "konstruktor",
+     "utvecklare",
+     "ingenjör",
+     "ingenjor",
+     "programmerare"
+    ],
+    "es": [
+     "ingeniero",
+     "ingeniera",
+     "desarrollador",
+     "desarrolladora",
+     "programador",
+     "programadora"
+    ],
+    "nl": [
+     "ingenieur",
+     "ontwikkelaar",
+     "programmeur"
+    ]
+   }
+  },
+  {
+   "words": [
+    "nurse",
+    "sister",
+    "matron",
+    "practitioner"
+   ],
+   "also": [
+    "krankenpfleger",
+    "krankenschwester",
+    "pflegefachkraft",
+    "sjuksköterska",
+    "sjukskoterska",
+    "enfermero",
+    "enfermera",
+    "verpleegkundige",
+    "verpleegster"
+   ],
+   "by_country": {
+    "de": [
+     "krankenpfleger",
+     "krankenschwester",
+     "pflegefachkraft"
+    ],
+    "se": [
+     "sjuksköterska",
+     "sjukskoterska"
+    ],
+    "es": [
+     "enfermero",
+     "enfermera"
+    ],
+    "nl": [
+     "verpleegkundige",
+     "verpleegster"
+    ]
+   }
+  },
+  {
+   "words": [
+    "solicitor",
+    "lawyer",
+    "attorney",
+    "counsel"
+   ],
+   "also": [
+    "rechtsanwalt",
+    "rechtsanwältin",
+    "anwalt",
+    "anwältin",
+    "jurist",
+    "advokat",
+    "abogado",
+    "abogada",
+    "jurista",
+    "advocaat"
+   ],
+   "by_country": {
+    "de": [
+     "rechtsanwalt",
+     "rechtsanwältin",
+     "anwalt",
+     "anwältin",
+     "jurist"
+    ],
+    "se": [
+     "advokat",
+     "jurist"
+    ],
+    "es": [
+     "abogado",
+     "abogada",
+     "jurista"
+    ],
+    "nl": [
+     "advocaat",
+     "jurist"
+    ]
+   }
+  },
+  {
+   "words": [
+    "teacher",
+    "tutor",
+    "lecturer",
+    "instructor"
+   ],
+   "also": [
+    "lehrer",
+    "lehrerin",
+    "dozent",
+    "dozentin",
+    "lärare",
+    "larare",
+    "lektor",
+    "profesor",
+    "profesora",
+    "maestro",
+    "maestra",
+    "docente",
+    "leraar",
+    "lerares",
+    "docent"
+   ],
+   "by_country": {
+    "de": [
+     "lehrer",
+     "lehrerin",
+     "dozent",
+     "dozentin"
+    ],
+    "se": [
+     "lärare",
+     "larare",
+     "lektor"
+    ],
+    "es": [
+     "profesor",
+     "profesora",
+     "maestro",
+     "maestra",
+     "docente"
+    ],
+    "nl": [
+     "leraar",
+     "lerares",
+     "docent"
+    ]
+   }
+  },
+  {
+   "words": [
+    "accountant",
+    "bookkeeper",
+    "auditor"
+   ],
+   "also": [
+    "buchhalter",
+    "buchhalterin",
+    "wirtschaftsprüfer",
+    "steuerberater",
+    "redovisningsekonom",
+    "revisor",
+    "bokförare",
+    "bokforare",
+    "contable",
+    "contador",
+    "boekhouder",
+    "boekhoudster"
+   ],
+   "by_country": {
+    "de": [
+     "buchhalter",
+     "buchhalterin",
+     "wirtschaftsprüfer",
+     "steuerberater"
+    ],
+    "se": [
+     "redovisningsekonom",
+     "revisor",
+     "bokförare",
+     "bokforare"
+    ],
+    "es": [
+     "contable",
+     "contador"
+    ],
+    "nl": [
+     "boekhouder",
+     "boekhoudster"
+    ]
+   }
+  },
+  {
+   "words": [
+    "electrician"
+   ],
+   "also": [
+    "elektriker",
+    "elektrikerin",
+    "elektroniker",
+    "electricista",
+    "elektricien",
+    "elektromonteur"
+   ],
+   "by_country": {
+    "de": [
+     "elektriker",
+     "elektrikerin",
+     "elektroniker"
+    ],
+    "se": [
+     "elektriker"
+    ],
+    "es": [
+     "electricista"
+    ],
+    "nl": [
+     "elektricien",
+     "elektromonteur"
+    ]
+   }
+  },
+  {
+   "words": [
+    "chef",
+    "cook"
+   ],
+   "also": [
+    "koch",
+    "köchin",
+    "kochin",
+    "kock",
+    "cocinero",
+    "cocinera"
+   ],
+   "by_country": {
+    "de": [
+     "koch",
+     "köchin",
+     "kochin"
+    ],
+    "se": [
+     "kock"
+    ],
+    "es": [
+     "cocinero",
+     "cocinera"
+    ]
+   }
+  },
+  {
+   "words": [
+    "doctor",
+    "physician",
+    "surgeon"
+   ],
+   "also": [
+    "arzt",
+    "ärztin",
+    "arztin",
+    "läkare",
+    "lakare",
+    "chirurg",
+    "médico",
+    "medico",
+    "médica",
+    "cirujano",
+    "huisarts"
+   ],
+   "by_country": {
+    "de": [
+     "arzt",
+     "ärztin",
+     "arztin",
+     "chirurg"
+    ],
+    "se": [
+     "läkare",
+     "lakare"
+    ],
+    "es": [
+     "médico",
+     "medico",
+     "médica",
+     "cirujano"
+    ],
+    "nl": [
+     "huisarts",
+     "chirurg"
+    ]
+   }
+  },
+  {
+   "words": [
+    "pharmacist"
+   ],
+   "also": [
+    "apotheker",
+    "apothekerin",
+    "apotekare",
+    "farmaceut",
+    "farmacéutico",
+    "farmaceutico",
+    "farmacéutica"
+   ],
+   "by_country": {
+    "de": [
+     "apotheker",
+     "apothekerin"
+    ],
+    "se": [
+     "apotekare",
+     "farmaceut"
+    ],
+    "es": [
+     "farmacéutico",
+     "farmaceutico",
+     "farmacéutica"
+    ],
+    "nl": [
+     "apotheker"
+    ]
+   }
+  },
+  {
+   "words": [
+    "driver"
+   ],
+   "also": [
+    "fahrer",
+    "kraftfahrer",
+    "förare",
+    "forare",
+    "chaufför",
+    "chauffor",
+    "chófer",
+    "chofer",
+    "repartidor",
+    "chauffeur",
+    "bestuurder"
+   ],
+   "by_country": {
+    "de": [
+     "fahrer",
+     "kraftfahrer"
+    ],
+    "se": [
+     "förare",
+     "forare",
+     "chaufför",
+     "chauffor"
+    ],
+    "es": [
+     "chófer",
+     "chofer",
+     "repartidor"
+    ],
+    "nl": [
+     "chauffeur",
+     "bestuurder"
+    ]
+   }
+  },
+  {
+   "words": [
+    "carer",
+    "caregiver"
+   ],
+   "also": [
+    "pfleger",
+    "pflegerin",
+    "betreuer",
+    "betreuerin",
+    "vårdare",
+    "vardare",
+    "undersköterska",
+    "underskoterska",
+    "cuidador",
+    "cuidadora",
+    "verzorgende",
+    "verzorger"
+   ],
+   "by_country": {
+    "de": [
+     "pfleger",
+     "pflegerin",
+     "betreuer",
+     "betreuerin"
+    ],
+    "se": [
+     "vårdare",
+     "vardare",
+     "undersköterska",
+     "underskoterska"
+    ],
+    "es": [
+     "cuidador",
+     "cuidadora"
+    ],
+    "nl": [
+     "verzorgende",
+     "verzorger"
+    ]
+   }
+  },
+  {
+   "words": [
+    "mechanic",
+    "fitter"
+   ],
+   "also": [
+    "mechaniker",
+    "mechanikerin",
+    "schlosser",
+    "mekaniker",
+    "mecánico",
+    "mecanico",
+    "monteur",
+    "mecanicien"
+   ],
+   "by_country": {
+    "de": [
+     "mechaniker",
+     "mechanikerin",
+     "schlosser"
+    ],
+    "se": [
+     "mekaniker"
+    ],
+    "es": [
+     "mecánico",
+     "mecanico"
+    ],
+    "nl": [
+     "monteur",
+     "mecanicien"
+    ]
+   }
+  },
+  {
+   "words": [
+    "architect"
+   ],
+   "also": [
+    "architekt",
+    "architektin",
+    "arkitekt",
+    "arquitecto",
+    "arquitecta"
+   ],
+   "by_country": {
+    "de": [
+     "architekt",
+     "architektin"
+    ],
+    "se": [
+     "arkitekt"
+    ],
+    "es": [
+     "arquitecto",
+     "arquitecta"
+    ]
+   }
+  },
+  {
+   "words": [
+    "warehouse",
+    "picker",
+    "storeman"
+   ],
+   "also": [
+    "lagerarbeiter",
+    "lagerist",
+    "lagerarbetare",
+    "lagerpersonal",
+    "almacenero",
+    "magazijnmedewerker"
+   ],
+   "by_country": {
+    "de": [
+     "lagerarbeiter",
+     "lagerist"
+    ],
+    "se": [
+     "lagerarbetare",
+     "lagerpersonal"
+    ],
+    "es": [
+     "almacenero"
+    ],
+    "nl": [
+     "magazijnmedewerker"
+    ]
+   }
+  },
+  {
+   "words": [
+    "designer",
+    "illustrator"
+   ],
+   "also": [
+    "gestalter",
+    "gestalterin",
+    "formgeber",
+    "formgivare",
+    "grafiker",
+    "grafikerin",
+    "diseñador",
+    "disenador",
+    "diseñadora",
+    "ontwerper"
+   ],
+   "by_country": {
+    "de": [
+     "gestalter",
+     "gestalterin",
+     "formgeber"
+    ],
+    "se": [
+     "formgivare",
+     "grafiker"
+    ],
+    "es": [
+     "diseñador",
+     "disenador",
+     "diseñadora"
+    ],
+    "nl": [
+     "ontwerper"
+    ]
+   }
+  }
+ ],
+ "level_words": [
+  "senior",
+  "junior",
+  "lead",
+  "principal",
+  "staff",
+  "head",
+  "chief",
+  "director",
+  "manager",
+  "deputy",
+  "associate",
+  "assistant",
+  "trainee",
+  "sister",
+  "charge",
+  "counsel",
+  "consultant"
+ ],
+ "level_classes": {
+  "low": [
+   "junior",
+   "graduate",
+   "trainee",
+   "intern",
+   "internship",
+   "apprentice",
+   "assistant",
+   "entry",
+   "entry-level",
+   "placement",
+   "volunteer"
+  ],
+  "senior": [
+   "senior",
+   "lead",
+   "principal",
+   "staff"
+  ],
+  "top": [
+   "head",
+   "director",
+   "chief",
+   "vp",
+   "svp",
+   "evp",
+   "vice",
+   "president"
+  ]
+ },
+ "generic_words": [
+  "dag",
+  "dagar",
+  "kollegor",
+  "nya",
+  "personlig",
+  "personliga",
+  "utbildning",
+  "kollegor",
+  "manager",
+  "management",
+  "managing",
+  "team",
+  "teams",
+  "business",
+  "service",
+  "services",
+  "experience",
+  "experienced",
+  "operations",
+  "operational",
+  "operation",
+  "support",
+  "company",
+  "companies",
+  "role",
+  "roles",
+  "work",
+  "working",
+  "skills",
+  "skill",
+  "global",
+  "international",
+  "executive",
+  "officer",
+  "specialist",
+  "coordinator",
+  "administrator",
+  "consultant",
+  "advisor",
+  "adviser",
+  "und",
+  "oder",
+  "für",
+  "mit",
+  "im",
+  "bei",
+  "ausbildung",
+  "berufserfahrung",
+  "erfahrung",
+  "och",
+  "eller",
+  "för",
+  "med",
+  "inom",
+  "erfarenhet",
+  "före",
+  "efter"
+ ],
+ "title_words": {
+  "level_extra": [
+   "associate",
+   "deputy",
+   "charge",
+   "teamledare",
+   "gruppchef",
+   "teamleiter"
+  ],
+  "scope": [
+   "group",
+   "global",
+   "international",
+   "regional",
+   "national",
+   "european",
+   "worldwide",
+   "corporate"
+  ],
+  "place_tags": [
+   "uk",
+   "eu",
+   "us",
+   "usa",
+   "emea",
+   "apac",
+   "apj",
+   "amer",
+   "americas",
+   "latam",
+   "mena",
+   "cee",
+   "anz",
+   "dach",
+   "benelux",
+   "nordics",
+   "norden",
+   "remote",
+   "hybrid",
+   "onsite",
+   "wfh"
+  ],
+  "tail_tags": [
+   "programme",
+   "program",
+   "scheme",
+   "intake",
+   "cohort",
+   "vacancy",
+   "wanted",
+   "required",
+   "natt",
+   "dag",
+   "dagtid",
+   "kväll",
+   "sökes",
+   "gesucht",
+   "vollzeit",
+   "teilzeit",
+   "heltid",
+   "deltid"
+  ],
+  "ladder": {
+   "0": [
+    "trainee",
+    "graduate",
+    "intern",
+    "internship",
+    "apprentice",
+    "apprenticeship",
+    "entry",
+    "entry-level",
+    "placement",
+    "volunteer"
+   ],
+   "1": [
+    "junior",
+    "assistant",
+    "associate",
+    "jr"
+   ],
+   "3": [
+    "senior",
+    "sr",
+    "deputy"
+   ],
+   "4": [
+    "lead",
+    "principal",
+    "staff",
+    "head",
+    "teamledare",
+    "teamleiter",
+    "gruppchef"
+   ],
+   "5": [
+    "director",
+    "chief",
+    "vp",
+    "svp",
+    "evp",
+    "vice",
+    "president"
+   ]
+  },
+  "no_experience": [
+   "no experience needed",
+   "no experience required",
+   "no previous experience",
+   "no prior experience",
+   "no relevant experience",
+   "no formal experience",
+   "no experience necessary",
+   "entry level",
+   "entry-level",
+   "graduate scheme",
+   "graduate programme",
+   "graduate program",
+   "apprenticeship"
+  ],
+  "degree_words": [
+   "ba",
+   "bsc",
+   "msc",
+   "mba",
+   "ma",
+   "phd",
+   "dphil",
+   "llb",
+   "llm",
+   "beng",
+   "meng",
+   "bachelor",
+   "bachelors",
+   "master",
+   "masters",
+   "degree",
+   "diploma",
+   "certificate",
+   "hons",
+   "honours",
+   "gcse",
+   "nvq",
+   "btec",
+   "foundation"
+  ],
+  "number_words": [
+   "one",
+   "two",
+   "three",
+   "four",
+   "five",
+   "six",
+   "seven",
+   "eight",
+   "nine",
+   "ten",
+   "eleven",
+   "twelve",
+   "twenty",
+   "thirty",
+   "hundred"
+  ],
+  "only_before": {
+   "staff": [
+    "engineer",
+    "developer",
+    "programmer",
+    "architect",
+    "designer",
+    "scientist",
+    "analyst"
+   ]
+  },
+  "rank_words": {
+   "_about": "Setup's level suggestion from the CV's own title (jf/setup_api.py _title_level; Opus review 2 of MATCH-TRUST2, item 6). lowers: a word before a ladder word that puts the title one step below it ('Assistant Director', 'Associate Director': senior, not leader). not_ranks: phrases in which a ladder word names the work, not a rank ('Lead Generation', 'Director of Photography'). A lead, principal or staff word before an individual contributor's noun (only_before.staff) is senior, never leader.",
+   "lowers": ["assistant", "associate", "biträdande", "ställföreträdande", "stellvertretende", "stellvertretender", "adjoint", "adjointe", "adjunto", "adjunta", "aggiunto", "plaatsvervangend"],
+   "not_ranks": ["lead generation", "director of photography", "photography director", "casting director", "funeral director", "musical director"]
+  },
+  "default_head": "manager",
+  "split_words": [
+   "of",
+   "for",
+   "für",
+   "fur",
+   "för",
+   "for",
+   "i",
+   "på",
+   "till",
+   "inom",
+   "vid",
+   "hos",
+   "bei",
+   "im",
+   "zur",
+   "zum"
+  ],
+  "modifier_groups": [
+   [
+    "electronics",
+    "electronic",
+    "elektronik",
+    "elektronisk",
+    "elektronikutveckling",
+    "pcb",
+    "hardware"
+   ],
+   [
+    "mechanical",
+    "mechanics",
+    "mechanik",
+    "maschinenbau",
+    "mekanik",
+    "mekanisk"
+   ],
+   [
+    "software",
+    "mjukvaru",
+    "mjukvara",
+    "backend",
+    "frontend",
+    "fullstack",
+    "full",
+    "stack",
+    "web",
+    "application",
+    "applications",
+    "platform",
+    "cloud",
+    "mobile"
+   ],
+   [
+    "warehouse",
+    "logistics",
+    "distribution",
+    "supply",
+    "inventory",
+    "fulfilment",
+    "fulfillment",
+    "transport"
+   ],
+   [
+    "nurse",
+    "nursing",
+    "ward",
+    "clinical",
+    "medical",
+    "registered",
+    "healthcare"
+   ],
+   [
+    "finance",
+    "financial",
+    "accounting",
+    "accounts",
+    "treasury"
+   ],
+   [
+    "teacher",
+    "teaching",
+    "school",
+    "education",
+    "classroom"
+   ],
+   [
+    "shop",
+    "retail",
+    "store",
+    "shopfloor"
+   ]
+  ],
+  "days": [
+   "monday",
+   "tuesday",
+   "wednesday",
+   "thursday",
+   "friday",
+   "saturday",
+   "sunday",
+   "saturdays",
+   "sundays",
+   "weekends",
+   "weekend",
+   "evenings",
+   "nights",
+   "days"
+  ],
+  "skip": [
+   "and",
+   "the",
+   "a",
+   "an",
+   "&",
+   "in",
+   "at",
+   "to",
+   "with",
+   "und",
+   "och",
+   "oder",
+   "eller",
+   "-",
+   "/"
+  ],
+  "abbreviations": {"l&d": "learning and development", "l & d": "learning and development", "hca": "healthcare assistant", "carer": "care worker", "carers": "care workers", "usk": "undersköterska", "uska": "undersköterska", "sr.": "senior", "sr": "senior", "jr.": "junior", "jr": "junior", "rvp": "regional vice president"},
+  "top_titles": {"short": {"ceo": "chief executive officer", "coo": "chief operating officer", "cto": "chief technology officer", "cfo": "chief financial officer", "cio": "chief information officer", "vd": "verkställande direktör"}, "_about": "short: the short forms, written in full by this reader only (the title reader and the level ladder keep them as they are: an assistant to the CEO is no chief; CCO and CRO are left out, they also mean compliance and a clinical research organisation). Executive titles (verdict work (a), 30 Nov 2026): a leadership title at the top of a person's own work, read by jf/titles.executive. general: titles that run a whole business or market, of no one function. chief_officer: chief X officer, X the field. president: (senior, executive, vice) president and its short forms, the field after it or after its comma or dash; alone: the one of them that is an executive with no field (a bare VP is a rank). fields: a leader's title in one word or phrase of the owner's languages, with its field in English. not_with: words that make it someone else's job (an assistant to the CEO). not_after: a marker after these words is the boss of the job, not the job.", "general": ["chief executive officer", "chief executive", "chief operating officer", "president", "general manager", "country manager", "managing director", "verkställande direktör", "geschäftsführer", "geschäftsführerin", "regionchef", "landschef", "nordenchef", "affärsområdeschef"], "general_fields": ["executive", "operating"], "chief_officer": ["chief", "officer"], "president": ["president", "vp", "svp", "evp"], "alone": ["president"], "fields": {"försäljningschef": ["sales"], "säljchef": ["sales"], "kommersiell chef": ["commercial"], "affärsutvecklingschef": ["business", "development"], "partnerchef": ["partnerships"], "marknadschef": ["marketing"], "ekonomichef": ["finance"], "finanschef": ["finance"], "it-chef": ["it"], "itchef": ["it"], "teknikchef": ["technology"]}, "not_with": ["board", "styrelse", "styrelsens", "chairman", "chair", "ordförande", "assistant", "assistent", "secretary", "sekreterare", "coordinator", "koordinator", "staff", "pa", "ea"], "not_after": ["to", "of", "for", "the", "till", "åt", "för", "hos"]},
+  "place_split_words": ["till", "hos", "at"],
+  "place_suffixes": ["mottagning", "mottagningen", "avdelning", "avdelningen", "boende", "boendet", "sjukhus", "sjukhuset", "vägen", "gatan", "platsen", "straße", "strasse", "platz"],
+  "field_words": ["it", "hr", "pr", "qa", "ux", "ai", "ml"],
+  "function_fields": {
+   "_about": "MATCH-FIELD (1 Dec 2026): the business functions a title can name beside a job word that names no work (director, manager, head of). Under such a word the function is the occupation (Springer, Job title decomposition: attribute, function, domain; ESCO linking, arXiv 2004.02814), so a title naming a function none of the person's typed roles names ('Director Comercial' for an operations director) is another occupation. One group per function, the same languages in every group (tests/test_match_field_other_domain.py checks it). Only words that name the function in a title and nothing else: no 'people' (a 'People Manager' is often a line manager), no German or Swedish 'personal' (English 'Personal Assistant'), no 'account' (key accounts are sales), no 'sourcing' (recruiters source too), no logistics or supply chain (close to operations). A native reader should confirm the words before a release.",
+   "sales": {"en": ["sales", "commercial", "selling"], "sv": ["försäljning", "sälj", "kommersiell"], "de": ["vertrieb", "verkauf", "kommerziell"], "fr": ["ventes", "vente", "commercial", "commerciale"], "es": ["ventas", "venta", "comercial"], "it": ["vendite", "commerciale"], "nl": ["verkoop", "commercieel", "commerciële"], "pt": ["vendas", "comercial"], "pl": ["sprzedaży", "sprzedaż", "handlowy"], "da": ["salg", "kommerciel"], "no": ["salg", "kommersiell"], "fi": ["myynti", "myynnin", "kaupallinen"]},
+   "finance": {"en": ["finance", "financial", "accounting", "treasury"], "sv": ["ekonomi", "finans", "redovisning"], "de": ["finanzen", "finanz", "buchhaltung", "rechnungswesen", "controlling"], "fr": ["finance", "finances", "financier", "financière", "comptabilité"], "es": ["finanzas", "financiero", "financiera", "contabilidad"], "it": ["finanza", "finanziario", "finanziaria", "contabilità"], "nl": ["financiën", "financieel", "financiële", "boekhouding"], "pt": ["finanças", "financeiro", "financeira", "contabilidade"], "pl": ["finansów", "finansowy", "finanse", "księgowości"], "da": ["økonomi", "finans", "regnskab"], "no": ["økonomi", "finans", "regnskap"], "fi": ["talous", "talouden", "kirjanpito"]},
+   "human_resources": {"en": ["hr", "personnel", "human", "talent", "recruitment", "recruiting"], "sv": ["hr", "rekrytering"], "de": ["hr", "personalwesen", "recruiting"], "fr": ["rh", "humaines", "recrutement"], "es": ["rrhh", "humanos", "personas", "reclutamiento"], "it": ["hr", "umane", "personale", "selezione"], "nl": ["hr", "personeel", "personeelszaken", "werving"], "pt": ["rh", "humanos", "pessoas", "recrutamento"], "pl": ["hr", "kadr", "personalny", "rekrutacji"], "da": ["hr", "personale", "rekruttering"], "no": ["hr", "personalavdeling", "rekruttering"], "fi": ["hr", "henkilöstö", "henkilöstön", "rekrytointi"]},
+   "marketing": {"en": ["marketing", "brand"], "sv": ["marknadsföring", "marknad", "marketing"], "de": ["marketing", "marke"], "fr": ["marketing", "marque"], "es": ["marketing", "mercadotecnia", "marca"], "it": ["marketing", "marchio"], "nl": ["marketing", "merk"], "pt": ["marketing", "marca"], "pl": ["marketingu", "marketing", "marki"], "da": ["marketing", "markedsføring"], "no": ["marketing", "markedsføring"], "fi": ["markkinointi", "markkinoinnin"]},
+   "operations": {"en": ["operations", "operating", "operational"], "sv": ["verksamhet", "drift"], "de": ["betrieb", "operations"], "fr": ["opérations", "exploitation"], "es": ["operaciones"], "it": ["operazioni", "operativo", "operativa"], "nl": ["operaties", "operationeel", "operationele", "bedrijfsvoering"], "pt": ["operações"], "pl": ["operacyjny", "operacji"], "da": ["drift"], "no": ["drift"], "fi": ["operatiivinen", "toiminnot"]},
+   "technology": {"en": ["it", "ict", "technology"], "sv": ["it", "ikt"], "de": ["it", "informationstechnologie", "informatik"], "fr": ["informatique", "systèmes"], "es": ["informática", "tecnología", "sistemas", "ti"], "it": ["informatica", "ict", "informativi"], "nl": ["ict", "it", "informatievoorziening"], "pt": ["informática", "ti", "tecnologia"], "pl": ["it", "informatyki"], "da": ["it"], "no": ["it", "ikt"], "fi": ["it", "tietohallinto", "tietohallinnon"]},
+   "legal": {"en": ["legal"], "sv": ["juridik", "juridisk", "juridiska"], "de": ["recht", "rechtsabteilung"], "fr": ["juridique"], "es": ["legal", "jurídico", "jurídica"], "it": ["legale"], "nl": ["juridisch", "juridische"], "pt": ["jurídico", "jurídica"], "pl": ["prawny", "prawnego"], "da": ["juridisk"], "no": ["juridisk"], "fi": ["lakiasiat", "lakiasiain", "juridinen"]},
+   "procurement": {"en": ["procurement", "purchasing", "buying"], "sv": ["inköp"], "de": ["einkauf", "beschaffung"], "fr": ["achats", "achat", "approvisionnement"], "es": ["compras", "aprovisionamiento"], "it": ["acquisti", "approvvigionamento"], "nl": ["inkoop"], "pt": ["compras", "aprovisionamento"], "pl": ["zakupów", "zakupy"], "da": ["indkøb"], "no": ["innkjøp"], "fi": ["hankinta", "hankinnat", "hankintojen"]},
+   "communications": {"en": ["communications", "communication", "pr"], "sv": ["kommunikation"], "de": ["kommunikation"], "fr": ["communication"], "es": ["comunicación"], "it": ["comunicazione"], "nl": ["communicatie"], "pt": ["comunicação"], "pl": ["komunikacji"], "da": ["kommunikation"], "no": ["kommunikasjon"], "fi": ["viestintä", "viestinnän"]},
+   "training": {"en": ["training", "learning", "l&d"], "sv": ["utbildning", "kompetensutveckling"], "de": ["schulung", "weiterbildung", "ausbildung"], "fr": ["formation"], "es": ["formación", "capacitación"], "it": ["formazione"], "nl": ["opleiding", "opleidingen", "training"], "pt": ["formação", "treinamento"], "pl": ["szkoleń", "szkolenia", "szkoleniowy"], "da": ["uddannelse", "efteruddannelse"], "no": ["opplæring", "kompetanse"], "fi": ["koulutus", "osaamisen"]}
+  },
+  "function_neighbours": {"_about": "MATCH-TRUST5 (Opus review of MATCH-TRUST4, M2 and M3, 1 Dec 2026): words that sit beside a function without being another one, read only by the MATCH-FIELD guard (rolefit._another_function). A title holding a neighbour of one of the person's own functions is no other occupation: 'IT Business Development Director' is a sales job, 'Procurement Director' sits next to supply chain, 'HR Manager' next to training. field_functions gives a role field that is in no function group its functions (supply chain: procurement and operations). Words in any pack language, normalised as rolefit reads them.",
+   "sales": ["account", "accounts", "client", "clients", "business", "development", "bd", "bdm", "gtm", "partnership", "partnerships", "partner", "partners", "revenue", "engagement", "channel", "alliances", "alliance"],
+   "marketing": ["brand", "communications", "communication", "commercial", "growth", "digital"],
+   "operations": ["procurement", "purchasing", "supply", "logistics", "logistic"],
+   "procurement": ["supply", "chain", "logistics", "logistic", "operations", "sourcing"],
+   "training": ["hr", "personnel", "talent", "people", "learning", "development"],
+   "human_resources": ["training", "learning", "people", "talent"]
+  },
+  "field_functions": {"_about": "MATCH-TRUST5 (M3): the function groups of a role field word that is in no function group of its own.", "supply": ["procurement", "operations"], "chain": ["procurement", "operations"], "logistics": ["procurement", "operations"], "logistic": ["procurement", "operations"], "warehouse": ["operations", "procurement"], "customer": ["sales", "operations"]
+  },
+  "plural_suffixes": [["s", ""], ["es", ""], ["or", "a"], ["ar", "are"], ["er", ""], ["n", ""], ["en", ""], ["innen", ""], ["in", ""], ["e", ""]],
+  "no_field_words": {"_about": "MATCH-TRUST5 (1 Dec 2026, bare titles): words that name no domain of work even inside a job title, per pack language: the team of a Team Assistant, the business of a Business Manager, the general of a General Manager. Beside a job word that names no work (manager, director) they never make the title the person's own field (Springer, Job title decomposition: attribute, function, domain). Never a function word (title_words.function_fields; tests/test_match_trust_bare_title.py). A word that is a field word of the role being compared is still that role's field (rolefit._names_own_field).",
+   "en": ["team", "teams", "group", "groups", "business", "general", "service", "services", "support", "unit", "department", "division"],
+   "sv": ["team", "grupp", "grupper", "affär", "affärer", "allmän", "service", "stöd", "enhet", "avdelning"],
+   "de": ["team", "teams", "gruppe", "geschäft", "allgemein", "allgemeine", "service", "support", "einheit", "abteilung", "bereich"],
+   "fr": ["équipe", "groupe", "affaires", "général", "générale", "service", "services", "support", "unité", "département"],
+   "es": ["equipo", "grupo", "negocio", "negocios", "general", "servicio", "servicios", "soporte", "unidad", "departamento"],
+   "it": ["team", "gruppo", "business", "generale", "servizio", "servizi", "supporto", "unità", "reparto"],
+   "nl": ["team", "groep", "zakelijk", "zakelijke", "algemeen", "algemene", "service", "ondersteuning", "afdeling"],
+   "pt": ["equipa", "equipe", "grupo", "negócio", "negócios", "geral", "serviço", "serviços", "suporte", "unidade", "departamento"],
+   "pl": ["zespół", "zespołu", "grupa", "biznes", "ogólny", "ogólna", "obsługa", "wsparcie", "dział"],
+   "da": ["team", "gruppe", "forretning", "generel", "service", "support", "afdeling", "enhed"],
+   "no": ["team", "gruppe", "forretning", "generell", "service", "støtte", "avdeling", "enhet"],
+   "fi": ["tiimi", "ryhmä", "liiketoiminta", "yleinen", "palvelu", "tuki", "yksikkö", "osasto"]
+  },
+  "free_words": ["bank", "home", "night", "nights", "day", "days", "evening", "weekend", "relief", "casual", "temporary", "permanent", "nattjänst", "kväll", "helg", "vikarie", "timvikarie", "sommarvikarier", "sommarvikarie", "interim", "founding", "founder", "cofounder", "söker", "jobba", "wanted", "urgent", "immediate", "hour", "hours", "hourly", "week", "month", "year", "salary", "per", "die", "der", "das", "den", "dem", "des", "für", "fur", "till", "som", "och", "fler", "nu", "vi", "med", "från", "som", "på", "av", "att", "the", "for", "per", "with"],
+  "stated_labels": ["target role", "target roles", "target position", "target title", "desired role", "desired position", "seeking", "looking for", "mål", "önskad roll", "zielposition", "gewünschte position"],
+  "title_nouns": ["projektledare", "projektkoordinator", "projektchef", "avdelningschef", "enhetschef", "verksamhetschef", "kundtjänstmedarbetare", "säljare", "ekonomichef", "controller", "lärare", "förskollärare", "sjuksköterska", "undersköterska", "utvecklare", "ingenjör", "lagerchef", "lagerarbetare", "chef", "projektleiter", "teamleiter", "abteilungsleiter", "geschäftsführer", "buchhalter", "krankenpfleger", "lehrer", "entwickler", "ingenieur", "sachbearbeiter", "kundenberater", "projektleder", "afdelingsleder", "sygeplejerske", "lærer", "udvikler", "prosjektleder", "avdelingsleder", "sykepleier", "lærar", "utvikler", "projektipäällikkö", "sairaanhoitaja", "opettaja", "kehittäjä", "chef de projet", "responsable", "infirmier", "infirmière", "enseignant", "ingénieur", "développeur", "jefe de proyecto", "gerente", "enfermero", "enfermera", "profesor", "ingeniero", "desarrollador"]
+ },
+ "role_nouns": {
+  "specific": [
+   "engineer",
+   "developer",
+   "programmer",
+   "nurse",
+   "teacher",
+   "lecturer",
+   "tutor",
+   "accountant",
+   "bookkeeper",
+   "auditor",
+   "electrician",
+   "chef",
+   "cook",
+   "doctor",
+   "physician",
+   "pharmacist",
+   "driver",
+   "carer",
+   "mechanic",
+   "architect",
+   "designer",
+   "lawyer",
+   "solicitor",
+   "analyst",
+   "technician",
+   "surveyor",
+   "estimator",
+   "planner",
+   "buyer",
+   "recruiter",
+   "therapist",
+   "scientist",
+   "researcher",
+   "writer",
+   "editor",
+   "paramedic",
+   "midwife",
+   "dentist",
+   "plumber",
+   "joiner",
+   "welder",
+   "baker",
+   "barista",
+   "cashier",
+   "administrator"
+  ],
+  "generic": [
+   "manager",
+   "assistant",
+   "coordinator",
+   "specialist",
+   "consultant",
+   "officer",
+   "supervisor",
+   "director",
+   "lead",
+   "advisor",
+   "adviser",
+   "executive",
+   "representative",
+   "associate",
+   "principal",
+   "worker"
+  ]
+ },
+ "query_modifiers": [
+  "registered",
+  "qualified",
+  "licensed",
+  "certified",
+  "chartered"
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "_about": "AI services Job Finder can use with the person's own key (D-04, D-26, D-31). One line per service; the program names none of them. kind 'openai' = anything that speaks the OpenAI chat protocol at a base address (used through openai-python); kind 'anthropic' = Claude (anthropic SDK). The key test is the service's free model-list call, never a completion. NOT VERIFIED against each service's own pages: key_prefix, key_url, billing_url, prices_url, default_model and cost_hint were written from memory on 18 Nov 2026; check before a release. cost_hint is a GUESS. Top-level key is 'services' (not 'ai') so the adapter standard does not read these lines as registered adapters yet.",
+ "services": [
+  {"id": "claude", "label": "Claude (Anthropic)", "about": "Claude models from Anthropic.", "kind": "anthropic",
+   "base_url": "https://api.anthropic.com", "needs_key": true, "local": false, "payg": true, "status": "open",
+   "key_url": "https://console.anthropic.com/settings/keys", "prices_url": "https://www.anthropic.com/pricing", "billing_url": "https://console.anthropic.com/settings/billing",
+   "key_prefix": "sk-ant-", "key_example": "sk-ant-...", "default_model": "claude-haiku-5-5", "cost_hint": "a few pence", "genai_prices_provider": "anthropic", "vault_name": "JobFinder Anthropic"},
+  {"id": "openai", "label": "OpenAI", "about": "GPT models from OpenAI.", "kind": "openai",
+   "base_url": "https://api.openai.com/v1", "needs_key": true, "local": false, "payg": true, "status": "open",
+   "key_url": "https://platform.openai.com/api-keys", "prices_url": "https://openai.com/api/pricing/", "billing_url": "https://platform.openai.com/settings/organization/billing",
+   "key_prefix": "sk-", "key_example": "sk-...", "default_model": "gpt-4.1-mini", "cost_hint": "a few pence", "genai_prices_provider": "openai", "vault_name": "JobFinder OpenAI"},
+  {"id": "openrouter", "label": "OpenRouter", "about": "One key for many models from many makers.", "kind": "openai",
+   "base_url": "https://openrouter.ai/api/v1", "needs_key": true, "local": false, "payg": true, "status": "open",
+   "key_url": "https://openrouter.ai/keys", "prices_url": "https://openrouter.ai/models", "billing_url": "https://openrouter.ai/credits",
+   "key_prefix": "sk-or-", "key_example": "sk-or-...", "default_model": "openrouter/auto", "cost_hint": "a few pence", "genai_prices_provider": "openrouter", "vault_name": "JobFinder OpenRouter"},
+  {"id": "gemini", "label": "Google Gemini", "about": "Gemini models from Google.", "kind": "openai",
+   "base_url": "https://generativelanguage.googleapis.com/v1beta/openai", "needs_key": true, "local": false, "payg": true, "status": "open",
+   "key_url": "https://aistudio.google.com/apikey", "prices_url": "https://ai.google.dev/pricing", "billing_url": "https://aistudio.google.com/billing",
+   "key_prefix": "AIza", "key_example": "AIza...", "default_model": "gemini-2.0-flash", "cost_hint": "a few pence", "genai_prices_provider": "google", "vault_name": "JobFinder Gemini"},
+  {"id": "ollama", "label": "Ollama (on this PC)", "about": "A model running on this PC. Nothing leaves it.", "kind": "openai",
+   "base_url": "http://localhost:11434/v1", "needs_key": false, "local": true, "payg": false, "status": "open",
+   "key_url": "", "prices_url": "", "billing_url": "", "key_prefix": "", "key_example": "", "default_model": "", "cost_hint": "nothing", "genai_prices_provider": "", "vault_name": ""},
+  {"id": "lmstudio", "label": "LM Studio (on this PC)", "about": "A model running in LM Studio on this PC. Nothing leaves it.", "kind": "openai",
+   "base_url": "http://localhost:1234/v1", "needs_key": false, "local": true, "payg": false, "status": "open",
+   "key_url": "", "prices_url": "", "billing_url": "", "key_prefix": "", "key_example": "", "default_model": "", "cost_hint": "nothing", "genai_prices_provider": "", "vault_name": ""}
+ ]
+}

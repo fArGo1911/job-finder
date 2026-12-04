@@ -1,0 +1,1883 @@
+{
+ "_about": "How many adverts of a country, coded to an occupation, use each of the occupation's names as their title (F17). Read through jf/esco_roles.py only: it orders the names a search asks for, it never blocks. Built by devtools/build_name_use.py; the advert ids behind every count are kept outside the repository.",
+ "version": "1",
+ "source": "EURES (European Labour Authority) adverts and Arbetsformedlingen Platsbanken (JobTech) adverts, read by their open routes",
+ "fetched": "2026-11-30",
+ "licence": "EURES: European Labour Authority, reuse under the EURES portal legal notice (Commission Decision 2011/833/EU, acknowledge the source); JobTech JobSearch (Platsbanken): Arbetsformedlingen open data, CC0 1.0",
+ "licence_url": "https://eures.europa.eu/legal-notice_en ; https://jobtechdev.se/en/components/jobsearch",
+ "attribution": "Name use counted from job adverts of the EURES portal (European Labour Authority) and of Platsbanken (Arbetsformedlingen, JobTech JobSearch). Job Finder has modified this information: only counts of advert titles per occupation and country are kept.",
+ "countries_not_read": "EURES nl, pl, at, be, ch, dk, fi, no, pt, ie: not read. nl answered random pages with HTTP 400 RESOURCE_UNAVAILABLE on 30 Nov 2026 (page 100 failed, then answered on a later try; the request shape is the same as for de, fr, es and it). The builder now skips up to 2 such pages per country and names them; nl was not read again (free memory under 1.5 GB). Names of these countries keep the ESCO order.",
+ "floor": 2,
+ "sample": {
+  "de": 9997,
+  "es": 10000,
+  "fr": 9800,
+  "it": 3444,
+  "se": 42904
+ },
+ "per_country": {
+  "de": {
+   "occupations": 157,
+   "names": 187
+  },
+  "es": {
+   "occupations": 16,
+   "names": 16
+  },
+  "fr": {
+   "occupations": 62,
+   "names": 74
+  },
+  "it": {
+   "occupations": 48,
+   "names": 48
+  },
+  "se": {
+   "occupations": 121,
+   "names": 141
+  }
+ },
+ "use": {
+  "1120.3": {
+   "de": {
+    "geschäftsführer": 2
+   }
+  },
+  "1219.6": {
+   "de": {
+    "projektleiter": 4,
+    "projektmanager": 2
+   }
+  },
+  "1219.7": {
+   "de": {
+    "qualitätsmanager": 13
+   },
+   "se": {
+    "kvalitetschef": 2
+   }
+  },
+  "1221.3.2.1": {
+   "de": {
+    "sales manager": 2
+   }
+  },
+  "1221.4": {
+   "se": {
+    "försäljningschef": 5
+   }
+  },
+  "1223.1": {
+   "de": {
+    "produktmanager": 2
+   }
+  },
+  "1324.3": {
+   "it": {
+    "responsabile della distribuzione": 2
+   },
+   "se": {
+    "logistikchef": 3
+   }
+  },
+  "1324.3.1": {
+   "it": {
+    "responsabile della distribuzione": 2
+   }
+  },
+  "1330.6": {
+   "se": {
+    "product owner": 2
+   }
+  },
+  "1330.7": {
+   "de": {
+    "it-projektmanager": 4
+   },
+   "se": {
+    "it-projektledare": 5
+   }
+  },
+  "1345.1.3": {
+   "fr": {
+    "coordinateur pédagogique": 2
+   }
+  },
+  "1349.17": {
+   "se": {
+    "laboratoriechef": 2
+   }
+  },
+  "1412.1": {
+   "se": {
+    "restaurangchef": 3,
+    "restaurant manager": 3
+   }
+  },
+  "1420.3": {
+   "se": {
+    "account manager": 19
+   }
+  },
+  "1420.4": {
+   "se": {
+    "butikschef": 4
+   }
+  },
+  "1420.4.5": {
+   "it": {
+    "esercente di panetteria": 2
+   }
+  },
+  "2113.1": {
+   "de": {
+    "polymerchemiker": 4
+   }
+  },
+  "2132.1": {
+   "de": {
+    "agrarwissenschaftler": 3
+   },
+   "it": {
+    "dottore agronomo": 2
+   }
+  },
+  "2132.2": {
+   "de": {
+    "agrarwissenschaftler": 3
+   }
+  },
+  "2144.1": {
+   "it": {
+    "ingegnere meccanico": 12
+   },
+   "se": {
+    "mechanical engineer": 2
+   }
+  },
+  "2144.1.6": {
+   "se": {
+    "underhållsingenjör": 2
+   }
+  },
+  "2149.2": {
+   "se": {
+    "application engineer": 2
+   }
+  },
+  "2149.2.4": {
+   "de": {
+    "konstruktionsingenieur": 2
+   }
+  },
+  "2149.2.7": {
+   "de": {
+    "qualitätsingenieur": 15
+   }
+  },
+  "2149.2.8": {
+   "de": {
+    "forschungs- und entwicklungsingenieur": 10
+   }
+  },
+  "2151.1": {
+   "se": {
+    "electrical engineer": 3,
+    "elingenjör": 3
+   }
+  },
+  "2151.1.6": {
+   "it": {
+    "ingegnere esperto in sottostazioni elettriche": 11
+   }
+  },
+  "2152.1": {
+   "it": {
+    "ingegnere elettronico": 2
+   }
+  },
+  "2161.1": {
+   "de": {
+    "architekt": 2
+   }
+  },
+  "2211.1": {
+   "se": {
+    "läkare": 31
+   }
+  },
+  "2212.1": {
+   "de": {
+    "facharzt": 18
+   }
+  },
+  "2221.1": {
+   "se": {
+    "distriktssköterska": 6
+   }
+  },
+  "2221.3": {
+   "de": {
+    "fachkrankenpfleger": 2
+   }
+  },
+  "2222.1": {
+   "se": {
+    "barnmorska": 4
+   }
+  },
+  "2261.1": {
+   "fr": {
+    "chirurgien-dentiste": 2
+   },
+   "se": {
+    "tandläkare": 16
+   }
+  },
+  "2262.1": {
+   "it": {
+    "farmacista": 8
+   }
+  },
+  "2265.1": {
+   "es": {
+    "nutricionista": 2
+   },
+   "se": {
+    "dietist": 3
+   }
+  },
+  "2266.2": {
+   "de": {
+    "logopäde": 2
+   },
+   "es": {
+    "logopeda": 6
+   },
+   "fr": {
+    "orthophoniste": 5
+   }
+  },
+  "2267.1": {
+   "se": {
+    "optiker": 2
+   }
+  },
+  "2269.4": {
+   "de": {
+    "ergotherapeut": 24
+   },
+   "es": {
+    "terapeuta ocupacional": 24
+   },
+   "fr": {
+    "ergothérapeute": 27
+   },
+   "se": {
+    "arbetsterapeut": 34
+   }
+  },
+  "2342.1": {
+   "de": {
+    "erzieher": 40
+   },
+   "se": {
+    "förskollärare": 22
+   }
+  },
+  "2352.1": {
+   "se": {
+    "speciallärare": 9
+   }
+  },
+  "2411.1": {
+   "de": {
+    "finanzbuchhalter": 37,
+    "bilanzbuchhalter": 12
+   },
+   "es": {
+    "contable": 2
+   },
+   "fr": {
+    "comptable": 25
+   }
+  },
+  "2411.1.1": {
+   "it": {
+    "analista contabile": 14
+   }
+  },
+  "2411.1.12": {
+   "de": {
+    "steuerberater": 5
+   }
+  },
+  "2411.1.8": {
+   "de": {
+    "controller": 30,
+    "financial controller": 2
+   },
+   "it": {
+    "controllore finanziario": 2
+   },
+   "se": {
+    "controller": 5,
+    "financial controller": 2
+   }
+  },
+  "2423.3": {
+   "de": {
+    "personalberater": 8,
+    "hr generalist": 2
+   }
+  },
+  "2431.10": {
+   "it": {
+    "specialista di marketing": 9
+   }
+  },
+  "2431.16": {
+   "se": {
+    "marknadskoordinator": 2
+   }
+  },
+  "2433.1": {
+   "it": {
+    "tecnico della gestione post vendita": 60
+   }
+  },
+  "2433.2": {
+   "de": {
+    "pharmareferent": 3
+   }
+  },
+  "2433.4": {
+   "de": {
+    "vertriebstechniker": 2
+   }
+  },
+  "2433.5": {
+   "it": {
+    "consulente in energia solare": 75
+   }
+  },
+  "2511.1": {
+   "de": {
+    "informatiker": 17
+   }
+  },
+  "2511.3": {
+   "de": {
+    "data engineer": 2
+   },
+   "se": {
+    "data analyst": 2
+   }
+  },
+  "2521.1": {
+   "de": {
+    "datenbankadministrator": 2
+   }
+  },
+  "2521.3": {
+   "de": {
+    "datenbankentwickler": 2
+   }
+  },
+  "2522.1": {
+   "de": {
+    "it-systemadministrator": 24
+   },
+   "se": {
+    "systemadministratör": 4
+   }
+  },
+  "2611.1": {
+   "de": {
+    "jurist": 6
+   }
+  },
+  "2612.1": {
+   "de": {
+    "jurist": 6
+   }
+  },
+  "2621.1": {
+   "it": {
+    "archivista": 2
+   },
+   "se": {
+    "arkivarie": 2
+   }
+  },
+  "2622.2": {
+   "se": {
+    "bibliotekarie": 2
+   }
+  },
+  "2634.2": {
+   "fr": {
+    "psychologue": 11
+   },
+   "se": {
+    "psykolog": 10
+   }
+  },
+  "2634.2.1": {
+   "fr": {
+    "psychologue clinicien": 2
+   }
+  },
+  "2635.2": {
+   "de": {
+    "sozialpädagoge": 4
+   },
+   "se": {
+    "socialpedagog": 2
+   }
+  },
+  "2635.3": {
+   "de": {
+    "sozialpädagoge": 4
+   }
+  },
+  "2635.3.3": {
+   "fr": {
+    "aide médico-psychologique": 2
+   }
+  },
+  "2635.3.4": {
+   "se": {
+    "biståndshandläggare": 3
+   }
+  },
+  "2635.3.6": {
+   "se": {
+    "socialsekreterare": 4
+   }
+  },
+  "2635.3.7": {
+   "it": {
+    "assistente sociale specialista": 6
+   }
+  },
+  "2641.4.4": {
+   "de": {
+    "technischer redakteur": 3
+   }
+  },
+  "3111.1": {
+   "de": {
+    "chemielaborant": 17
+   }
+  },
+  "3111.7": {
+   "de": {
+    "werkstoffprüfer": 2
+   }
+  },
+  "3112.1": {
+   "it": {
+    "tecnico dell ingegneria civile": 10
+   }
+  },
+  "3113.1": {
+   "de": {
+    "elektrotechniker": 5
+   },
+   "it": {
+    "elettrotecnico": 3
+   }
+  },
+  "3114.1.4": {
+   "de": {
+    "elektroniker automatisierungstechnik": 3
+   }
+  },
+  "3115.1": {
+   "it": {
+    "tecnico meccanico": 131
+   }
+  },
+  "3116.1": {
+   "it": {
+    "tecnico chimico": 11
+   }
+  },
+  "3118.3": {
+   "es": {
+    "delineante": 5
+   }
+  },
+  "3118.3.4": {
+   "de": {
+    "bauzeichner": 7
+   },
+   "se": {
+    "byggnadskonstruktör": 2
+   }
+  },
+  "3118.3.6": {
+   "se": {
+    "elkonstruktör": 19
+   }
+  },
+  "3121.1.1": {
+   "de": {
+    "schichtleiter": 4
+   }
+  },
+  "3123.1": {
+   "fr": {
+    "chef de chantier": 2
+   },
+   "it": {
+    "supervisore dei cantieri edili": 7
+   }
+  },
+  "3213.2": {
+   "de": {
+    "pharmazeutisch-technische assistent": 11
+   },
+   "fr": {
+    "préparateur en pharmacie": 2
+   }
+  },
+  "3214.2": {
+   "de": {
+    "zahntechniker": 6
+   },
+   "fr": {
+    "prothésiste dentaire": 2
+   },
+   "se": {
+    "tandtekniker": 2
+   }
+  },
+  "3251.1": {
+   "de": {
+    "zahnmedizinischer fachangestellter": 24
+   },
+   "se": {
+    "tandsköterska": 27
+   }
+  },
+  "3251.2": {
+   "es": {
+    "higienista bucodental": 4
+   },
+   "se": {
+    "tandhygienist": 12
+   }
+  },
+  "3254.1": {
+   "se": {
+    "optiker": 2
+   }
+  },
+  "3256.1": {
+   "de": {
+    "medizinischer fachangestellter": 21,
+    "arzthelfer": 16
+   }
+  },
+  "3257.5": {
+   "se": {
+    "miljö- och hälsoskyddsinspektör": 3
+   }
+  },
+  "3258.2": {
+   "se": {
+    "ambulanssjukvårdare": 3
+   }
+  },
+  "3259.1": {
+   "se": {
+    "anestesisjuksköterska": 7
+   }
+  },
+  "3312.5": {
+   "de": {
+    "kreditsachbearbeiter": 3
+   }
+  },
+  "3313.2": {
+   "de": {
+    "buchhalter": 54,
+    "bilanzbuchhalter": 2
+   },
+   "it": {
+    "contabile": 65
+   },
+   "se": {
+    "accountant": 2
+   }
+  },
+  "3321.1": {
+   "de": {
+    "versicherungskaufmann": 5
+   }
+  },
+  "3322.1": {
+   "de": {
+    "handelsvertreter": 5
+   },
+   "es": {
+    "agente comercial": 3
+   },
+   "fr": {
+    "commercial": 48
+   },
+   "it": {
+    "rappresentante di commercio": 3
+   }
+  },
+  "3323.2": {
+   "de": {
+    "einkäufer": 43
+   },
+   "fr": {
+    "acheteur": 3
+   },
+   "se": {
+    "inköpare": 5
+   }
+  },
+  "3323.2.3": {
+   "fr": {
+    "approvisionneur": 3
+   }
+  },
+  "3324.1": {
+   "it": {
+    "agente d affari in mediazione": 91
+   }
+  },
+  "3324.4": {
+   "it": {
+    "commerciante all ingrosso": 9
+   }
+  },
+  "3334.5": {
+   "se": {
+    "fastighetsförvaltare": 6
+   }
+  },
+  "3343.1": {
+   "fr": {
+    "assistant administratif": 8
+   }
+  },
+  "3359.6": {
+   "de": {
+    "spielhallenaufsicht": 7
+   }
+  },
+  "3411.2": {
+   "de": {
+    "notarfachangestellte": 4
+   }
+  },
+  "3411.7": {
+   "de": {
+    "rechtsanwaltsfachangestellte": 9
+   }
+  },
+  "3412.4": {
+   "de": {
+    "sozialassistent": 10
+   },
+   "fr": {
+    "auxiliaire de vie sociale": 18
+   }
+  },
+  "3412.4.1": {
+   "se": {
+    "biståndsbedömare": 4
+   }
+  },
+  "3412.4.4": {
+   "se": {
+    "personlig assistent": 38
+   }
+  },
+  "3423.1": {
+   "se": {
+    "fritidsledare": 6
+   }
+  },
+  "3423.2.2": {
+   "se": {
+    "personlig tränare": 3
+   }
+  },
+  "3423.3": {
+   "se": {
+    "ridlärare": 3
+   }
+  },
+  "3431.1": {
+   "de": {
+    "fotograf": 2
+   }
+  },
+  "3434.1": {
+   "de": {
+    "küchenchef": 6,
+    "sous-chef": 2
+   },
+   "fr": {
+    "chef de cuisine": 9
+   },
+   "se": {
+    "kock": 63
+   }
+  },
+  "3434.1.1": {
+   "de": {
+    "küchenchef": 6
+   },
+   "se": {
+    "köksmästare": 7
+   }
+  },
+  "3434.1.2": {
+   "se": {
+    "konditor": 3
+   }
+  },
+  "3512.4": {
+   "it": {
+    "tecnico informatico": 59
+   },
+   "se": {
+    "it-tekniker": 3
+   }
+  },
+  "3513.2": {
+   "se": {
+    "nätverkstekniker": 9
+   }
+  },
+  "4110.1": {
+   "de": {
+    "büroassistent": 16,
+    "bürokraft": 4
+   },
+   "es": {
+    "administrativo": 4
+   }
+  },
+  "4120.1": {
+   "de": {
+    "sekretär": 8
+   },
+   "fr": {
+    "assistant": 4,
+    "secrétaire": 2
+   }
+  },
+  "4132.1": {
+   "de": {
+    "datenerfasser": 6
+   }
+  },
+  "4211.1": {
+   "de": {
+    "bankkaufmann": 34
+   }
+  },
+  "4222.1": {
+   "de": {
+    "kundeninformationsfachkraft": 2
+   }
+  },
+  "4223.1": {
+   "de": {
+    "telefonist": 5
+   }
+  },
+  "4311.2": {
+   "de": {
+    "vertriebsassistent": 14
+   }
+  },
+  "4312.4": {
+   "de": {
+    "versicherungskaufmann": 5
+   }
+  },
+  "4312.6": {
+   "de": {
+    "immobilienkaufmann": 9,
+    "immobilienassistent": 3
+   }
+  },
+  "4313.1": {
+   "de": {
+    "lohn- und gehaltsbuchhalter": 18,
+    "lohnbuchhalter": 3
+   }
+  },
+  "4321.1": {
+   "de": {
+    "lagerist": 11
+   }
+  },
+  "4323.4": {
+   "it": {
+    "responsabile di linea di autotrasporti": 37
+   }
+  },
+  "4323.6": {
+   "it": {
+    "responsabile della logistica commerciale": 7
+   }
+  },
+  "4412.2": {
+   "fr": {
+    "facteur": 3
+   }
+  },
+  "4415.1": {
+   "se": {
+    "arkivassistent": 2
+   }
+  },
+  "4416.1": {
+   "de": {
+    "personalsachbearbeiter": 19
+   },
+   "it": {
+    "assistente alle risorse umane": 41
+   }
+  },
+  "5120.1": {
+   "de": {
+    "koch": 16,
+    "chef de partie": 2
+   },
+   "fr": {
+    "cuisinier": 31,
+    "chef de partie": 4,
+    "chef": 2
+   },
+   "se": {
+    "kock": 11
+   }
+  },
+  "5131.2": {
+   "fr": {
+    "serveur": 7,
+    "chef de rang": 6
+   },
+   "se": {
+    "servitör": 7,
+    "serveringspersonal": 5,
+    "waiter": 2
+   }
+  },
+  "5131.2.1": {
+   "se": {
+    "hovmästare": 7
+   }
+  },
+  "5132.1": {
+   "se": {
+    "bartender": 13
+   }
+  },
+  "5132.1.1": {
+   "it": {
+    "barista": 14
+   }
+  },
+  "5132.1.2": {
+   "se": {
+    "bartender": 13
+   }
+  },
+  "5141.1": {
+   "de": {
+    "friseur": 3
+   },
+   "fr": {
+    "coiffeur": 8
+   },
+   "se": {
+    "frisör": 16
+   }
+  },
+  "5142.1": {
+   "de": {
+    "kosmetiker": 2
+   },
+   "es": {
+    "esteticista": 4
+   },
+   "fr": {
+    "esthéticien": 7
+   }
+  },
+  "5142.6": {
+   "se": {
+    "nagelterapeut": 3
+   }
+  },
+  "5142.7": {
+   "se": {
+    "massör": 3
+   }
+  },
+  "5153.1": {
+   "de": {
+    "hausmeister": 43,
+    "haustechniker": 4
+   },
+   "it": {
+    "custode di immobili": 5
+   }
+  },
+  "5162.1": {
+   "fr": {
+    "aide à domicile": 14
+   }
+  },
+  "5164.1": {
+   "se": {
+    "djurvårdare": 2
+   }
+  },
+  "5164.1.2": {
+   "se": {
+    "hundskötare": 2
+   }
+  },
+  "5165.1": {
+   "se": {
+    "trafiklärare": 13
+   }
+  },
+  "5221.1": {
+   "de": {
+    "einzelhandelskaufmann": 7
+   },
+   "it": {
+    "commerciante al dettaglio": 69
+   }
+  },
+  "5222.1": {
+   "fr": {
+    "responsable de magasin": 3,
+    "responsable de boutique": 2
+   }
+  },
+  "5223.4": {
+   "de": {
+    "verkäufer": 97
+   }
+  },
+  "5223.5": {
+   "it": {
+    "responsabile spedizione e gestione ordini": 21
+   }
+  },
+  "5223.6": {
+   "it": {
+    "assistente di negozio": 318
+   },
+   "se": {
+    "butikssäljare": 6
+   }
+  },
+  "5223.7": {
+   "de": {
+    "einzelhandelskaufmann": 7,
+    "verkaufsberater": 2
+   }
+  },
+  "5223.7.16": {
+   "fr": {
+    "poissonnier": 7
+   }
+  },
+  "5223.7.18": {
+   "de": {
+    "florist": 3
+   },
+   "fr": {
+    "fleuriste": 6
+   },
+   "se": {
+    "florist": 2
+   }
+  },
+  "5223.7.25": {
+   "de": {
+    "automobilkaufmann": 3
+   },
+   "se": {
+    "bilförsäljare": 3
+   }
+  },
+  "5223.7.34": {
+   "fr": {
+    "vendeur en téléphonie": 2
+   }
+  },
+  "5230.1": {
+   "de": {
+    "kassierer": 3
+   },
+   "fr": {
+    "hôte de caisse": 3
+   }
+  },
+  "5244.1": {
+   "de": {
+    "callcenteragent": 30
+   }
+  },
+  "5246.2": {
+   "fr": {
+    "manager en restauration rapide": 6
+   }
+  },
+  "5311.1": {
+   "de": {
+    "kinderbetreuer": 3
+   },
+   "se": {
+    "barnskötare": 14
+   }
+  },
+  "5311.1.2": {
+   "de": {
+    "kinderbetreuer": 3
+   }
+  },
+  "5311.1.4": {
+   "de": {
+    "kinderbetreuer": 3
+   }
+  },
+  "5312.4": {
+   "se": {
+    "elevassistent": 8
+   }
+  },
+  "5321.1": {
+   "de": {
+    "pflegehelfer": 8
+   }
+  },
+  "5321.1.1": {
+   "es": {
+    "auxiliar de enfermería": 3
+   },
+   "fr": {
+    "aide-soignant": 24
+   }
+  },
+  "5322.1": {
+   "fr": {
+    "assistant de vie": 2
+   }
+  },
+  "5413.1": {
+   "se": {
+    "behandlingsassistent": 3,
+    "behandlingspedagog": 2
+   }
+  },
+  "5413.2": {
+   "se": {
+    "kriminalvårdare": 2
+   }
+  },
+  "5414.1": {
+   "es": {
+    "vigilante de seguridad": 2
+   }
+  },
+  "6112.1": {
+   "de": {
+    "baumpfleger": 2
+   },
+   "se": {
+    "arborist": 3
+   }
+  },
+  "6113.1": {
+   "fr": {
+    "ouvrier paysagiste": 6
+   }
+  },
+  "7112.1": {
+   "de": {
+    "maurer": 6
+   },
+   "es": {
+    "albañil": 4
+   },
+   "fr": {
+    "maçon": 14
+   },
+   "se": {
+    "murare": 4
+   }
+  },
+  "7113.1": {
+   "it": {
+    "muratore in pietrame": 2
+   }
+  },
+  "7114.1": {
+   "de": {
+    "beton- und stahlbetonbauer": 2
+   },
+   "se": {
+    "betongarbetare": 8
+   }
+  },
+  "7115.1": {
+   "fr": {
+    "charpentier": 9,
+    "menuisier": 4
+   },
+   "se": {
+    "snickare": 18
+   }
+  },
+  "7119.1": {
+   "de": {
+    "gerüstbauer": 5
+   },
+   "se": {
+    "ställningsbyggare": 6
+   }
+  },
+  "7119.2": {
+   "se": {
+    "rivningsarbetare": 4
+   }
+  },
+  "7121.1": {
+   "de": {
+    "dachdecker": 4
+   },
+   "fr": {
+    "couvreur": 12,
+    "couvreur zingueur": 4
+   },
+   "se": {
+    "takläggare": 2,
+    "tätskiktsmontör": 2
+   }
+  },
+  "7122.1": {
+   "de": {
+    "bodenleger": 5
+   }
+  },
+  "7122.2": {
+   "de": {
+    "bodenleger": 5
+   }
+  },
+  "7122.3": {
+   "de": {
+    "bodenleger": 5
+   }
+  },
+  "7122.4": {
+   "de": {
+    "fliesenleger": 5
+   },
+   "fr": {
+    "carreleur": 4
+   },
+   "se": {
+    "plattsättare": 8
+   }
+  },
+  "7123.2": {
+   "fr": {
+    "plaquiste": 12
+   }
+  },
+  "7126.1": {
+   "se": {
+    "vvs-montör": 5
+   }
+  },
+  "7126.12": {
+   "se": {
+    "sprinklermontör": 2
+   }
+  },
+  "7126.14": {
+   "it": {
+    "tecnico reti idriche": 9
+   }
+  },
+  "7126.2": {
+   "se": {
+    "vvs-montör": 5
+   }
+  },
+  "7126.4": {
+   "fr": {
+    "chauffagiste": 3
+   }
+  },
+  "7126.8": {
+   "de": {
+    "gas- und wasserinstallateur": 8
+   },
+   "fr": {
+    "plombier chauffagiste": 13,
+    "plombier": 10,
+    "plombier sanitaire": 4
+   },
+   "se": {
+    "rörmokare": 5
+   }
+  },
+  "7127.1": {
+   "de": {
+    "kälteanlagenbauer": 7
+   }
+  },
+  "7131.1": {
+   "de": {
+    "maler": 4
+   },
+   "fr": {
+    "peintre en bâtiment": 5
+   },
+   "se": {
+    "målare": 10
+   }
+  },
+  "7132.1": {
+   "de": {
+    "lackierer": 16
+   }
+  },
+  "7132.3": {
+   "de": {
+    "fahrzeuglackierer": 25,
+    "maler": 2
+   },
+   "se": {
+    "fordonslackerare": 3
+   }
+  },
+  "7133.1": {
+   "se": {
+    "asbestsanerare": 3
+   }
+  },
+  "7211.1": {
+   "de": {
+    "giessereimechaniker": 2
+   }
+  },
+  "7212.2": {
+   "de": {
+    "löter": 20
+   }
+  },
+  "7212.3": {
+   "de": {
+    "schweisser": 122
+   },
+   "es": {
+    "soldador": 3
+   },
+   "fr": {
+    "soudeur": 16
+   }
+  },
+  "7212.3.3": {
+   "de": {
+    "rohrleitungsbauer": 3
+   },
+   "se": {
+    "svetsare": 10
+   }
+  },
+  "7213.1": {
+   "fr": {
+    "chaudronnier": 14
+   },
+   "it": {
+    "caldaista": 4
+   }
+  },
+  "7213.4": {
+   "se": {
+    "plåtslagare": 7,
+    "byggnadsplåtslagare": 4
+   }
+  },
+  "7214.2": {
+   "de": {
+    "schiffbauer": 4
+   }
+  },
+  "7214.3": {
+   "de": {
+    "metallbauer": 30,
+    "metallbauer - konstruktionstechnik": 30,
+    "metallbauer konstruktionstechnik": 2
+   }
+  },
+  "7222.3": {
+   "fr": {
+    "serrurier": 3
+   }
+  },
+  "7222.4": {
+   "de": {
+    "feinwerkmechaniker": 18
+   },
+   "it": {
+    "meccanico di precisione": 12
+   }
+  },
+  "7222.5": {
+   "de": {
+    "werkzeugmacher": 7
+   }
+  },
+  "7223.4": {
+   "de": {
+    "cnc-maschinenbediener": 3,
+    "cnc-fachkraft": 2
+   },
+   "se": {
+    "cnc-operatör": 3
+   }
+  },
+  "7223.4.2": {
+   "de": {
+    "cnc-schleifer": 5
+   },
+   "se": {
+    "slipare": 2
+   }
+  },
+  "7223.4.4": {
+   "de": {
+    "cnc-dreher": 55
+   }
+  },
+  "7223.4.4.1": {
+   "de": {
+    "dreher": 4
+   }
+  },
+  "7223.4.6": {
+   "de": {
+    "cnc-fräser": 52,
+    "fräser": 5
+   },
+   "fr": {
+    "fraiseur": 3
+   }
+  },
+  "7223.7": {
+   "de": {
+    "zerspanungsmechaniker": 151
+   }
+  },
+  "7231.10": {
+   "de": {
+    "kfz-mechatroniker": 12,
+    "kfz-mechaniker": 6
+   },
+   "se": {
+    "bilmekaniker": 18,
+    "personbilstekniker": 3,
+    "mekaniker": 2
+   }
+  },
+  "7231.2": {
+   "de": {
+    "karosseriebauer": 3
+   }
+  },
+  "7231.4": {
+   "se": {
+    "bilmekaniker": 18,
+    "mekaniker": 3
+   }
+  },
+  "7231.7": {
+   "de": {
+    "reifenmonteur": 7
+   },
+   "se": {
+    "däckmontör": 2
+   }
+  },
+  "7233.1": {
+   "de": {
+    "baumaschinenmechaniker": 3
+   },
+   "se": {
+    "servicetekniker": 2
+   }
+  },
+  "7233.7": {
+   "de": {
+    "industriemechaniker": 272,
+    "betriebsschlosser": 68,
+    "maschinenschlosser": 3
+   },
+   "fr": {
+    "mécanicien industriel": 3
+   },
+   "it": {
+    "meccanico di macchinari industriali": 33
+   }
+  },
+  "7233.8": {
+   "it": {
+    "tecnico dei macchinari di terra": 11
+   }
+  },
+  "7233.8.1": {
+   "de": {
+    "landmaschinenmechaniker": 9
+   }
+  },
+  "7233.8.2": {
+   "it": {
+    "tecnico dei macchinari forestali": 60
+   }
+  },
+  "7311.2": {
+   "de": {
+    "feinoptiker": 3
+   }
+  },
+  "7322.1": {
+   "de": {
+    "drucker - digitaldruck": 3,
+    "medientechnologe druck": 2
+   }
+  },
+  "7322.9": {
+   "de": {
+    "siebdrucker": 4
+   }
+  },
+  "7411.1": {
+   "de": {
+    "elektriker": 7
+   },
+   "es": {
+    "electricista": 6
+   },
+   "se": {
+    "elektriker": 5,
+    "installationselektriker": 5
+   }
+  },
+  "7411.1.1": {
+   "de": {
+    "elektriker": 7,
+    "bauelektriker": 3
+   },
+   "se": {
+    "elektriker": 5,
+    "installationselektriker": 5
+   }
+  },
+  "7411.1.1.1": {
+   "de": {
+    "elektriker": 11,
+    "elektroniker für energie- und gebäudetechnik": 5
+   },
+   "it": {
+    "elettricista civile": 19
+   },
+   "se": {
+    "elektriker": 6,
+    "serviceelektriker": 2
+   }
+  },
+  "7411.1.1.2": {
+   "de": {
+    "elektriker": 34,
+    "industrieelektriker - betriebstechnik": 22,
+    "betriebselektriker": 7
+   },
+   "se": {
+    "industrielektriker": 5,
+    "elektriker": 2
+   }
+  },
+  "7411.1.2": {
+   "se": {
+    "elektriker": 5
+   }
+  },
+  "7412.2": {
+   "de": {
+    "kraftfahrzeugelektriker": 2
+   }
+  },
+  "7412.3": {
+   "de": {
+    "elektromechaniker": 4
+   },
+   "fr": {
+    "électromécanicien": 3
+   }
+  },
+  "7412.8": {
+   "it": {
+    "elettricista di miniera": 11
+   }
+  },
+  "7422.2": {
+   "de": {
+    "it-servicetechniker": 2
+   }
+  },
+  "7511.1": {
+   "de": {
+    "fleischer": 7
+   },
+   "fr": {
+    "boucher": 19,
+    "charcutier": 2
+   }
+  },
+  "7511.4": {
+   "se": {
+    "styckare": 2
+   }
+  },
+  "7511.6": {
+   "it": {
+    "macellatore": 4
+   }
+  },
+  "7512.1": {
+   "de": {
+    "bäcker": 3
+   },
+   "fr": {
+    "boulanger": 18
+   },
+   "se": {
+    "bagare": 3,
+    "konditor": 3
+   }
+  },
+  "7512.3": {
+   "se": {
+    "bagare": 3,
+    "konditor": 3
+   }
+  },
+  "7512.5": {
+   "de": {
+    "konditor": 2
+   },
+   "fr": {
+    "patissier": 6,
+    "pâtissier": 3
+   }
+  },
+  "7522.2": {
+   "de": {
+    "tischler": 42,
+    "schreiner": 7
+   }
+  },
+  "7531.5": {
+   "se": {
+    "skräddare": 2
+   }
+  },
+  "7532.6": {
+   "it": {
+    "modellista di pelletteria": 4
+   }
+  },
+  "7532.7": {
+   "it": {
+    "modellista di abbigliamento": 4
+   }
+  },
+  "7533.4": {
+   "it": {
+    "fabbricante di prodotti tessili": 5
+   }
+  },
+  "7543.10": {
+   "de": {
+    "qualitätsprüfer": 7
+   }
+  },
+  "7543.7": {
+   "de": {
+    "qualitätsprüfer": 2
+   }
+  },
+  "7543.9": {
+   "de": {
+    "qualitätskontrolleur": 28
+   }
+  },
+  "7544.1": {
+   "se": {
+    "skadedjurstekniker": 5
+   }
+  },
+  "8112.4": {
+   "fr": {
+    "tailleur de pierre": 2
+   }
+  },
+  "8114.2": {
+   "de": {
+    "betonfertigteilbauer": 3
+   }
+  },
+  "8114.3": {
+   "de": {
+    "betonfertigteilbauer": 3
+   }
+  },
+  "8122.10": {
+   "fr": {
+    "peintre industriel": 12
+   }
+  },
+  "8122.6": {
+   "de": {
+    "lackierer": 5
+   }
+  },
+  "8122.7": {
+   "de": {
+    "galvaniseur": 2
+   }
+  },
+  "8131.2": {
+   "de": {
+    "chemikant": 12
+   }
+  },
+  "8131.7": {
+   "de": {
+    "pharmakant": 4
+   }
+  },
+  "8211.1": {
+   "de": {
+    "fluggerätmechaniker": 2
+   }
+  },
+  "8211.3": {
+   "de": {
+    "mechatroniker": 146
+   }
+  },
+  "8322.2": {
+   "de": {
+    "botenfahrer": 2
+   },
+   "fr": {
+    "chauffeur-livreur": 3
+   },
+   "se": {
+    "budbilsförare": 6
+   }
+  },
+  "8322.6": {
+   "de": {
+    "dienstwagenfahrer": 3
+   }
+  },
+  "8322.7": {
+   "it": {
+    "autista di taxi": 46
+   },
+   "se": {
+    "taxiförare": 47,
+    "taxichaufför": 15
+   }
+  },
+  "8331.1": {
+   "fr": {
+    "conducteur de car": 3,
+    "conducteur de bus": 2
+   },
+   "se": {
+    "bussförare": 2
+   }
+  },
+  "8332.2": {
+   "de": {
+    "lkw-fahrer": 8
+   }
+  },
+  "8342.3": {
+   "de": {
+    "baggerführer": 3
+   },
+   "se": {
+    "grävmaskinist": 2
+   }
+  },
+  "8342.6": {
+   "de": {
+    "strassenbauer": 2
+   }
+  },
+  "8343.4": {
+   "fr": {
+    "pontier": 2
+   }
+  },
+  "8344.1": {
+   "de": {
+    "staplerfahrer": 182,
+    "gabelstaplerfahrer": 164
+   },
+   "fr": {
+    "cariste": 26
+   },
+   "se": {
+    "truckförare": 9
+   }
+  },
+  "9112.2": {
+   "de": {
+    "gebäudereiniger": 17
+   },
+   "se": {
+    "lokalvårdare": 25
+   }
+  },
+  "9112.4": {
+   "de": {
+    "reinigungskraft": 28
+   },
+   "se": {
+    "lokalvårdare": 25,
+    "städare": 13
+   }
+  },
+  "9122.1": {
+   "de": {
+    "fahrzeugpfleger": 3
+   },
+   "se": {
+    "bilvårdare": 2
+   }
+  },
+  "9123.1": {
+   "se": {
+    "fönsterputsare": 2
+   }
+  },
+  "9212.2": {
+   "se": {
+    "hästskötare": 2
+   }
+  },
+  "9214.1": {
+   "de": {
+    "gartenbauhelfer": 3
+   }
+  },
+  "9215.1": {
+   "se": {
+    "skogsarbetare": 2
+   }
+  },
+  "9312.1": {
+   "se": {
+    "anläggningsarbetare": 3
+   }
+  },
+  "9329.1": {
+   "de": {
+    "produktionshelfer": 45
+   }
+  },
+  "9333.3": {
+   "de": {
+    "lagerarbeiter": 3
+   },
+   "fr": {
+    "manutentionnaire": 22
+   }
+  },
+  "9333.8": {
+   "de": {
+    "lagerhelfer": 41,
+    "lagerarbeiter": 8
+   },
+   "es": {
+    "mozo de almacén": 3
+   },
+   "fr": {
+    "magasinier": 9
+   },
+   "se": {
+    "lagerarbetare": 8
+   }
+  },
+  "9333.8.1": {
+   "de": {
+    "kommissionierer": 95
+   },
+   "fr": {
+    "préparateur de commandes": 12
+   }
+  },
+  "9411.1": {
+   "fr": {
+    "pizzaiolo": 3
+   },
+   "se": {
+    "pizzabagare": 43
+   }
+  },
+  "9412.1": {
+   "de": {
+    "küchenhilfe": 13,
+    "küchenhelfer": 2
+   },
+   "es": {
+    "ayudante de cocina": 3
+   },
+   "fr": {
+    "aide de cuisine": 2
+   },
+   "se": {
+    "köksbiträde": 23,
+    "kitchen assistant": 2
+   }
+  },
+  "9412.2": {
+   "fr": {
+    "plongeur": 2
+   },
+   "it": {
+    "lavapiatti": 53
+   }
+  }
+ },
+ "skipped_pages": {}
+}

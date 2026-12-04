@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up Job Finder</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1020;--panel:#121a30;--panel2:#1a2442;--ink:#f2f6fb;--mute:#c4d0e4;--gold:#e8bc57;--gold-ink:#1a1405;--bad:#ffb4a8;--ok:#9fe3b4;--line:#33415f;--inset:#0d1428;--bad-bg:#2a1a1a;--bad-line:#6b3a3a;--ok-bg:#12281d;--ok-line:#2f6b47}
+@media (prefers-color-scheme:light){:root{color-scheme:light;--bg:#f1f5fb;--panel:#fff;--panel2:#edf3fb;--ink:#152340;--mute:#3a4d69;--gold:#204c99;--gold-ink:#fff;--bad:#8b2a25;--ok:#216343;--line:#a9bace;--inset:#fff;--bad-bg:#fff0ee;--bad-line:#bb7169;--ok-bg:#eaf7ee;--ok-line:#599b77}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700;white-space:nowrap}
+.brand img{width:34px;height:34px}
+.prog{margin:12px 0 6px;color:var(--mute);font-size:.875rem}
+.bar{height:8px;background:var(--panel2);border-radius:4px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--gold);width:0;transition:width .2s}
+main{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,36px);margin-top:16px;min-width:0}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.16;letter-spacing:-.025em;margin:0 0 12px}h1:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h2{font-size:20px;margin:20px 0 8px}
+p{margin:8px 0;max-width:62ch}.mute{color:var(--mute)}
+.privacy{border-left:4px solid var(--gold);padding:4px 12px;background:var(--panel2);margin:14px 0}
+button,.btn{font:inherit;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:12px 18px;min-height:48px;cursor:pointer}
+button:hover{border-color:var(--gold)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.primary{background:var(--gold);color:var(--gold-ink);border-color:var(--gold);font-weight:700}
+.store-link{color:var(--gold);text-underline-offset:.18em}
+.dirs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.dircard{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;min-height:64px}
+@media (max-width:520px){.dirs{grid-template-columns:1fr}}
+button.sel{border-color:var(--gold);box-shadow:inset 0 0 0 2px var(--gold)}
+button:disabled{opacity:.55;cursor:not-allowed}
+#leave{min-height:40px;padding:6px 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0;align-items:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin:12px 0}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.card h3{margin:0 0 6px;font-size:18px}
+.choices .card{display:flex;flex-direction:column;align-items:flex-start}
+.choices .card button{margin-top:auto}
+.choices .card p:last-of-type{margin-bottom:16px}
+.recommended{border-color:var(--gold);box-shadow:inset 0 2px var(--gold)}
+.install-progress{display:grid;gap:7px;margin:16px 0;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+.install-progress p{margin:0;font-size:.925rem}
+.install-track{height:12px;border-radius:6px;background:var(--line)}
+.install-progress progress{display:block;width:100%;height:12px;accent-color:var(--gold)}
+label{display:block;margin:12px 0 4px;color:var(--mute)}
+input[type=text],input[type=password],input[type=number],input[type=email],input[type=url],input[type=search],input[type=date],input[type=time],textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--inset);border:1px solid var(--line);border-radius:8px;padding:11px 12px;min-height:48px}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:16px;align-items:start;margin-top:16px}
+.layout main{margin-top:0}
+.layout nav[hidden]+main{grid-column:1/-1}
+nav.steps{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+nav.steps h2{font-size:16px;margin:0 0 8px}
+nav.steps ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.st{display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline;width:100%;min-height:40px;padding:8px 10px;text-align:left;border:1px solid transparent;border-radius:8px;background:none;color:var(--ink)}
+div.st{cursor:default}
+.st[aria-current=step]{border-color:var(--gold);background:var(--panel2);font-weight:700}
+.st .tag{color:var(--mute);font-size:14px;font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 12px}
+.chip button{min-height:32px;padding:2px 10px;border-radius:999px}
+.msg{margin:14px 0;padding:12px 14px;border-radius:8px;background:var(--bad-bg);border:1px solid var(--bad-line)}
+.msg.okm{background:var(--ok-bg);border-color:var(--ok-line)}
+.bad{color:var(--bad)}.good{color:var(--ok)}
+details{margin-top:10px}summary{cursor:pointer;color:var(--mute)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--inset);padding:10px;border-radius:6px;font-size:14px}
+.foot{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.tick{color:var(--ok)}.cross{color:var(--bad)}
+.sr{position:absolute;left:-9999px}
+ol.steps{padding-left:22px}
+@media (max-width:740px){.layout{grid-template-columns:minmax(0,1fr)}nav.steps ol{grid-auto-flow:column;grid-auto-columns:minmax(132px,max-content);overflow:auto;padding:3px}.st{height:100%}}
+@media (max-width:460px){body{font-size:16px}.wrap{padding:14px 12px 40px}main{padding:16px}.brand{font-size:17px}#leave{font-size:14px}.choices .card{padding:14px}.choices .card p:last-of-type{margin-bottom:12px}.choices .card button{width:100%;padding:10px 12px}}
+@media (prefers-reduced-motion:reduce){.bar>i{transition:none}.install-progress progress:indeterminate{visibility:hidden}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span class="brand"><img src="data:image/x-icon;base64,%BRAND_ICON%" alt="">Job Finder</span><button type="button" id="leave" hidden></button></div>
+  <div class="prog" id="prog" aria-live="polite"></div>
+  <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar" hidden><i id="barfill"></i></div>
+  <div class="layout"><nav class="steps" id="steps" aria-labelledby="stepshead" hidden></nav>
+  <main id="stage" aria-live="off"></main></div>
+  <div class="sr" id="announce" role="status" aria-live="polite"></div>
+</div>
+<script>
+"use strict";
+const TOKEN = "%TOKEN%";
+const PROFILE = "%PROFILE%";                  // G11: the remembered roles belong to this profile, not to the address
+let MAIL_DONE = false;                   // R54-2: a mailbox is already saved (the Make it better list says on, not off)
+let LANGS = [], LANG_NOW = "en-GB";
+const SHOWN_LEVELS = 4;
+let moreLev = false;
+let COPY = null, ORDER = [], REQUIRED = [], STARTER = null, MS = null;
+let at = "welcome";                       // welcome | a step id | extras | finished
+let PATH = "free";                        // ONBOARD: free (default) | apify; REQUIRED is that path's steps (from the server)
+const HINT_APIFY = new URLSearchParams(location.search).get("from") === "apify";
+const answers = {};
+// R73-10: the direction, level and roles chosen on the looking-for step survive a reload of the page (this tab only, nothing leaves the PC)
+try { Object.assign(answers, JSON.parse(sessionStorage.getItem("jf-wizard-looking:" + PROFILE) || "{}")); } catch (e) { console.warn("reading the saved answers", e); }
+const keepLooking = () => { try { sessionStorage.setItem("jf-wizard-looking:" + PROFILE, JSON.stringify({direction: answers.direction, roles: answers.roles, level: answers.level, levelChosen: answers.levelChosen})); } catch (e) { console.warn("keeping the answers", e); } };
+const $ = (s) => document.querySelector(s);
+
+function warn(message, e) {               // a failure the page carries on from is reported, never swallowed
+  try { fetch("/api/clienterror", {method: "POST", headers: {"X-JF-Token": TOKEN, "Content-Type": "application/json"},
+        body: JSON.stringify({kind: "warning", message: "setup: " + message, stack: String((e && e.stack) || e || ""), tab: "setup"})}).catch((x) => console.warn("setup warning not sent", x)); } catch (x) { console.warn("setup warning not sent", x); }
+}
+async function api(path, body) {
+  try {
+    const r = await fetch("/api/setup/" + path, {method: "POST", headers: {"X-JF-Token": TOKEN, "Content-Type": "application/json"}, body: JSON.stringify(body || {})});
+    if (r.status === 403) { console.warn("setup: " + path + " was refused (403): the page's token is out of date"); warn("request " + path + " refused (403): Job Finder was restarted since this page opened"); }
+    if (r.status === 403) return {ok: false, code: "stale", message: COPY ? COPY.common.stale : "Job Finder was restarted since this page opened. Reload this page and carry on.", button: COPY ? COPY.common.reload : "Reload this page"};
+    const j = await r.json(); if (j && j.ok === false && !j.message) j.message = "That did not work."; return j;
+  } catch (e) {
+    warn("request " + path + " failed", e);
+    return {ok: false, code: "offline", message: "Job Finder could not be reached. Is it still running?", button: "Try again"};
+  }
+}
+function fewLine(s, k) {                 // R137-18: one matching sentence is said in the singular ("matches"), more in the plural
+  return (Number(k) === 1 && s.few_one ? s.few_one : s.few).replace("{k}", String(k));
+}
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "class") el.className = v; else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else if (v === true) el.setAttribute(k, ""); else if (v !== false && v != null) el.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) if (c != null) el.append(c.nodeType ? c : document.createTextNode(String(c)));
+  return el;
+}
+const fill = (t, o) => String(t).replace(/\{(\w+)\}/g, (m, k) => (o && k in o ? o[k] : m));
+const step = (id) => COPY.steps.find((s) => s.id === id);
+const idx = (id) => ORDER.indexOf(id);
+
+function draw(title, ...kids) {
+  const stage = $("#stage");
+  const upNext = INFO && INFO.n > 0 && INFO.next ? [h("p", {class: "mute", id: "nextup"}, fill(COPY.common.next_up, {name: INFO.next.title}))] : [];
+  stage.replaceChildren(h("h1", {tabindex: "-1", id: "h"}, title), ...upNext, ...kids);
+  $("#h").focus();
+  $("#announce").textContent = title;
+  window.scrollTo(0, 0);
+}
+// ONBOARD2: ONE list drives the count, the "Next: ..." line and the list on the left: the server's wizard/steps (jf/setup_steps.py), never a count made here.
+let INFO = null;
+function stepList(r) {
+  const c = COPY.common;
+  return h("ol", {"aria-labelledby": "stepshead"}, r.steps.map((s) => {
+    const tags = [s.optional ? c.step_optional : "", s.status === "skipped" ? c.step_skipped : "", s.status === "done" ? c.step_done : "", s.status === "current" ? c.step_here : ""].filter(Boolean);
+    const inner = [h("span", {}, s.title), tags.length ? h("span", {class: "tag"}, "(" + tags.join(", ") + ")") : null];
+    const back = s.status === "done" || s.status === "skipped";
+    const attrs = Object.assign({class: "st", "data-step": s.id}, s.status === "current" ? {"aria-current": "step"} : {}, back ? {onclick: () => go(s.id)} : {});
+    return h("li", {}, h(back ? "button" : "div", attrs, ...inner));
+  }));
+}
+async function progress() {
+  const bar = $("#bar"), fillEl = $("#barfill"), nav = $("#steps");
+  INFO = null;
+  if (at === "welcome" || !COPY) { nav.hidden = true; $("#prog").replaceChildren(); bar.hidden = true; fillEl.style.width = "0"; return; }
+  const asked = at, r = await api("wizard/steps", {at});
+  if (asked !== at) return;                    // a newer step change began while this list was coming: it owns the progress area now
+  if (!r || !r.ok || (r.n === 0 && at !== "extras")) { nav.hidden = true; $("#prog").replaceChildren(); bar.hidden = true; return; }
+  INFO = r;
+  bar.hidden = false;
+  bar.setAttribute("aria-label", COPY.common.steps_label);
+  const list = stepList(r);
+  nav.replaceChildren(h("h2", {id: "stepshead"}, COPY.common.steps_label), list); nav.hidden = false;
+  const active = list.querySelector('[aria-current="step"]');
+  if (active && list.scrollWidth > list.clientWidth) {
+    list.scrollLeft = active.getBoundingClientRect().left - list.getBoundingClientRect().left;
+  }
+  if (r.n > 0) {
+    $("#prog").textContent = fill(COPY.common.progress, {n: r.n, total: r.total});
+    const pct = Math.round(100 * (r.n - 1) / r.total); fillEl.style.width = pct + "%"; bar.setAttribute("aria-valuenow", pct);
+  } else { $("#prog").replaceChildren(); fillEl.style.width = "100%"; bar.setAttribute("aria-valuenow", 100); }
+}
+function remember() { api("progress", {wizard: at === "contacts" ? {at, from_extras: true} : {at}}); }
+let NAV = 0;                      // one number per step change: a go() that was waiting for its step list while a newer go() began draws nothing (a fast Back was undone)
+async function go(id) {
+  const mine = ++NAV;
+  at = id;
+  await progress();
+  if (mine !== NAV) return;
+  const url = new URL(location.href);
+  if (url.searchParams.has("at")) {
+    url.searchParams.delete("at");
+    history.replaceState(null, "", url);
+  }
+  render();
+  remember();
+}
+function next() { const i = REQUIRED.indexOf(at); if (i >= 0 && i + 1 < REQUIRED.length) go(REQUIRED[i + 1]); else go("extras"); }
+function prev() { const i = REQUIRED.indexOf(at); go(i <= 0 ? "welcome" : REQUIRED[i - 1]); }
+
+function head(s) {
+  return [h("p", {}, s.task), h("p", {class: "mute"}, s.explain), h("p", {class: "privacy"}, s.privacy)];
+}
+function foot(opts) {
+  const o = opts || {};
+  return h("div", {class: "foot"},
+    h("button", {onclick: () => (o.back || prev)()}, COPY.common.back),
+    o.skip ? h("button", {onclick: async () => { await api("wizard/skip", {step: at}); o.skip(); }}, COPY.common.skip) : null);      // the skip is remembered, so the step list says "skipped"
+}
+// one message, ONE recovery button (+ Copy details behind More)
+const GENERIC = {
+  "Skip mail": () => go("extras"),
+  "Continue without AI": async () => { const m = await api("ai/mode", {mode: "none"}); if (m.ok) next(); }
+};
+function failBox(res, recover) {
+  const m = res.message && typeof res.message === "object" ? res.message : null;      // R58-21: a route may answer with {what, why, action_label}; the person reads the sentence, never "[object Object]"
+  res = m ? Object.assign({}, res, {message: [m.what, m.why].filter(Boolean).join(" "), button: res.button || m.action_label}) : res;
+  const detail = JSON.stringify({code: res.code, message: res.message}, null, 1);
+  return h("div", {class: "msg", role: "alert"},
+    h("p", {class: "bad"}, res.message),
+    h("div", {class: "row"}, h("button", {class: "primary", onclick: () => (res.code === "stale" ? location.reload() : (GENERIC[res.button] ? GENERIC[res.button]() : recover(res)))}, res.button || "Try again")),
+    h("details", {}, h("summary", {}, COPY.common.more),
+      h("pre", {}, detail),
+      h("button", {onclick: async () => { try { await navigator.clipboard.writeText(detail); $("#announce").textContent = "Copied"; } catch (e) { warn("copy details failed", e); } }}, COPY.common.copy_details)));
+}
+// R14-4: a warning that is advice, not a failure (no job feed for this country yet) is a plain sentence and one button: no More, no JSON on screen.
+function noticeBox(res, go) {
+  return h("div", {class: "msg", role: "status"}, h("p", {}, res.message), h("div", {class: "row"}, h("button", {class: "primary", onclick: () => go(res)}, res.button || "Continue")));
+}
+// K6-05 / K6-08: one refusal says itself next to its field: the field is marked wrong, the sentence under it is tied to it (aria-describedby) and read out (role alert), focus goes to the field
+function fieldError(input, sentence) {
+  const id = input.id + "_err"; let p = document.getElementById(id);
+  if (!p) { p = h("p", {class: "bad", id, role: "alert"}); input.after(p); input.addEventListener("input", () => { input.removeAttribute("aria-invalid"); input.removeAttribute("aria-describedby"); p.remove(); }, {once: true}); }
+  p.textContent = typeof sentence === "object" && sentence ? [sentence.what, sentence.why].filter(Boolean).join(" ") : sentence;
+  input.setAttribute("aria-invalid", "true"); input.setAttribute("aria-describedby", id); input.focus();
+}
+// K6-05: Enter in a text box of a step presses that step's main button (the last one marked primary in the form it sits in)
+document.addEventListener("keydown", (ev) => {
+  const t = ev.target; if (ev.key !== "Enter" || ev.defaultPrevented || !t || t.tagName !== "INPUT" || !/^(text|search|email|url|tel)$/.test(t.type)) return;
+  const b = [...(t.closest("#feedback") || $("#stage")).querySelectorAll("button.primary")].pop(); if (b && !b.disabled) { ev.preventDefault(); b.click(); }
+});
+function show(box) { const old = $("#feedback"); const w = h("div", {id: "feedback"}, box); old ? old.replaceWith(w) : $("#stage").append(w); }
+const okBox = (t) => h("div", {class: "msg okm", role: "status"}, h("p", {class: "good"}, "✔ " + t));
+
+// ------------------------------------------------------------------ welcome
+function welcome() {
+  const w = COPY.welcome;
+  const back = h("div", {id: "removed"});       // D10-03: after Delete all my data this is the first screen, so the way back is here
+  const langs = (LANGS || []).length > 1 ? h("div", {class: "row", role: "group", "aria-label": w.lang_label}, ...LANGS.map((c) => h("button", {class: c.code === LANG_NOW ? "sel" : "", "aria-pressed": String(c.code === LANG_NOW), onclick: async () => { const r = await api("language", {language: c.code}); if (r.ok) location.reload(); else $("#removed").append(failBox(r, () => {})); }}, c.name))) : null;     // G6: the language is chosen on the first screen
+  const pick = async (path) => { const r = await api("wizard/path", {path}); if (!r.ok) return $("#removed").append(failBox(r, () => go("welcome"))); PATH = r.path; REQUIRED = r.required; go(REQUIRED[0]); };
+  const card = (k, primary = false) => h("div", {class: primary ? "card recommended" : "card", id: "path-" + k}, h("h3", {}, w.paths[k].title), h("p", {class: "mute"}, w.paths[k].text),
+    h("button", {class: primary ? "primary" : "", id: "start-" + k, onclick: () => pick(k)}, w.paths[k].button));
+  draw(w.title, back, ...w.lines.map(l => h("p", {}, l)), langs,
+    h("h2", {}, w.start_question), h("div", {class: "cards choices", role: "group", "aria-label": w.start_question}, card("free", true), card("apify")),
+    h("p", {class: "privacy", id: "welcomeprivacy"}, w.privacy), langs ? h("p", {class: "mute"}, w.lang_note) : null);
+  if (HINT_APIFY) { const b = $("#start-apify"); if (b) b.focus(); }      // a link with ?from=apify only moves focus to that card; the person still chooses
+  api("data/summary").then((r) => {
+    const o = r && r.ok && (r.delete_undo || [])[0];
+    if (!o || !$("#removed")) return;
+    const btn = h("button", {class: "primary", onclick: async () => {
+      btn.disabled = true; btn.textContent = w.put_back_busy;
+      const u = await api("data/delete/undo", {folder: o.folder});
+      if (u.ok) { location.href = "/"; return; }
+      btn.disabled = false; btn.textContent = w.put_back; $("#removed").append(failBox(u, () => btn.focus()));
+    }}, w.put_back);
+    $("#removed").replaceChildren(h("p", {}, fill(w.removed, {date: String(o.removed).slice(0, 10), days: o.days_left})), h("div", {class: "row"}, btn));
+  });
+}
+// ------------------------------------------------------------------ 1 CV
+function cvStep() {
+  const s = step("cv");
+  const mine = NAV, saved = api("cv/no_cv/saved");
+  const file = h("input", {type: "file", accept: ".docx,.pdf,.txt", class: "sr", id: "cvfile", "aria-label": s.button, onchange: upload});
+  const choose = () => file.click();
+  async function upload() {
+    const f = file.files[0]; if (!f) return;
+    show(h("p", {}, COPY.common.working));
+    const data = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1] || ""); r.onerror = rej; r.readAsDataURL(f); }).catch((e) => { warn("file read", e); return ""; });
+    const r = await api("cv", {name: f.name, data});
+    if (!r.ok) return show(failBox(r, choose));
+    const nm = h("input", {type: "text", id: "nm", value: r.name_guess || "", autocomplete: "name"});
+    show(h("div", {}, okBox(fill(r.name_guess ? s.found : s.found_noname, {words: r.words, name: r.name_guess})),
+      h("label", {for: "nm"}, s.name_label), nm,
+      h("div", {class: "row"}, h("button", {class: "primary", onclick: async () => {
+        const x = await api("cv_name", {name: nm.value}); if (!x.ok) return fieldError(nm, x.message); next(); }}, s.name_save))));
+  }
+  function noCv(answers = {}) {
+    if (mine !== NAV || $("#nc_name")) return;
+    const f = (id, label, key) => [h("label", {for: id}, label), h("input", {type: "text", id, value: answers[key] || "", autocomplete: "off"})];
+    show(h("div", {}, h("p", {class: "mute"}, s.no_cv_note), ...f("nc_name", s.no_cv_name, "name"), ...f("nc_school", s.no_cv_school, "institution"), ...f("nc_area", s.no_cv_area, "area"),
+      ...f("nc_job", s.no_cv_job, "position"), ...f("nc_did", s.no_cv_did, "statement"), ...f("nc_proud", s.no_cv_proud, "proud"),
+      h("div", {class: "row"}, h("button", {class: "primary", onclick: async () => {
+        const v = (i) => $("#" + i).value;
+        const r = await api("cv/no_cv", {name: v("nc_name"), studied: [{institution: v("nc_school"), area: v("nc_area")}],
+          jobs: [{position: v("nc_job"), statement: v("nc_did")}], proud: v("nc_proud")});
+        if (!r.ok) {      // K6-05: the form and what was typed stay; a missing name is said under its own field, any other failure under the form
+          if (r.code === "no_name") return fieldError($("#nc_name"), r.message);
+          return $("#nc_fb").replaceChildren(failBox(r, () => $("#nc_name").focus()));
+        }
+        next(); }}, s.no_cv_save)), h("div", {id: "nc_fb"})));
+  }
+  draw(s.title, ...head(s), file,
+    h("div", {class: "row"}, h("button", {class: "primary", onclick: choose}, s.button), h("button", {onclick: async () => noCv((await saved).answers)}, s.no_cv)),
+    h("div", {id: "feedback"}), foot());
+  saved.then(r => { if (r.active && !file.files.length) noCv(r.answers); });
+}
+// ------------------------------------------------------------------ LinkedIn contacts (ONBOARD): LinkedIn's own data export, read by the parser the dashboard already uses
+function contactsStep() {
+  const s = step("contacts");
+  const file = h("input", {type: "file", accept: ".zip,.csv", class: "sr", id: "lifile", "aria-label": s.button, onchange: upload});
+  const choose = () => file.click();
+  const chooseButton = h("button", {class: "primary", id: "lichoose", onclick: choose}, s.button);
+  const skipButton = h("button", {id: "liskip", onclick: skip}, s.skip);
+  const busy = on => { chooseButton.disabled = on; skipButton.disabled = on; };
+  const onward = h("div", {class: "row"}, h("button", {class: "primary", id: "contactsnext", onclick: next}, COPY.common.next));
+  async function upload() {
+    const f = file.files[0]; if (!f || chooseButton.disabled) return;
+    const here = NAV;
+    busy(true);
+    show(h("p", {}, COPY.common.working));
+    const data = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1] || ""); r.onerror = rej; r.readAsDataURL(f); }).catch((e) => { warn("file read", e); return ""; });
+    if (here !== NAV) return;
+    const r = await api("contacts/import", {name: f.name, data});
+    if (here !== NAV) return;
+    busy(false);
+    if (!r.ok) return show(failBox(r, choose));
+    chooseButton.classList.remove("primary");
+    skipButton.hidden = true;
+    show(h("div", {}, okBox(fill(s.found, {count: r.count, recruiters: r.recruiters})), onward));
+    $("#contactsnext").focus();
+  }
+  async function skip() {
+    if (skipButton.disabled) return;
+    const here = NAV;
+    busy(true);
+    const r = await api("contacts/skip");
+    if (here !== NAV) return;
+    if (r.ok) { next(); return; }
+    busy(false);
+    show(failBox(r, skip));
+  }
+  draw(s.title, ...head(s), file,
+    h("div", {class: "row"}, chooseButton, skipButton), h("p", {class: "mute"}, s.later),
+    h("div", {id: "feedback"}), foot({back: () => go("extras")}));
+}
+// ------------------------------------------------------------------ 2 places
+// W15: a pick-list under the town and the country boxes. The rows come from places/typeahead (your saved places, places in adverts already seen, country
+// names); the typed text is always kept as typed, nothing is chosen for you and nothing is saved here.
+const placeRows = (r, country) => ((r && r.rows) || []).filter((x) => (x.kind === "country") === country).map((x) => x.label);
+function pickList(input, id, country) {
+  const dl = h("datalist", {id}); let t = 0; input.setAttribute("list", id);
+  const look = () => { clearTimeout(t); t = setTimeout(async () => dl.replaceChildren(...placeRows(await api("places/typeahead", {q: input.value}), country).map((v) => h("option", {value: v}))), 150); };
+  input.addEventListener("input", look); input.addEventListener("focus", look);
+  return dl;
+}
+function placesStep() {
+  const s = step("places");
+  const city = h("input", {type: "text", id: "city", autocomplete: "address-level2"}), country = h("input", {type: "text", id: "country", autocomplete: "country-name"});
+  const commute = h("input", {type: "text", id: "commute"}), remote = h("input", {type: "checkbox", id: "remote"});
+  let loaded = null, edited = false, ticked = false;      // ON-01: what the step showed from the saved place, and whether the person has touched the commute or remote box since
+  commute.addEventListener("input", () => { edited = true; }); remote.addEventListener("change", () => { ticked = true; });
+  api("places/saved", {}).then((r) => {      // coming back shows what is saved; a box the person already filled is never overwritten
+    if (!r || !r.ok || !r.city) return;
+    loaded = {city: r.city.toLowerCase()};
+    if (!city.value && !country.value) { city.value = r.city; country.value = r.country; }
+    if (!edited && !commute.value) commute.value = r.commute;
+    if (!ticked) remote.checked = !!r.remote;
+  });
+  async function save() {
+    const sameCity = !!loaded && city.value.trim().toLowerCase() === loaded.city;      // a commute shown for one saved city is never sent for another
+    const r = await api("places", {city: city.value, country: country.value, commute: edited || sameCity ? commute.value : "", remote: ticked || loaded ? remote.checked : null});
+    if (!r.ok) return show(failBox(r, () => city.focus()));
+    if (r.warning) return show(h("div", {}, okBox(fill(s.saved, {city: city.value})), noticeBox(r.warning, next)));
+    show(okBox(fill(s.saved, {city: city.value}))); next();
+  }
+  draw(s.title, ...head(s), h("label", {for: "city"}, s.city), city, pickList(city, "city-list", false), h("label", {for: "country"}, s.country), country, pickList(country, "country-list", true),
+    h("label", {for: "commute"}, s.commute), commute, h("label", {}, remote, " " + s.remote),
+    h("div", {class: "row"}, h("button", {class: "primary", onclick: save}, s.button)), h("div", {id: "feedback"}), foot());
+}
+// ------------------------------------------------------------------ 3 what you are looking for
+// W17: the roles box offers rows from roles/typeahead (roles saved before, roles your CV names, titles of adverts already seen) as a <datalist>, and a line
+// under the chips says how many of the adverts already seen the chosen roles would show; both sentences come from the route (looking_for/preview).
+const roleRows = (r) => ((r && r.rows) || []).map((x) => x.label);
+// Just starting out sets the first level unless the person pressed a level; MAIN3: picking another direction afterwards takes that level away again,
+// so a level the person never chose is never sent as theirs (it was: 'junior' stored under 'Stay in my field').
+function directionPicked(A, id) {
+  A.direction = id;
+  if (A.levelChosen) return;
+  if (id === "starting") A.level = "junior";
+  else if (A.level === "junior") A.level = "";
+}
+function lookingStep() {
+  const s = step("looking_for"), A = answers;
+  A.roles = A.roles || []; A.direction = A.direction || ""; A.level = A.level || "";
+  const chips = h("div", {class: "chips", id: "chips"}), dirRow = h("div", {class: "dirs", id: "dirs", role: "group"}), kindRow = h("div", {class: "row"}), levRow = h("div", {class: "row", role: "group"});
+  const addIn = h("input", {type: "text", id: "addrole", "aria-label": s.add_role, list: "role-list"});
+  const effect = h("p", {class: "mute", id: "diref", role: "status"}), why = h("p", {class: "mute", id: "usewhy"}), useBtn = h("button", {class: "primary", onclick: () => save()}, s.use_roles);
+  const roleList = h("datalist", {id: "role-list"}), preview = h("p", {class: "mute", id: "rolepreview", role: "status"}), credit = h("p", {class: "mute", id: "rolecredit"}), also = h("p", {class: "mute", id: "alsocalled"}); let rt = 0, pt = 0, at = 0;
+  addIn.addEventListener("input", () => { clearTimeout(rt); rt = setTimeout(async () => { const r = await api("roles/typeahead", {q: addIn.value, roles: A.roles}); roleList.replaceChildren(...roleRows(r).map((v) => h("option", {value: v}))); credit.textContent = r && Array.isArray(r.credit) ? r.credit.join(" ") : ""; }, 150); });
+  // ESCO (roles/synonyms): other names for the role you chose last, one click adds one; the credit the licence asks for is shown with them
+  const showAlso = () => { clearTimeout(at); at = setTimeout(async () => { const last = A.roles[A.roles.length - 1]; const r = last ? await api("roles/synonyms", {role: last, roles: A.roles}) : null;
+    also.replaceChildren(...(r && r.names && r.names.length ? [r.message + " ", ...r.names.map((n) => h("button", {class: "chip", onclick: () => { A.roles.push(n); redraw(); }}, "+ " + n)), h("br"), h("small", {}, (r.credit || []).join(" "))] : [])); }, 200); };
+  const showPreview = () => { clearTimeout(pt); pt = setTimeout(async () => { const r = await api("looking_for/preview", {roles: A.roles}); preview.textContent = r && r.ok && A.roles.length ? (r.message || "") : ""; }, 200); };
+  const redraw = () => {
+    keepLooking();
+    chips.replaceChildren(...A.roles.map((r) => h("span", {class: "chip"}, r, h("button", {"aria-label": "Remove " + r, onclick: () => { A.roles = A.roles.filter((x) => x !== r); redraw(); }}, "×"))));
+    for (const b of dirRow.children) { const on = b.dataset.id === A.direction; b.classList.toggle("sel", on); b.setAttribute("aria-pressed", String(on)); }
+    const rh = $("#rolesh"); if (rh) rh.textContent = A.direction === "change" ? s.roles_change : s.roles_q;
+    const lvIds = STARTER.levels.map((x) => x.id), openMore = moreLev || lvIds.indexOf(A.level) >= SHOWN_LEVELS;          // G13: four levels at first, the leading ones under More levels
+    for (const b of levRow.querySelectorAll("[data-id]")) { const on = b.dataset.id === A.level; b.classList.toggle("sel", on); b.setAttribute("aria-pressed", String(on)); b.hidden = lvIds.indexOf(b.dataset.id) >= SHOWN_LEVELS && !openMore; }
+    const mb = $("#morelev"); if (mb) mb.hidden = openMore || lvIds.length <= SHOWN_LEVELS;
+    effect.textContent = A.direction ? (s.effects[A.direction] || "") : "";
+    useBtn.disabled = !(A.direction && A.roles.length); why.textContent = !A.direction ? s.need_direction : !A.roles.length ? s.need_role : "";
+    showPreview(); showAlso(); paintCards();
+  };
+  STARTER.directions.forEach((d) => dirRow.append(h("button", {"data-id": d.id, class: "dircard", "aria-label": d.label, "aria-describedby": "dh-" + d.id, onclick: () => { directionPicked(A, d.id); redraw(); loadCards(); }}, h("b", {}, d.label), h("span", {class: "mute", id: "dh-" + d.id}, d.hint))));
+  // S4 E8: Roles you could move to are cards in place (every direction but Stay); an Add / Added toggle per card; nothing is added without a press
+  const sugBox = h("div", {id: "sugbox"});
+  const paintCards = () => { for (const c of sugBox.querySelectorAll("[data-card]")) { const on = A.roles.includes(c.dataset.card), b = c.querySelector("button"); b.textContent = on ? s.sug.added : s.sug.add; b.setAttribute("aria-pressed", String(on)); } };
+  const showCards = (list) => { sugBox.replaceChildren(...(list && list.length ? [h("h3", {}, s.sug.title), h("p", {class: "mute"}, s.sug.why), ...list.map((x) => h("div", {class: "card", "data-card": x.role}, h("b", {}, x.role), h("p", {class: "mute"}, s.sug.because.replace("{n}", String(x.n || (x.skills || []).length)).replace("{skills}", (x.shown || []).join(", ") + (x.more > 0 ? " " + s.sug.more.replace("{m}", String(x.more)) : ""))), h("button", {onclick: () => { A.roles = A.roles.includes(x.role) ? A.roles.filter((y) => y !== x.role) : A.roles.concat([x.role]); redraw(); }}, s.sug.add)))] : [h("p", {class: "mute"}, s.sug.none)])); paintCards(); };
+  const loadCards = async () => { if (!A.direction || A.direction === "stay") return sugBox.replaceChildren(); const r = await api("roles/suggest", {direction: A.direction}); showCards(r && r.suggestions); };
+  // FABLE-CV F2: the CV's own titles are added for Stay and Move sideways (the same work, here or elsewhere) beside the ideas; for Change and Just starting out they are not pre-added
+  // FABLE-CV F3: the market's names for each CV title are offered as 'suggested' chips (added only on a press), and a cut list of titles says so
+  const namesBox = h("div", {id: "namesbox"});
+  const showNames = (r) => {
+    const parts = [];
+    if (r && r.titles_found > r.titles_shown) parts.push(h("p", {class: "mute", id: "titlescount"}, (s.titles_shown || "").replace("{shown}", String(r.titles_shown)).replace("{found}", String(r.titles_found)), " ", h("button", {id: "alltitles", onclick: () => suggestRoles(true)}, s.show_all)));
+    if (r && (r.earlier_roles || []).length) parts.push(h("p", {class: "mute", id: "earlierroles"}, s.earlier || "", " ", ...r.earlier_roles.map((n) => h("button", {class: "chip ghost", "data-name": n, "aria-pressed": String(A.roles.includes(n)), onclick: (e) => { A.roles = A.roles.includes(n) ? A.roles.filter((y) => y !== n) : A.roles.concat([n]); e.currentTarget.setAttribute("aria-pressed", String(A.roles.includes(n))); redraw(); }}, n))));
+    for (const m of (r && r.market_names) || []) parts.push(h("p", {class: "mute", "data-names": m.title}, (s.names_for || "").replace("{title}", m.title), " ", ...m.names.map((n) => h("button", {class: "chip ghost", "data-name": n, "aria-pressed": String(A.roles.includes(n)), onclick: (e) => { A.roles = A.roles.includes(n) ? A.roles.filter((y) => y !== n) : A.roles.concat([n]); e.currentTarget.setAttribute("aria-pressed", String(A.roles.includes(n))); redraw(); }}, n))));
+    namesBox.replaceChildren(...parts);
+  };
+  const suggestRoles = async (all) => { const r = await api("roles/suggest", {direction: A.direction, all_titles: !!all}); const own = (!A.direction || A.direction === "stay" || A.direction === "sideways") && r.roles && r.roles.length; if (own) { A.roles = Array.from(new Set(A.roles.concat(r.roles))); redraw(); } showNames(r); if (r.suggestions && r.suggestions.length) { showCards(r.suggestions); } else if (!own || r.message) { show(h("p", {class: "mute"}, r.message || s.suggest_none)); } };
+  kindRow.append(h("button", {onclick: () => suggestRoles(false)}, s.suggest));
+  STARTER.levels.forEach((l) => levRow.append(h("button", {"data-id": l.id, onclick: () => { A.level = l.id; A.levelChosen = true; redraw(); }}, l.label)));
+  levRow.append(h("button", {id: "morelev", class: "ghost", onclick: () => { moreLev = true; redraw(); }}, COPY.common.more_levels));
+  function addRole() { const v = addIn.value.trim(); if (v && !A.roles.includes(v)) { A.roles.push(v); } addIn.value = ""; redraw(); }
+  addIn.addEventListener("keydown", (ev) => { if (ev.key === "Enter") { ev.preventDefault(); addRole(); } });     // W7: Enter adds the role like the button
+  async function save() {
+    const r = await api("looking_for", {direction: A.direction, roles: A.roles, level: A.level});
+    if (!r.ok) return show(failBox(r, () => { addIn.focus(); }));
+    next();
+  }
+  draw(s.title, ...head(s), h("h2", {}, s.direction_q), dirRow, effect, kindRow, namesBox, sugBox, h("h2", {id: "rolesh"}, A.direction === "change" ? s.roles_change : s.roles_q), chips,
+    h("div", {class: "row"}, addIn, roleList, h("button", {onclick: addRole}, s.add_role)), preview, credit, also,
+    h("h2", {}, s.level_q), levRow,
+    h("div", {class: "row"}, useBtn, why), h("div", {id: "feedback"}), foot());
+  redraw();
+}
+// ------------------------------------------------------------------ What decides a no (ONBOARD3): the lowest level, pay, industries and companies; all optional, Skip is a plain button
+// One list of answers lives in the program already (nope/get reads it, nope/save writes it): the level also shows on the step before it.
+// A list as chips (design rule 19): Enter, comma or semicolon turns the text into a chip, a paste makes one chip per item, Backspace in an empty box takes the last one off,
+// every chip has a button named "Remove <item>", a repeat is not added. items is the live list; commit() takes any text still in the box.
+function chipField(id, s) {
+  const items = [], list = h("div", {class: "chips", id: id + "-chips"}), inp = h("input", {type: "text", id, autocomplete: "off"});
+  const paintChips = () => list.replaceChildren(...items.map((n) => h("span", {class: "chip"}, n, h("button", {"aria-label": s.remove + " " + n, onclick: () => { items.splice(items.indexOf(n), 1); paintChips(); }}, "×"))));
+  function commit() {
+    for (const part of inp.value.split(/[,;\n\t]+/)) { const v = part.replace(/^[\s•*-]+/, "").trim().slice(0, 80); if (v && !items.some((x) => x.toLowerCase() === v.toLowerCase())) items.push(v); }
+    inp.value = ""; paintChips();
+  }
+  inp.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === "," || ev.key === ";") { ev.preventDefault(); commit(); } else if (ev.key === "Backspace" && !inp.value && items.length) { items.pop(); paintChips(); } });
+  inp.addEventListener("paste", () => setTimeout(commit, 0));
+  inp.addEventListener("blur", commit);
+  return {items, commit, set: (arr) => { items.splice(0, items.length, ...arr); paintChips(); }, nodes: [list, h("div", {class: "row"}, inp, h("button", {onclick: commit}, s.add))]};
+}
+function nopeStep() {
+  const s = step("nope"), A = {level: "", levels: []};
+  const amount = h("input", {type: "text", id: "nopeamount", inputmode: "numeric", "aria-describedby": "nopeamounthelp"}), cur = h("input", {type: "text", id: "nopecur", maxlength: 3, size: 4, "aria-describedby": "nopecurhelp"});
+  const per = h("select", {id: "nopeper"}, s.periods.map((p) => h("option", {value: p.id}, p.label)));
+  const inds = chipField("nopeinds", s), cos = chipField("nopecos", s);
+  const fromPlace = h("p", {class: "mute", id: "nopecurfrom", role: "status", hidden: true}, s.pay_currency_from_place);      // rule 22.4: a filled value says where it came from
+  cur.addEventListener("input", () => { fromPlace.hidden = true; });
+  const levRow = h("div", {class: "row", role: "group", id: "noplevels"});
+  const paint = () => { for (const b of levRow.querySelectorAll("[data-id]")) { const on = b.dataset.id === A.level; b.classList.toggle("sel", on); b.setAttribute("aria-pressed", String(on)); } };
+  api("nope/get", {}).then((r) => {
+    if (!r || !r.ok) return;
+    A.level = r.level; A.levels = r.levels; if (r.pay_floor) { amount.value = String(r.pay_floor.amount); cur.value = r.pay_floor.currency; per.value = r.pay_floor.period; } inds.set(r.industries); cos.set(r.companies);
+    if (!r.pay_floor && r.default_currency && !cur.value) { cur.value = r.default_currency; fromPlace.hidden = false; }      // rule 22.3: the first place's currency, always changeable
+    levRow.replaceChildren(...r.levels.map((l) => h("button", {"data-id": l.id, onclick: () => { A.level = A.level === l.id ? "" : l.id; paint(); }}, l.label)));
+    paint();
+  });
+  async function save() {
+    inds.commit(); cos.commit();
+    const r = await api("nope/save", {level: A.level, amount: amount.value, currency: cur.value, period: per.value, industries: inds.items, companies: cos.items});
+    if (!r.ok) return show(failBox(r, () => amount.focus()));
+    show(okBox(s.saved)); next();
+  }
+  async function skip() { const r = await api("wizard/skip", {step: "nope"}); if (!r.ok) return show(failBox(r, skip)); next(); }
+  draw(s.title, ...head(s), h("h2", {}, s.level_q), h("p", {class: "mute"}, s.level_hint), levRow,
+    h("h2", {}, s.pay_q), h("div", {class: "row"}, h("label", {for: "nopeamount"}, s.pay_amount), amount, h("label", {for: "nopecur"}, s.pay_currency), cur, h("label", {for: "nopeper"}, s.pay_period), per),
+    h("p", {class: "mute", id: "nopecurhelp"}, s.pay_currency_help), fromPlace, h("p", {class: "mute", id: "nopeamounthelp"}, s.pay_note),
+    h("h2", {}, h("label", {for: "nopeinds"}, s.industry_q)), ...inds.nodes, h("p", {class: "mute"}, s.industry_note),
+    h("h2", {}, h("label", {for: "nopecos"}, s.company_q)), ...cos.nodes, h("p", {class: "mute"}, s.company_note),
+    h("div", {class: "row"}, h("button", {class: "primary", id: "nopesave", onclick: save}, s.button), h("button", {id: "nopeskip", onclick: skip}, s.skip)),
+    h("div", {id: "feedback"}), foot());
+}
+// ------------------------------------------------------------------ Languages you speak (ONBOARD3): pre-filled from the CV, the person edits and confirms; one saved key (languages/save)
+function languagesStep() {
+  const s = step("languages"), L = {};      // L: {code: level|null}
+  const rows = h("div", {id: "langrows"}), pick = h("select", {id: "langadd", "aria-label": s.add}), note = h("p", {class: "mute", id: "langnone"}); let names = {};
+  const levelSel = (code) => { const sel = h("select", {"aria-label": names[code] || code, onchange: () => { L[code] = sel.value === "" ? null : Number(sel.value); }}, s.levels.map((l) => h("option", {value: l.id === null ? "" : String(l.id)}, l.label))); sel.value = L[code] === null ? "" : String(L[code]); return sel; };
+  const paint = () => {
+    rows.replaceChildren(...Object.keys(L).map((c) => h("div", {class: "row"}, h("b", {}, names[c] || c), levelSel(c), h("button", {onclick: () => { delete L[c]; paint(); }}, s.remove))));
+    note.textContent = Object.keys(L).length ? "" : s.none_found;
+    pick.replaceChildren(h("option", {value: ""}, s.add), ...Object.keys(names).filter((c) => !(c in L)).map((c) => h("option", {value: c}, names[c])));
+  };
+  pick.addEventListener("change", () => { if (pick.value) { L[pick.value] = null; paint(); } });
+  api("languages/get", {}).then((r) => {
+    if (!r || !r.ok) return;
+    for (const k of r.known) names[k.code] = k.name;
+    const start = Object.keys(r.saved).length ? r.saved : r.found;
+    for (const c of Object.keys(start)) if (c in names) L[c] = start[c];
+    paint();
+  });
+  async function save() { const r = await api("languages/save", {languages: L}); if (!r.ok) return show(failBox(r, save)); show(okBox(s.saved)); next(); }
+  async function skip() { const r = await api("wizard/skip", {step: "languages"}); if (!r.ok) return show(failBox(r, skip)); next(); }
+  draw(s.title, ...head(s), rows, note, h("div", {class: "row"}, pick),
+    h("div", {class: "row"}, h("button", {class: "primary", id: "langsave", onclick: save}, s.button), h("button", {id: "langskip", onclick: skip}, s.skip)),
+    h("div", {id: "feedback"}), foot());
+}
+// ------------------------------------------------------------------ 4 AI help
+function aiStep() {
+  const s = step("ai"), c = COPY.common, box = h("div", {id: "aibox"});
+  const mine = NAV;
+  let panel = 0;
+  const current = version => mine === NAV && version === panel;
+  const skip = async () => { const r = await api("ai/mode", {mode: "none"}); r.ok ? next() : show(failBox(r, skip)); };
+  const card = (k, label, act) => { const card = s.cards[k]; return h("div", {class: k === "none" ? "card recommended" : "card"},
+    h("h3", {}, card.title), h("p", {}, card.leaves), h("p", {class: "mute"}, card.cost), card.lost ? h("p", {class: "mute"}, card.lost) : null,
+    h("button", {class: k === "none" ? "primary" : "", onclick: act}, label)); };
+  function choose() {
+    panel += 1;
+    draw(s.title, ...head(s), h("div", {class: "cards choices", id: "ai-options"},
+      card("none", s.choose_none, skip), card("private", s.choose_private, privateFlow), card("cloud", s.choose_cloud, cloudFlow)), foot());
+  }
+  function showPanel(title) {
+    panel += 1;
+    box.replaceChildren();
+    draw(title, box, h("div", {class: "foot"}, h("button", {onclick: choose}, c.back), h("button", {onclick: skip}, s.choose_none)));
+    return panel;
+  }
+  async function privateFlow() {
+    const version = showPanel(s.cards.private.title);
+    box.replaceChildren(h("p", {role: "status"}, c.checking));
+    const st = await api("ai/install_status");
+    if (!current(version)) return;
+    if (st.running) return watchInstall(version, progress("model"), st);
+    await privateCheck(version);
+  }
+  async function privateCheck(version, installed = false) {
+    const r = await api("ai/check");
+    if (!current(version)) return;
+    if (!r.ok) return box.replaceChildren(failBox(r, skip));
+    const offered = r.items.find(it => it.state !== "present");
+    const rows = r.items.map(it => h("div", {class: "card"}, h("h3", {}, it.label), h("p", {}, it.found),
+      h("p", {class: "mute"}, it.instructions),
+      it === offered ? h("button", {class: "primary", onclick: () => install(it.item, version)}, it.button) : null));
+    const ready = r.items.every((i) => i.state === "present");
+    put(box, installed ? okBox(c.install_ready) : null,
+      h("p", {}, fill(s.recommend, {model: r.tier.model, size: r.tier.size_gb, speed: r.tier.speed})), h("div", {class: "cards"}, rows),
+      h("p", {class: r.ollama.ok ? "good" : "mute"}, (r.ollama.ok ? "✔ " : "✖ ") + r.ollama.message),
+      ready ? h("div", {class: "row"},
+        h("button", {class: "primary", onclick: async () => { const m = await api("ai/mode", {mode: "private"}); if (current(version)) { m.ok ? next() : show(failBox(m, privateFlow)); } }}, s.choose_private)) : null);
+  }
+  function progress(item) {
+    const title = item === "model" ? c.install_model : c.install_ollama;
+    const bar = h("progress", {id: "install-progress", max: "100", "aria-labelledby": "install-title", "aria-describedby": "install-detail"});
+    const note = h("p", {id: "install-detail", class: "mute", role: "status"}, c.install_wait);
+    box.replaceChildren(h("section", {class: "install-progress"}, h("h2", {id: "install-title", tabindex: "-1"}, title),
+      h("div", {class: "install-track"}, bar), note));
+    $("#install-title").focus();
+    return state => {
+      const percent = state?.percent;
+      if (Number.isInteger(percent)) bar.value = percent;
+      else bar.removeAttribute("value");
+      const text = state?.verifying ? c.install_verifying : Number.isInteger(percent) ? fill(c.install_file_progress, {percent}) : c.install_wait;
+      if (note.textContent !== text) note.textContent = text;
+    };
+  }
+  function installError(r, retry) {
+    const missing = r.code === "no_winget";
+    const error = r.code === "stale" ? r : {...r, message: missing ? c.install_manual : c.install_problem, button: missing ? c.install_download_page : c.install_retry};
+    box.replaceChildren(failBox(error, missing ? () => window.open("https://ollama.com/download", "_blank", "noopener") : retry));
+    box.querySelector("button")?.focus();
+  }
+  async function install(item, version) {
+    const update = progress(item);
+    const r = await api("ai/install", {item});
+    if (!current(version)) return;
+    if (!r.ok) return installError(r, () => install(item, version));
+    if (r.started) watchInstall(version, update);
+    else privateCheck(version, true);
+  }
+  async function watchInstall(version, update, snapshot) {
+    const st = snapshot || await api("ai/install_status");
+    if (!current(version)) return;
+    if (!st.ok) return installError(st, () => watchInstall(version, progress("model")));
+    if (st.running) {
+      update(st.progress);
+      setTimeout(() => { if (current(version)) watchInstall(version, update); }, 1000);
+    } else if (st.result && !st.result.ok) installError(st.result, () => install("model", version));
+    else privateCheck(version, !!st.result?.ok);
+  }
+  function cloudFlow() {
+    const version = showPanel(s.cards.cloud.title);
+    let provider = "claude"; const key = h("input", {type: "password", id: "key", autocomplete: "off", spellcheck: "false"});
+    const p = h("div", {class: "row"}, ["claude", "openai"].map((v) => h("button", {"data-id": v, class: v === provider ? "sel" : "", onclick: (e) => { provider = v; for (const b of p.children) { b.classList.toggle("sel", b.dataset.id === v); b.setAttribute("aria-pressed", String(b.dataset.id === v)); } }}, v === "claude" ? "Claude (Anthropic)" : "ChatGPT (OpenAI)")));
+    async function run(path) { show(h("p", {}, c.working)); const r = await api(path, {provider, key: key.value}); if (!current(version)) return; key.value = r.ok && path.endsWith("save") ? "" : key.value;
+      if (!r.ok) return show(failBox(r, () => key.focus())); show(okBox(r.message)); if (path.endsWith("save")) next(); }
+    box.replaceChildren(h("p", {class: "privacy"}, s.cards.cloud.leaves), h("p", {class: "mute"}, s.cards.cloud.cost),
+      h("p", {class: "mute"}, s.cards.cloud.consent), h("h2", {}, s.provider_q), p, h("label", {for: "key"}, s.key_label), key,
+      h("div", {class: "row"}, h("button", {onclick: () => run("ai/key_test")}, s.key_test), h("button", {class: "primary", onclick: () => run("ai/key_save")}, s.key_save)), h("div", {id: "feedback"}));
+  }
+  choose();
+}
+// ------------------------------------------------------------------ 5 first free search
+// ------------------------------------------------------------------ where Job Finder looks (BM.8): the sources that cover the places in the profile
+// Every word on the card comes from the route (catalogue rows sources.coverage.*); the card is an extra, so a failure is reported and the step carries on without it.
+function coverageCard() {
+  const box = h("section", {class: "card", id: "coverage", "aria-live": "polite"});
+  const line = (x) => h("li", {}, x.label + ": " + x.state_text);
+  // the official job feeds of each place are part of this one answer (feed_note, and the official_feeds line in the country's sources; R9-2)
+  api("sources/coverage").then((r) => {
+    if (!r || !r.ok) { warn("sources/coverage did not answer"); return; }
+    const parts = [h("h2", {}, r.heading)];
+    for (const c of r.countries) {
+      parts.push(h("h3", {}, c.name || c.code.toUpperCase()));
+      if (c.message) parts.push(h("p", {class: "mute"}, c.message));
+      if (c.expect) parts.push(h("p", {}, c.expect));
+      if (c.feed_note) parts.push(h("p", {class: "mute"}, c.feed_note));
+      const own = c.sources.filter((x) => !x.everywhere), any = c.sources.filter((x) => x.everywhere);
+      if (own.length) parts.push(h("ul", {}, own.map(line)));
+      if (any.length) parts.push(h("p", {class: "mute"}, r.everywhere_text), h("ul", {}, any.map(line)));
+    }
+    if (!r.countries.length) parts.push(h("p", {class: "mute"}, r.everywhere_text), h("ul", {}, r.everywhere.map(line)));
+    box.replaceChildren(...parts);
+  });
+  return box;
+}
+function searchStep() {
+  const s = step("first_search"), out = h("div", {id: "out"});
+  // W33: while the search runs Start is disabled and Stop is there (S6.D1); Stop ends it at once and what was read is kept
+  const startBtn = h("button", {class: "primary", onclick: () => start()}, s.button), stopBtn = h("button", {id: "stopsearch", hidden: true, onclick: stop}, s.stop);
+  const running = (on) => { startBtn.disabled = on; stopBtn.hidden = !on; };
+  async function stop() { stopBtn.disabled = true; await api("search/stop"); stopBtn.disabled = false; }
+  async function start() {
+    running(true);
+    out.replaceChildren(h("p", {}, s.running), h("p", {class: "mute", id: "pg", role: "status"}));
+    const r = await api("search/start"); if (!r.ok) { running(false); return out.replaceChildren(failBox(r, r.code === "busy" ? poll : start)); }
+    poll();
+  }
+  async function poll() {
+    const r = await api("search/status");
+    running(!!r.running);
+    if (r.running) { const pg = $("#pg"); if (pg && r.progress) pg.textContent = typeof r.progress === "string" ? r.progress : (r.progress.text || ""); return setTimeout(poll, 2000); }
+    const res = await api("search/result", {code: r.code});
+    if (!res.ok) return out.replaceChildren(failBox(res, () => (res.next_step ? go(res.next_step) : start())), ...(res.thin ? [h("p", {class: "mute", id: "thin", role: "status"}, res.thin.text)] : []));
+    out.replaceChildren(okBox(fill(s.found, {count: res.count, good: res.good})), ...(res.thin ? [h("p", {class: "mute", id: "thin", role: "status"}, res.thin.text)] : []), ...(res.good ? [h("p", {}, h("a", {id: "seegood", href: "/#/decide"}, fill(s.found_link, {good: res.good})))] : []), h("h2", {}, s.next_title), h("ul", {}, s.next_items.map((t) => h("li", {}, t))),
+      h("div", {class: "row"}, h("button", {class: "primary", onclick: () => go("extras")}, COPY.common.next)));
+    paidReady(out, s);
+  }
+  draw(s.title, ...head(s), coverageCard(), h("div", {class: "row"}, startBtn, stopBtn), out, foot());
+  api("search/status").then((st) => { if (st.running) { running(true); out.replaceChildren(h("p", {}, s.running), h("p", {class: "mute", id: "pg", role: "status"})); poll(); } });
+}
+// ------------------------------------------------------------------ after the first result
+// ONBOARD2 item 6 (owner, 30 Nov 2026): after the first search one page says what was found, offers the three things people do next, then the optional extras.
+// The number comes from wizard/found (the same results file the search screen counted), never from here. Only Decide is the accent button.
+async function whatNext() {
+  const mine = NAV, c = COPY.common, f = await api("wizard/found");
+  if (mine !== NAV) return;                    // the person left this page while the answer was coming: a newer step owns the stage
+  const found = f && f.ok && f.known && f.count > 0 ? [h("p", {id: "found"}, fill(c.next_found, {count: f.count, good: f.good}))] : [];
+  const extra = (id) => { const s = step(id), on = id === "mail" && MAIL_DONE && s.title_on; return h("div", {class: "card"}, h("h3", {}, on ? s.title_on : s.title), h("p", {class: "mute"}, s.task), h("button", {id: "extra-" + id, onclick: () => go(id)}, on ? c.change : c.set_up)); };
+  draw(c.extras_title, ...found, h("h2", {}, c.next_first),
+    h("div", {class: "row", id: "nextactions"}, h("button", {class: "primary", id: "next-decide", onclick: () => leaveVia("search/see")}, c.next_decide),
+      h("button", {id: "next-cv", onclick: () => leaveVia("search/see", "#/experience")}, c.next_cv), h("button", {id: "next-follow", onclick: () => leaveVia("search/see", "#/follow-up")}, c.next_follow)),
+    h("h2", {}, c.next_optional), h("p", {class: "mute"}, c.extras_intro), h("div", {class: "cards"}, ["contacts", "mail", "linkedin"].map(extra).concat([dailyCard()])), h("p", {class: "mute"}, c.next_again));
+}
+// ONBOARD2 item 3: the daily free search is the app's own timer (it runs only while Job Finder is open; no Windows entry is made), OFF until the person switches it on.
+function dailyCard() {
+  const box = h("div", {class: "card", id: "daily"});
+  function draw(r) {
+    const w = r.words, time = h("input", {type: "time", id: "daily-time", value: r.time || "07:00"});
+    box.replaceChildren(h("h3", {}, w.title), h("p", {class: "mute"}, w.text), h("p", {id: "daily-state", role: "status"}, r.enabled ? fill(w.state_on, {time: r.time}) : w.state_off),
+      h("label", {for: "daily-time"}, w.time_label), time,
+      h("div", {class: "row"}, h("button", {id: "daily-toggle", onclick: () => set(!r.enabled, time.value)}, r.enabled ? w.off_button : w.on_button)));
+  }
+  async function set(on, t) { const r = await api("daily/set", {on, time: t}); if (r.ok) { draw(r); $("#announce").textContent = r.undo; } else box.append(failBox(r, () => {})); }
+  api("daily/get").then((r) => { if (r && r.ok) draw(r); else warn("daily/get did not answer"); });
+  return box;
+}
+function extras() { return whatNext(); }
+async function leaveVia(route, hash) {
+  const r = await api(route, {at});
+  if (!r.ok) return $("#stage").append(failBox(r, () => leaveVia(route, hash)));
+  if (location.pathname !== "/") { location.replace("/" + (hash || (r && r.ok && r.go) || "")); return; }      // G14: a typed /setup is another address: go to it, and do not reload /setup (that was the first wizard screen again)
+  location.href = "/" + (hash || (r && r.ok && r.go) || "");
+  location.reload();       // the setup page is "/" too: going to "/#/decide" only changes the fragment and would leave this page standing, so the page is read again and the server now serves the dashboard
+}
+async function finish() { await leaveVia("search/leave"); }
+document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("#seegood"); if (a) { e.preventDefault(); leaveVia("search/see"); } });   // the jobs link: finish setup, then Decide
+function mailStep() {
+  const s = step("mail"); let prov = "gmail";
+  const addr = h("input", {type: "text", id: "addr", autocomplete: "email"}), pw = h("input", {type: "password", id: "pw", autocomplete: "off"}), area = h("div", {id: "mailarea"});
+  const clearOld = () => { const f = $("#feedback"); if (f) f.replaceChildren(); };       // R53-3: typing a new key takes the old error away
+  addr.oninput = pw.oninput = clearOld;
+  const passed = () => { MAIL_DONE = true; const b = $("#mailarea"); if (b) b.querySelectorAll(".row, label, input").forEach((x) => x.remove()); provs.remove(); const foot = document.querySelector(".foot"); if (foot) foot.remove(); const t = $("#h"); if (t && s.title_on) t.textContent = s.title_on; };   // R53-2: after a pass only Done is left (R54-1: it is drawn AFTER this clean-up, so the clean-up cannot take it away)
+  const provs = h("div", {class: "row"}, Object.entries(s.providers).map(([k, v]) => h("button", {"data-id": k, class: k === prov ? "sel" : "", onclick: () => { prov = k; for (const b of provs.children) { b.classList.toggle("sel", b.dataset.id === k); b.setAttribute("aria-pressed", String(b.dataset.id === k)); } form(); }}, v)));
+  function form() {
+    if (prov === "microsoft") {
+      const cid = h("input", {type: "text", id: "cid"}), steps = h("ol", {class: "steps"}, (MS.steps || []).map((t) => h("li", {}, t)));
+      area.replaceChildren(h("p", {class: "mute"}, s.ms_note), steps, h("label", {for: "cid"}, s.ms_id_label), cid,
+        h("div", {class: "row"}, h("button", {class: "primary", onclick: async () => {
+          const r = await api("mail/ms_start", {client_id: cid.value}); if (!r.ok) return show(failBox(r, () => cid.focus()));
+          show(h("div", {class: "msg okm"}, h("p", {}, "Go to " + r.verification_uri + " and type this code: " + r.user_code)));
+          const tick = async () => { const p = await api("mail/ms_poll", {client_id: cid.value, device_code: r.device_code}); if (!p.ok) return show(failBox(p, () => go("mail"))); if (p.pending) return setTimeout(tick, (r.interval || 5) * 1000); show(okBox(p.wired === false ? p.note : p.message)); };
+          setTimeout(tick, (r.interval || 5) * 1000); }}, s.ms_connect)), h("div", {id: "feedback"}));
+      return;
+    }
+    area.replaceChildren(h("label", {for: "addr"}, s.address_label), addr, h("label", {for: "pw"}, s.password_label), pw,
+      h("div", {class: "row"}, h("button", {class: "primary", onclick: async () => {
+        const preset = prov === "gmail" ? "" : prov;
+        const r = await api("mail/save", {provider: prov === "gmail" ? "gmail" : "imap", preset, username: addr.value, password: pw.value}); pw.value = r.ok ? "" : pw.value;
+        if (r.ok) { passed(); show(h("div", {}, okBox(r.wired === false ? r.note : s.found + " " + (r.lines || []).join(" ")), h("div", {class: "row"}, h("button", {class: "primary", onclick: () => go("extras")}, COPY.common.done)))); } else show(failBox(r, () => pw.focus())); }}, s.save)), h("div", {id: "feedback"}));
+  }
+  draw(s.title, ...head(s), h("p", {class: "mute", id: "mailskipnote"}, s.if_skipped), provs, area, foot({back: () => go("extras"), skip: () => go("extras")})); form();
+}
+// ------------------------------------------------------------------ paid searches: which tested tool reads each site (S78)
+// One choice list per board from the tested list only (nothing can be typed or pasted); saves as it is made. All words come from the route.
+function actorCard() {
+  const box = h("section", {id: "actors", "aria-live": "polite"});
+  const label = h("summary", {id: "svc-tools"});
+  const advanced = h("details", {class: "card", id: "actor-tools"}, label, box);
+  function draw(r) {
+    label.textContent = r.title;
+    const parts = [];
+    for (const b of r.boards) {
+      const price = h("p", {class: "mute", id: "actor-price-" + b.board}, b.unavailable ? r.unavailable : (b.earlier ? r.earlier : b.options.find((o) => o.id === b.selected).price));
+      if (b.unavailable || b.options.length < 2) { parts.push(h("p", {}, h("strong", {}, b.label + ": "), b.unavailable ? r.unavailable : b.options[0].label), price); continue; }
+      const sel = h("select", {id: "actor-" + b.board, "aria-describedby": "actor-price-" + b.board, onchange: () => pick(b.board, sel.value)},
+        (b.earlier ? [h("option", {value: b.selected, selected: true}, r.earlier)] : []).concat(b.options.map((o) => h("option", {value: o.id, selected: !b.earlier && o.id === b.selected}, o.label))));
+      parts.push(h("label", {for: "actor-" + b.board}, b.label), sel, price);
+    }
+    parts.push(h("p", {class: "mute"}, r.note), h("div", {class: "row"}, h("button", {onclick: async () => { draw(await api("paid_actors/reset")); $("#service")?.refresh(); }}, r.reset)));
+    box.replaceChildren(...parts);
+  }
+  async function pick(board, id) { const r = await api("paid_actors/choose", {board, id}); if (r.ok) { draw(r); $("#service")?.refresh(); box.setAttribute("data-saved", r.undo || ""); } else warn(r.message || "paid_actors/choose did not answer"); }
+  box.refresh = () => api("paid_actors/get").then((r) => { if (!r || !r.ok) return warn("paid_actors/get did not answer"); draw(r); });
+  box.refresh();
+  return advanced;
+}
+// ONBOARD2: Job Finder's own paid search. A free check says whether this Apify account can use it (nothing is started or spent); the choice saves as it is made.
+// All words come from the route. The choice that cannot be made yet is disabled with the first thing that unlocks it written beside it.
+function serviceCard() {
+  const box = h("section", {class: "card", id: "service", "aria-live": "polite"});
+  function draw(r) {
+    const w = r.words, ready = r.state === "ready";
+    const check = h("button", {id: "svc-check", onclick: async () => { box.setAttribute("aria-busy", "true"); $("#svc-state").textContent = w.checking; draw(await api("paid_service/check")); $("#actors")?.refresh(); box.removeAttribute("aria-busy"); }}, w.check);
+    const useSvc = h("button", {id: "svc-use", "aria-pressed": r.use === "service" ? "true" : "false", class: r.use === "service" ? "sel" : "", disabled: !ready, onclick: () => choose("service")}, w.use_service);
+    box.replaceChildren(h("h2", {}, r.settings?.name || w.title), h("p", {}, w.text),
+      ...(r.settings?.store_url ? [h("p", {}, h("a", {class: "store-link", href: r.settings.store_url, target: "_blank",
+        rel: "noopener noreferrer"}, w.store_link))] : []),
+      h("p", {class: "mute", id: "svc-state"}, r.state_text), h("div", {class: "row"}, check), h("p", {class: "mute"}, w.free_note),
+      h("div", {class: "row"}, useSvc), ready ? null : h("p", {class: "mute", id: "svc-unlock"}, w.unlock),
+      r.use ? h("p", {id: "svc-chosen", role: "status"}, w["chosen_" + r.use]) : null, h("p", {class: "mute"}, w.free_only));
+  }
+  async function choose(use) { const r = await api("paid_service/choose", {use}); if (r.ok) { draw(r); $("#actors")?.refresh(); $("#announce").textContent = r.undo; } else warn(r.message || "paid_service/choose did not answer"); }
+  box.refresh = () => api("paid_service/get").then((r) => { if (!r || !r.ok) return warn("paid_service/get did not answer"); if (r.available) draw(r); else box.hidden = true; });
+  box.refresh();
+  return box;
+}
+function linkedinStep() {
+  const s = step("linkedin"), tok = h("input", {type: "password", id: "tok", autocomplete: "off"}), terms = h("input", {type: "checkbox", id: "terms"});
+  const early = REQUIRED[0] === "linkedin";      // ONBOARD: on the Apify path this is the first step, before the CV; elsewhere it is an extra after the first search
+  const mine = NAV;
+  const nav = back => early ? h("div", {class: "foot"}, h("button", {onclick: back}, COPY.common.back),
+    h("button", {id: "freeinstead-foot", onclick: freeInstead}, s.free_instead)) : foot({back, skip: () => go("extras")});
+  function keyPage() {
+    draw(s.title, ...head(s), h("label", {}, terms, " " + s.terms), h("label", {for: "tok"}, s.token_label), h("p", {class: "mute"}, s.token_where), tok,
+      h("div", {class: "row"}, h("button", {onclick: () => run("apify/test")}, s.button), h("button", {class: "primary", onclick: () => run("apify/save")}, s.save)),
+      h("div", {id: "feedback"}), nav(() => go(early ? "welcome" : "extras")));
+  }
+  async function run(path) {
+    const r = await api(path, {token: tok.value, terms: terms.checked});
+    if (mine !== NAV || !tok.isConnected) return;
+    if (path.endsWith("save") && r.ok) { tok.value = ""; return boardsPage(null, r.message); }
+    if (r.ok) show(okBox(r.message));
+    else show(failBox(r, () => tok.focus()));
+  }
+  function boardsPage(saved, message) {
+    const boards = h("section", {id: "boards"});
+    draw(s.title, message ? okBox(message) : null, boards, serviceCard(), actorCard(), nav(keyPage));
+    boardsForm(boards, s, () => early ? next() : go("extras"), saved);
+  }
+  keyPage();
+  api("paid/get").then(p => {
+    if (mine === NAV && p?.ok && p.token && p.terms && !tok.value && !terms.checked) boardsPage(p);
+  });
+}
+// ONBOARD: leave the Apify path for the free one (a refused token, no credit, or a change of mind); the CV step is next either way
+async function freeInstead() {
+  await api("wizard/skip", {step: "linkedin"});      // leaving the paid step is remembered: the step list says skipped
+  const r = await api("wizard/path", {path: "free", switch_off_paid: true});
+  if (r.ok) { PATH = r.path; REQUIRED = r.required; }
+  go(REQUIRED[0]);
+}
+// S8-02: a paid run needs the boards it may use and the most one click may cost (paid/save); without boards nothing paid ever runs
+const BOARD_NAMES = {linkedin: "LinkedIn", indeed: "Indeed", glassdoor: "Glassdoor"};      // names of the sites: the same in every language
+async function boardsForm(box, s, after, got) {
+  const p = got || await api("paid/get"); if (!p || !p.ok) return warn("paid/get did not answer");
+  const ticks = p.available_sites.map((k) => h("input", {type: "checkbox", id: "site-" + k, value: k, checked: (p.sites || []).includes(k)}));
+  const cap = h("input", {type: "number", id: "cap", min: "0.05", max: "5", step: "0.05", value: String(p.cap)});
+  const say = h("div", {id: "boardsmsg"});
+  const saveBtn = h("button", {class: "primary", id: "boardssave", onclick: save}, s.boards_save);
+  async function save() {
+    const sites = ticks.filter((t) => t.checked).map((t) => t.value);
+    if (!sites.length) return say.replaceChildren(h("p", {class: "bad", role: "alert"}, s.no_boards));
+    const r = await api("paid/save", {sites, cap: Number(cap.value)});
+    if (!r.ok) return r.error === "paid_cap_range" ? fieldError(cap, s.cap_range) : say.replaceChildren(h("p", {class: "bad", role: "alert"}, r.error === "paid_needs_token" ? s.token_first : (r.message || s.token_first)));
+    saveBtn.classList.remove("primary");      // one accent per screen: Next is now the main action
+    say.replaceChildren(okBox(s.boards_saved),h("div", {class: "row"}, h("button", {class: "primary", id: "boardsnext", onclick: after}, COPY.common.next)));
+  }
+  box.replaceChildren(h("fieldset", {}, h("legend", {}, s.sites_label), ...ticks.map((t) => h("label", {for: t.id}, t, " " + BOARD_NAMES[t.value]))),
+    h("label", {for: "cap"}, s.cap_label), cap, h("div", {class: "row"}, saveBtn), say);
+}
+// ONBOARD: on the Apify path the first (free) search's result says the paid boards are ready, and how a paid run is started (cost first, then Spend)
+async function paidReady(out, s) {
+  if (PATH !== "apify") return;
+  const p = await api("paid/get"); if (!p || !p.ok || !p.done) return;
+  out.append(h("p", {id: "paidready", role: "status"}, fill(s.paid_ready, {sites: p.sites.map((k) => BOARD_NAMES[k] || k).join(", ")})));
+}
+// ------------------------------------------------------------------ Check before sending and the letter from your own words (BM.2, BM.3, BM.5)
+// Kept apart from extras() and the step map so another change to those lines does not clash with this one.
+function sendCards() {
+  const s = COPY.send, stage = $("#stage");
+  const card = (k, id) => h("div", {class: "card"}, h("h3", {}, s.cards[k].title), h("p", {class: "mute"}, s.cards[k].task), h("button", {onclick: () => go(id)}, s.open));
+  stage.insertBefore(h("div", {class: "cards"}, card("check", "check_send"), card("letter", "letter_card")), stage.lastElementChild);
+}
+function put(el, ...kids) { el.replaceChildren(...kids.filter((k) => k != null)); }    // replaceChildren prints a null child as the word "null"; h() drops it
+function sendList(items) { return h("ul", {}, items.map((t) => h("li", {}, t))); }
+function showCheck(into, r, s) {
+  const kids = [h("div", {class: r.blocked ? "msg" : "msg okm", role: r.blocked ? "alert" : "status"}, h("p", {class: r.blocked ? "bad" : ""}, r.message.what), r.message.why ? h("p", {class: "mute"}, r.message.why) : null)];
+  if (r.problems.length) kids.push(sendList(r.problems.map((p) => p.text)));
+  if (r.title_warnings.length) kids.push(h("h2", {}, s.titles), sendList(r.title_warnings.map((w) => w.text)));
+  kids.push(h("p", {class: "mute"}, fill(s.from_you, {n: r.from_you}) + ". " + fill(s.facts, {n: r.facts}) + "."));
+  if (r.list.length) kids.push(h("h2", {}, s.list), sendList(r.list.map((x) => x.label + ": " + x.text)));
+  into.replaceChildren(...kids);
+}
+function showReadback(into, r, s) {
+  const yn = (v) => (v === null || v === undefined ? s.unknown : v ? s.yes : s.no);
+  put(into, h("h2", {}, s.readback), h("p", {}, r.summary || ""),
+    sendList([s.name + ": " + yn(r.name), s.phone + ": " + yn(r.phone), s.email + ": " + yn(r.email), s.order + ": " + yn(r.order_kept), s.headings + ": " + (r.headings || []).join(", ")]),
+    r.problems.length ? sendList(r.problems.map((p) => p.text)) : null);
+}
+async function checkSendStep() {
+  const s = COPY.send.check, out = h("div", {id: "sendout"}), docx = h("select", {id: "docx"}), pdf = h("select", {id: "pdfsel"});
+  draw(s.title, h("p", {}, s.intro), h("p", {class: "privacy"}, step("cv").privacy), out, h("div", {class: "foot"}, h("button", {onclick: () => go("extras")}, COPY.common.back)));
+  const f = await api("export/files");
+  if (!f.ok) return out.replaceChildren(failBox(f, () => go("check_send")));
+  if (!f.docx.length) return out.replaceChildren(h("p", {}, s.none));
+  docx.replaceChildren(...f.docx.map((x) => h("option", {value: x.path}, x.name)));
+  pdf.replaceChildren(h("option", {value: ""}, "-"), ...f.pdf.map((x) => h("option", {value: x.path}, x.name)));
+  const result = h("div", {id: "sendresult"}), readback = h("div", {id: "readback"});
+  async function run() {
+    result.replaceChildren(h("p", {class: "mute", role: "status"}, s.working)); readback.replaceChildren();
+    const r = await api("export/check", {docx: docx.value});
+    if (!r.ok) return result.replaceChildren(failBox(r, run));
+    showCheck(result, r, s);
+    if (!pdf.value) return readback.replaceChildren(h("p", {class: "mute"}, s.no_pdf));
+    const b = await api("export/readback", {docx: docx.value, pdf: pdf.value});
+    b.ok || b.summary !== undefined ? showReadback(readback, b, s) : readback.replaceChildren(failBox(b, run));      // R58-21: a read-back that found a problem shows the problems
+  }
+  out.replaceChildren(h("label", {for: "docx"}, s.docx_label), docx, h("label", {for: "pdfsel"}, s.pdf_label), pdf,
+    h("div", {class: "row"}, h("button", {class: "primary", onclick: run}, s.run)), result, readback);
+}
+function letterShell(s) {                                         // J-M7: the letter is a screen of the app: its own title and the app's tabs, not "Set up Job Finder"
+  document.title = s.page_title + " - Job Finder";
+  const top = document.querySelector(".top"), prog = $("#prog"), bar = $("#bar");
+  if (prog) prog.hidden = true;
+  if (bar) bar.hidden = true;
+  if (!top || top.dataset.shell) return;
+  top.dataset.shell = "1";
+  const tab = (href, label, cur) => h("a", {class: "btn", href, ...(cur ? {"aria-current": "page"} : {})}, label);
+  top.replaceChildren(h("a", {class: "brand", href: "/#/decide"}, "Job Finder"),
+    h("nav", {class: "row", "aria-label": "Job Finder"}, tab("/#/decide", s.tab_decide), tab("/#/apply", s.tab_apply, true), tab("/#/follow-up", s.tab_follow)), top.querySelector("#leave") || "");
+}
+function letterFile(rel, key) {                                  // J-M7: a saved letter can be downloaded and shown in its folder (the one door: the check runs again)
+  const dl = h("button", {class: "primary", id: "ldownload", onclick: async () => {
+    const r = await api("export/handover", {key, file: rel});
+    if (!r.ok) return warn("letter download: " + (r.message || r.code));
+    const a = document.createElement("a"); a.href = "data:application/vnd.openxmlformats-officedocument.wordprocessingml.document;base64," + r.b64; a.download = r.name; document.body.appendChild(a); a.click(); a.remove();
+  }}, COPY.send.letter.download);
+  const fo = h("button", {id: "lfolder", onclick: async () => {
+    try { await fetch("/api/made/open_folder", {method: "POST", headers: {"X-JF-Token": TOKEN, "Content-Type": "application/json"}, body: JSON.stringify({ref: rel})}); } catch (e) { warn("open folder failed", e); }
+  }}, COPY.send.letter.open_folder);
+  return h("div", {class: "row"}, dl, fo);
+}
+function letterStep() {
+  const s = COPY.send.letter, area = "width:100%;font:inherit;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px;min-height:";
+  const pre = window.LETTER_PRE || {};                              // the Apply card opens this page with ?letter=1&title=...&employer=...
+  const title = h("input", {type: "text", id: "ltitle", value: pre.title || ""}), emp = h("input", {type: "text", id: "lemp", value: pre.employer || ""});
+  const reqs = h("textarea", {id: "lreqs", style: area + "110px"}), text = h("textarea", {id: "ltext", style: area + "260px"});
+  const out = h("div", {id: "letterout"}), after = h("div", {id: "letterafter", hidden: true}), modebox = h("div", {id: "lmode"}), saved = h("div", {id: "lsaved"});
+  reqs.value = pre.req || "";
+  if (pre.title !== undefined) letterShell(s);
+  if (!reqs.value.trim() && pre.key) api("letter/needs", {key: pre.key}).then((n) => { if (n && n.ok && n.needs.length && !reqs.value.trim()) reqs.value = n.needs.join("\n"); });       // J-H4: the advert the app holds fills the box                                       // U-15: the advert's own requirements, already read by Job Finder
+  let mode = "own", checked = null;                                 // 'Your own sentences' is the default; the card never switches by itself
+  const reqList = () => reqs.value.split("\n").map((x) => x.trim()).filter(Boolean);
+  const jobKey = () => pre.key || (title.value.trim() + "|" + emp.value.trim()).toLowerCase();       // R58-8: the job's own key when the card sent it, so the letter joins its job in Made for jobs
+  const useBtn = h("button", {class: "primary", id: "luse", disabled: true, onclick: () => save()}, s.use);
+  async function setMode(next) { const m = await api("letter/mode", {set: next}); if (m.ok) { mode = m.mode === "ai" ? "ai" : "own"; showMode(); } }
+  function showMode() {
+    const other = mode === "ai" ? "own" : "ai";
+    const sel = (id, label, opts, now, field) => h("label", {for: id}, label, h("select", {id, onchange: async (e) => { await api("letter/style", {[field]: field === "size" ? Number(e.target.value) : e.target.value}); }},
+      opts.map(([v, t]) => h("option", {value: v, selected: String(v) === String(now)}, t))));
+    put(modebox, h("p", {}, h("b", {}, mode === "ai" ? s.mode_ai : s.mode_own), " ",
+      h("button", {onclick: () => setMode(other)}, other === "ai" ? s.mode_ai : s.mode_own)),
+      h("p", {class: "mute"}, mode === "ai" ? s.mode_ai_note : s.mode_own_note));
+    drawWrite();
+    api("letter/style", {}).then((st) => {
+      if (!st.ok || !modebox.isConnected) return;
+      modebox.append(sel("lsize", s.size_label, [[2, s.size_2], [4, s.size_4], [6, s.size_6]], st.size, "size"),
+        sel("lstyle", s.style_label, [["must", s.style_must], ["strong", s.style_strong], ["bridge", s.style_bridge]], st.style, "style"));
+      if (mode === "ai" && s.lang) {                          // P6.4g: the language of an AI-written letter: the saved choice, and one for this letter only
+        const tongues = [["own", s.lang.own], ["advert", s.lang.advert]].concat(Object.keys(s.lang.names).map((k) => [k, s.lang.names[k]]));
+        modebox.append(sel("llang", s.lang.label, tongues, st.language, "language"),
+          h("label", {for: "llang1"}, s.lang.one, h("select", {id: "llang1"}, [["", s.lang.set]].concat(tongues).map(([v, x]) => h("option", {value: v}, x)))),
+          h("p", {class: "mute"}, s.lang.note));
+      }
+    });
+  }
+  function shown(r) {                                               // a letter and its check on the card
+    text.value = r.text; after.hidden = false; checked = r.check;
+    const kids = [];
+    if (r.needs_more) kids.push(h("p", {class: "mute", role: "status"}, s.needs_more + " ", h("a", {href: "/#/experience", id: "laddlines"}, s.add_lines)));
+    if (r.few) kids.push(h("p", {class: "mute", role: "status"}, fewLine(s, r.few)));
+    if (r.overlap && r.overlap.amber) kids.push(h("p", {class: "bad", role: "status"}, s.overlap.replace("{n}", String(r.overlap.percent))));
+    kids.push(h("h2", {}, s.sources), h("p", {class: "mute"}, s.fixed_why), sendList(r.check.rows.map((x) => x.label + ": " + x.text)));
+    if (r.check.blocked) kids.push(h("div", {class: "msg", role: "alert"}, h("p", {class: "bad"}, s.blocked), sendList(r.check.blocked_lines)));
+    if (r.pitch) kids.push(h("h2", {}, s.pitch), h("p", {class: "mute"}, s.pitch_why), h("p", {}, r.pitch.text),
+      h("div", {class: "row"}, h("button", {onclick: async () => { try { await navigator.clipboard.writeText(r.pitch.text); $("#announce").textContent = s.copied; } catch (e) { warn("copy pitch failed", e); } }}, s.copy)));
+    out.replaceChildren(...kids);
+    useBtn.disabled = !!(r.check && r.check.blocked);               // 'Use this one' stays off while a sentence has no source
+  }
+  function useOwnBox(message) {
+    return out.replaceChildren(h("div", {class: "msg", role: "alert"}, h("p", {class: "bad"}, message),
+      h("div", {class: "row"}, h("button", {class: "primary", onclick: async () => { await setMode("own"); out.replaceChildren(); }}, s.use_own))));
+  }
+  async function cloudYes(cost) {                                       // R45-10: a card, not a browser box: it names the service and what goes
+    const st = await api("ai_wizard/state", {}), service = st && st.ok && st.service ? st.service : s.cloud_service_unknown, k = ($("#lsize") || {}).value || 4;
+    return new Promise((done) => {
+      const yes = h("button", {class: "primary", onclick: () => done(true)}, s.cloud_card_yes), no = h("button", {onclick: () => { out.replaceChildren(); done(false); }}, s.cloud_card_no);
+      out.replaceChildren(h("div", {class: "msg", role: "alertdialog", "aria-modal": "false", "aria-label": fill(s.cloud_card_title, {service})}, h("h2", {}, fill(s.cloud_card_title, {service})),
+        h("ul", {}, s.cloud_card_items.map((t) => h("li", {}, fill(t, {service, k, cost: cost || ""})))), h("div", {class: "row"}, yes, no)));
+      no.focus();
+    });
+  }
+  async function write(how) {
+    if (!title.value.trim()) return out.replaceChildren(h("p", {class: "bad", role: "alert"}, s.need_title));
+    const base = {title: title.value, employer: emp.value, requirements: reqList()};
+    if (mode === "own") {
+      const r = await api("letter/compose", base);
+      return r.ok ? shown(r) : out.replaceChildren(failBox(r, () => write(how)));
+    }
+    const body = Object.assign({mode: how}, base);
+    const one = $("#llang1"); if (one && one.value) body.language = one.value;       // this letter only; blank = the saved choice
+    if (how === "cloud") {
+      const m = await api("letter/mode", {});
+      if (m.ok && m.cv_never) return useOwnBox(m.cv_never);        // 'Never send my CV': say so first, ask no yes
+      if (m.ok && m.no_ai_cloud) return useOwnBox(s.no_ai);        // R56-3: the cloud AI is not on: say so first, ask no yes that would then be refused
+      if (m.ok && m.no_key_cloud) return useOwnBox(m.no_key_message);      // the cloud AI is chosen but has no key: say what to do before any yes is asked
+      if (!(await cloudYes(m.cloud_cost))) return;                             // the yes comes first: nothing leaves this PC without it
+      const c = await api("letter/consent", {});
+      if (!c.ok) return c.code === "cv_never" ? useOwnBox(c.message) : out.replaceChildren(failBox(c, () => write(how)));   // 'Never send my CV': say so, offer the own sentences
+      body.consent_token = c.token;
+    }
+    const r = await api("letter/ai", body);
+    if (r.ok) return shown(r);
+    if (r.code === "no_ai" || r.code === "ai_failed" || r.code === "cv_never" || r.code === "no_key") {           // R27-1/2: the way out switches to the person's own sentences, it does not ask the AI again
+      return useOwnBox(r.code === "no_ai" ? s.no_ai : r.message);
+    }
+    out.replaceChildren(failBox(r, () => write(how)));
+  }
+  async function recheck() {
+    const r = await api("letter/check", {text: text.value, title: title.value, employer: emp.value, mode, requirements: reqList()});
+    const box = $("#lcheck"); if (!r.ok) return box.replaceChildren(failBox(r, recheck));
+    checked = r; useBtn.disabled = !!r.blocked;
+    put(box, r.blocked ? h("div", {class: "msg", role: "alert"}, h("p", {class: "bad"}, s.blocked), sendList(r.blocked_lines)) : h("div", {class: "msg okm", role: "status"}, h("p", {}, s.clean)),
+      r.notice ? h("p", {class: "mute", role: "status"}, r.notice) : null);
+  }
+  async function save() {
+    const r = await api("letter/save", {text: text.value, job_key: jobKey(), title: title.value, employer: emp.value, mode, requirements: reqList()});
+    if (!r.ok) return put(saved, h("div", {class: "msg", role: "alert"}, h("p", {class: "bad"}, s.blocked), sendList(r.blocked_lines || [])));
+    put(saved, h("p", {class: "okm", role: "status"}, s.saved.replace("{file}", r.file)), letterFile(r.file, jobKey()),
+      r.overlap && r.overlap.amber ? h("div", {}, h("p", {class: "bad"}, s.overlap.replace("{n}", String(r.overlap.percent))),
+        h("button", {onclick: async () => {
+          const was = text.value;
+          await api("letter/style", {style: "strong"});
+          const c = await api("letter/compose", {title: title.value, employer: emp.value, requirements: reqList()});
+          if (!c.ok) return;
+          if (c.text === was) put(saved, h("p", {class: "mute", role: "status"}, s.lead_nothing)); else shown(c);       // R27-3: say so when nothing else can lead
+        }}, s.lead_else)) : null);
+    versions();
+  }
+  async function versions() {
+    const r = await api("letter/versions", {job_key: jobKey()}); if (!r.ok || !r.versions.length) return;
+    const n = r.versions.length, box = $("#lversions");
+    put(box, h("h2", {}, s.versions), h("p", {class: "mute"}, fill(s.versions_n, {n})),
+      n > 1 ? h("button", {onclick: async () => {
+        const c = await api("letter/compare", {job_key: jobKey(), a: n - 2, b: n - 1});
+        put($("#lcompare"), c.ok ? h("div", {}, h("h3", {}, s.compare_old), sendList(c.only_a), h("h3", {}, s.compare_new), sendList(c.only_b)) : failBox(c, versions));
+      }}, s.compare) : null,
+      n > 1 ? h("button", {onclick: async () => {
+        const u = await api("letter/undo", {job_key: jobKey()});
+        if (u.ok) { text.value = u.text; recheck(); versions(); } else $("#lcompare").replaceChildren(h("p", {class: "mute"}, s.nothing_to_undo));
+      }}, s.undo) : null, h("div", {id: "lcompare"}));
+  }
+  after.append(h("label", {for: "ltext"}, s.letter_label), text, h("div", {class: "row"}, h("button", {onclick: recheck}, s.check), useBtn), h("div", {id: "lcheck"}), saved, h("div", {id: "lversions"}));
+  const writeRow = h("div", {class: "row", id: "lwrite"});
+  function drawWrite() { writeRow.replaceChildren(...(mode === "own" ? [h("button", {class: "primary", onclick: () => write("own")}, s.write)]
+    : [h("button", {class: "primary", onclick: () => write("local")}, s.write_local), h("button", {onclick: () => write("cloud")}, s.write_cloud)])); }
+  draw(s.title, h("p", {}, s.intro), modebox, h("label", {for: "ltitle"}, s.job_title), title, h("label", {for: "lemp"}, s.employer), emp, h("label", {for: "lreqs"}, s.requirements), reqs,
+    writeRow, out, after, h("div", {class: "foot"}, pre.title !== undefined ? h("a", {class: "btn", id: "lbackjob", href: "/#/apply"}, s.back_job) : h("button", {onclick: () => go("extras")}, COPY.common.back)));
+  showMode();
+  api("letter/mode", {}).then((m) => { if (m.ok) { mode = m.mode === "ai" ? "ai" : "own"; showMode(); } });
+}
+const SEND_STEPS = {check_send: checkSendStep, letter_card: letterStep};
+async function render() {
+  const f = {welcome, cv: cvStep, contacts: contactsStep, places: placesStep, looking_for: lookingStep, nope: nopeStep, languages: languagesStep, ai: aiStep, first_search: searchStep, extras, mail: mailStep, linkedin: linkedinStep}[at] || SEND_STEPS[at];
+  const mine = NAV;
+  await (f || welcome)();
+  if (mine === NAV && at === "extras") sendCards();
+}
+(async function boot() {
+  const r = await api("copy");
+  if (!r.ok) { $("#stage").replaceChildren(h("p", {}, r.message || "Job Finder could not load its setup screens. Reload this page, or close it and open Job Finder again."), h("button", {class: "primary", onclick: () => location.reload()}, "Reload this page")); return; }
+  MAIL_DONE = !!r.mail_done; COPY = r.copy; if (r.lang) { document.documentElement.lang = r.lang; LANG_NOW = r.lang; } LANGS = r.languages || []; if (COPY.common.page_title) document.title = COPY.common.page_title; ORDER = r.order; REQUIRED = r.required; PATH = r.path || "free"; STARTER = r.starter; MS = r.ms || {};
+  const saved = r.state && r.state.wizard && r.state.wizard.at;
+  at = (saved && saved !== "finished" && (ORDER.includes(saved) || saved === "extras")) ? saved : "welcome";
+  if (at === "contacts" && !r.state.wizard.from_extras) at = "places";
+  const q = new URLSearchParams(location.search);               // the Apply card's 'Write a cover letter' opens /setup?letter=1&title=...&employer=...
+  if (q.get("resume") === "1" && r.state.done) { location.replace("/#/decide"); return; }
+  if (r.state.paused && !q.has("letter") && !q.has("at")) {
+    const resume = await api("wizard/resume");
+    if (!resume.ok) return show(failBox(resume, () => location.reload()));
+  }
+  if (q.get("at") === "extras" || (q.get("at") && ORDER.includes(q.get("at")))) at = q.get("at");        // Settings > Your data > Run setup again opens the step the person picked (what was saved stays; a step changes it only on its own save button)                    // U-14: the dashboard's More > More tools opens the extra cards any time
+  if (q.get("letter") === "1") { window.LETTER_PRE = {key: q.get("key") || "", title: q.get("title") || "", employer: q.get("employer") || "", req: q.get("req") || ""}; at = "letter_card"; }
+  const lv = $("#leave"); lv.textContent = COPY.common.leave; lv.hidden = false; lv.addEventListener("click", () => leaveVia("search/leave"));
+  await progress(); render();
+})();
+</script>
+</body>
+</html>

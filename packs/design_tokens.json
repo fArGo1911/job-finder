@@ -1,0 +1,42 @@
+{
+ "_about": "The colour and font tokens of the Job Finder design system, in ONE place (STANDARDS.md standard 15). Source of truth: docs/planning/design/DESIGN-corrected.md (dark default, D-56) and the Colors and Typography sections of docs/planning/design/stitch-design-system-v2/DESIGN.md (light companion, semantic colours, fonts; D-45), with docs/planning/DESIGN-LANGUAGE.md. tests/test_standards_designtokens.py reads this file, checks it against those documents both ways, and compares jf/ with it. Change a token here only after the design documents change.",
+ "_catches": "tests/standards_bad/designtokens/bad.html (a hex, an rgb(), an hsl(), a named colour and a font family that are not tokens, each must be reported) and tests/standards_bad/designtokens/good.html (tokens only, must report nothing).",
+ "colours": {
+  "dark": {
+   "page": "#0a1020",
+   "page-low": "#0d1528",
+   "panel": "#111a2e",
+   "raised": "#16213a",
+   "raised-high": "#1c2a47",
+   "text": "#e8edf7",
+   "muted": "#93a0bb",
+   "outline": "#3a4a6e",
+   "border": "#25324f",
+   "gold": "#e8bc57",
+   "on-gold": "#1a1405",
+   "info": "#4aa8d8",
+   "info-container": "#16324a",
+   "on-info-container": "#cfe8f7",
+   "error": "#e5707a",
+   "on-error": "#1a0a0c",
+   "error-container": "#3a1a20",
+   "on-error-container": "#ffdad6",
+   "success": "#58c98b",
+   "warning": "#d9a21b"
+  },
+  "light": {
+   "page": "#f4f6fa",
+   "panel": "#ffffff",
+   "raised": "#e9eef5",
+   "border": "#d0d9e5",
+   "text": "#0d1726",
+   "muted": "#52627a",
+   "gold": "#b8861d",
+   "gold-hover": "#c99320",
+   "inverse-gold": "#7a5500"
+  }
+ },
+ "fonts": ["Manrope", "Hanken Grotesk", "Material Symbols Outlined"],
+ "font_generic_ok": ["sans-serif", "monospace", "inherit", "initial", "unset", "revert"],
+ "colour_keywords_ok": ["transparent", "currentcolor", "inherit", "initial", "unset", "revert", "none"]
+}
