@@ -1,3 +1,5 @@
+<img src="docs/screenshots/logo.png" alt="Job Finder" width="320">
+
 # Three job sites. One search. And an app to work in.
 
 Job Finder searches LinkedIn, Indeed, Glassdoor and many other job sites, and puts everything in one list. Then it helps you choose, apply and follow up, all in one app.
