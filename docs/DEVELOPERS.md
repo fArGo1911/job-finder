@@ -1,34 +1,25 @@
-# Job Finder for developers
+# For developers
 
-## Start from source
+## Connect your Actor
 
-Use 64-bit Python 3.12 or 3.13 on Windows. From the source folder in PowerShell, create a local environment and start the browser interface.
+Do you have an Apify Actor that finds jobs? [Ask to have it included in Job Finder](https://github.com/fArGo1911/job-finder/issues/new?template=connect-actor.yml). The form is public, so leave out private details.
 
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe job_finder.py --ui
-```
+## Add a job site
 
-Use `-3.13` if that’s your installed version. Keep the terminal open while using the app.
+Job Finder can load a job site from one Python file in the `plugins/` folder of your profile. The file needs:
 
-## Tests
+- **`NAME`.** What the site is called.
+- **`MARKETS`.** The country codes it covers.
+- **`search(query, location, country, posted_within_days, max_items)`.** Returns a list of adverts.
 
-From the same folder, check the plugin loader with temporary examples.
+Only switch on code you trust. If the file changes, Job Finder asks you to approve it again.
 
-```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s tests -p "test_plugins.py"
-```
+## Use the search from code
 
-## Layout
+The search runs through the Apify API, with the same input as its form. See [The search on Apify](job-finder-search.md).
 
-- `job_finder.py` starts the app and handles command-line searches.
-- `jf/web/` contains the local server, API and browser interface.
-- `jf/sources/` contains job sources. The JSON files in `packs/` describe countries, sources and paid coverage.
-- `tests/` holds the test suite.
+## Licence
 
-## Add a job source
+Job Finder is under the [PolyForm Noncommercial License 1.0.0](../LICENSE).
 
-Put one Python file in the local profile’s `plugins/` folder. Define `NAME`, `MARKETS` (country codes) and `search(query, location, country, posted_within_days, max_items)`. Return a list of adverts matching `docs/CONNECTOR-STANDARD.md`.
-
-See `docs/PLUGIN-DEVELOPER-GUIDE.md` and `jf/plugins.py` for loading and validation. Enable only code you trust. Editing an enabled file changes its fingerprint, so it needs approval again.
+[Back to the main page](../README.md)
